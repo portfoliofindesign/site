@@ -1,0 +1,213 @@
+/* v13-r7.css — case menu + covers outside their pages. Loaded on every case page after the case CSS, and on the home page.
+   r9: 12 cases in 5 company groups (Финам 01–08 · Floya 09 · ArmBrok 10 · Самолет Плюс 11 · Geo-s 12).
+   1. CASE MENU  header: a.hdr-back «← Все кейсы» + div.cnav (button.cnav-b «0N / 12 Название ▾» + nav.cnav-p).
+                 Panel markup (identical on all 12 pages, only aria-current moves):
+                 nav.cnav-p > .cnav-sc (scroll box) > .cnav-cols > .cnav-col × 2 > .cnav-g (p.cnav-gh mono label + ol of a)
+                 + p.cnav-all «↑ Все кейсы на главной»; span.cnav-sb = overlay scrollbar thumb (added by v13-r7.js).
+                 Disclosure pattern (not role=menu): aria-expanded on the button, Esc / outside click / Tab-out close it,
+                 ↑ ↓ Home End move through all links of all groups in DOM order (v13-r7.js).
+                 Grid: the panel starts on the 880 text track's left edge (= the back pill). ≥ 900: 9 of 12 columns, two
+                 columns inside — Финам left, the startups right. 600–899: 5 columns, one column. < 600: the whole track.
+                 Height never exceeds the viewport: the list scrolls inside with an overlay thumb (native bar hidden).
+                 Hover = instant text colour, no surface on the rows (owner rule).
+   2. COVERS     .cv-ds / .cv-formulas / .cv-freemove / .cv-floya / .cv-armbrok / .cv-samolet / .cv-geos outside their own pages
+                 (home cards and «next case» blocks). Same values as the case CSS files, unscoped. */
+
+/* ---------- 1. case menu ---------- */
+.cnav{position:static;margin-left:-12px}
+.cnav-b{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 6px;border:0;background:none;cursor:pointer;
+  font:500 15px/20px var(--f-sans);color:var(--ink);white-space:nowrap;border-radius:var(--r-xs)}
+.cnav-b .cnav-n{font:400 13px/16px var(--f-mono);color:var(--ink-3)}
+.cnav-b .cnav-i{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--ink-3);transition:rotate 160ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){.cnav-b:hover .cnav-n,.cnav-b:hover .cnav-i{color:var(--ink)}}
+.cnav-b[aria-expanded="true"] .cnav-n,.cnav-b[aria-expanded="true"] .cnav-i{color:var(--ink)}
+.cnav-b[aria-expanded="true"] .cnav-i{rotate:180deg}
+.cnav .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+.cnav-p{position:absolute;z-index:2;top:calc(var(--hdr) - 6px);left:max(var(--m),calc((100% - var(--hw,880px))/2));
+  width:calc((min(var(--hw,880px),100vw - 2*var(--m)) - 11*24px)/12*5 + 4*24px);min-width:300px;
+  border-radius:var(--r-m);background:var(--s1);box-shadow:var(--sh-float);overflow:hidden}
+.cnav-p[hidden]{display:none}
+.cnav-sc{max-height:calc(100dvh - var(--hdr) - 12px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;padding:8px 0}
+.cnav-sc::-webkit-scrollbar{display:none}
+.cnav-sb{position:absolute;z-index:3;top:0;right:2px;width:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 34%,transparent);opacity:0;pointer-events:none;transition:opacity 300ms linear}
+.cnav-sb.on{opacity:1;transition:none}
+.cnav-gh{margin:0;display:flex;align-items:center;gap:8px;padding:12px 20px 4px;font:400 12px/16px var(--f-mono);letter-spacing:0;color:var(--ink-4)}
+/* r10: company mark before each group name — Finam colour mark bare, startups = app icon (img/logos/*-mark.svg) */
+.cnav-m{width:14px;height:14px;flex:none;display:block;border-radius:4px}
+.cnav-m-c{border-radius:0;object-fit:contain}
+.cnav-g+.cnav-g{margin-top:4px}
+@media(min-width:900px){
+  .cnav-p{width:calc((min(var(--hw,880px),100vw - 2*var(--m)) - 11*24px)/12*9 + 8*24px)}
+  .cnav-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cnav-col+.cnav-col{box-shadow:inset 1px 0 0 var(--line)}
+}
+.cnav-p ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.cnav-p li{margin:0;padding:0}
+.cnav-p li::before{content:none}
+.cnav-p a{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:baseline;column-gap:8px;padding:10px 20px;
+  font:500 15px/20px var(--f-sans);color:var(--ink-3);text-decoration:none}
+.cnav-p a .n{font:400 13px/20px var(--f-mono);color:var(--ink-4)}
+.cnav-p a:focus-visible{color:var(--ink)}@media (hover:hover){.cnav-p a:hover{color:var(--ink)}}
+.cnav-p a:focus-visible .n{color:var(--ink-2)}@media (hover:hover){.cnav-p a:hover .n{color:var(--ink-2)}}
+.cnav-p a:focus-visible{outline-offset:-2px}
+.cnav-p a[aria-current="page"]{color:var(--ink)}
+.cnav-p a[aria-current="page"] .n{color:var(--ink-2)}
+.cnav-p a[aria-current="page"]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);align-self:center}
+.cnav-p .cnav-all{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.cnav-p .cnav-all a{grid-template-columns:32px minmax(0,1fr)}
+/* open: 160 ms fade + 4 px drop; none under reduced motion */
+.cnav-p.on{animation:cnav-in 160ms var(--e-out)}
+@keyframes cnav-in{from{opacity:0;translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.cnav-p.on{animation:none}.cnav-b .cnav-i,.cnav-sb{transition:none}}
+
+/* the header no longer carries the 5-link nav or the mobile short label */
+.hdr .hdr-nav,.hdr .hdr-short{display:none}
+@media(max-width:599px){
+  .cnav{margin-left:-12px}
+  .cnav-b{gap:8px;padding:0 4px}
+  .cnav-p{left:var(--m);right:var(--m);width:auto;min-width:0}
+  .cnav-p a{padding:12px 16px}
+  .cnav-gh{padding:12px 16px 4px}
+}
+@media(max-width:359px){.cnav-b .cnav-n{display:none}}
+
+/* ---------- 2. covers of the round-6 cases outside their pages ---------- */
+.cv-ds{--tint:#F9A605;--ny:-38%}
+.cv-ds .dsh{position:absolute;left:6%;right:6%;top:52%;translate:0 -50%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3%}
+.cv-ds .dsh-p{position:relative;display:block;aspect-ratio:1/1.62}
+.cv-ds .dsh-p img{position:absolute;width:74%;height:auto;border-radius:clamp(6px,1.1vw,14px);box-shadow:var(--sh-float)}
+.cv-ds .dsh-p .dl{right:0;top:0}
+.cv-ds .dsh-p .lt{left:0;bottom:7%;z-index:1}
+.cv-ds .dsh-p b{position:absolute;left:0;bottom:-2%;font:400 12px/16px var(--f-mono);color:var(--ink-3);letter-spacing:0}
+.cv-ds .dsh-k{position:absolute;left:4%;top:6%;margin:0;max-width:none;font:400 13px/18px var(--f-mono);color:var(--ink-3)}
+.cv-ds .dsh-k span{color:var(--ink)}
+.cv-formulas{--tint:#E08F05}
+.cv-formulas .cv-main{width:74%;left:4%;top:15%}
+.cv-formulas .s1{width:15.5%;right:4%;top:7%}
+.cv-formulas .s2{width:36%;right:3%;top:77%}
+.cv-freemove{--tint:#E8577D;--ny:-30%}
+.cv-freemove .cv-main{width:58%;left:6%;top:12%}
+.cv-freemove .s1{width:14%;right:8%;top:5%}
+.cv-freemove .s2{width:29%;right:2.5%;top:64%}
+@media(max-width:599px){
+  .cv-ds .dsh{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;left:7%;right:7%;top:55%}
+  .cv-ds .dsh-p:nth-child(2),.cv-ds .dsh-p:nth-child(3){display:none}
+  .cv-ds .dsh-k{left:6%;top:5%;font-size:12px}
+  .cv-formulas .cv-main{width:128%;left:6%;right:auto;top:46%}
+  .cv-formulas .s1{width:40%;right:6%;top:8%}
+  .cv-freemove .cv-main{width:118%;left:6%;right:auto;top:44%}
+  .cv-freemove .s1{width:30%;right:5%;left:auto;top:6%}
+}
+/* r9 startups: three-phone scenes (armbrok / samolet / geos) and desktop + two phones (floya); values = v13-<slug>.css §1 */
+.cv-floya{--tint:#D62F50;--ny:-24%}
+.cv-armbrok{--tint:#E5372F;--ny:-24%}
+.cv-samolet{--tint:#007BFC;--ny:-24%}
+.cv-geos{--tint:#D9141B;--ny:-24%}
+.cv-mymental{--tint:#7B4DFF;--ny:-24%}
+.cv-profile{--tint:#1FA971;--ny:-24%}
+.cv-chat{--tint:#3D6BFF;--ny:-24%}
+.cv-chat .s1{right:auto}.cv-chat .s2{left:auto} /* site.css keeps old chat-cover offsets (s1 right / s2 left) */
+:is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) .cv-main{width:22%;left:39%;top:7%;z-index:2}
+:is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) .s1{width:19%;left:15%;top:17%;z-index:1}
+:is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) .s2{width:19%;right:15%;top:17%;z-index:1}
+:is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) img.ph{border-radius:clamp(14px,1.6vw,24px)}
+@media(max-width:599px){
+  :is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) .cv-main{width:48%;left:38%;top:8%}
+  :is(.cv-armbrok,.cv-samolet,.cv-geos,.cv-mymental,.cv-profile,.cv-chat,.cv-floya) .s1{width:40%;left:6%;top:18%}
+}
+/* «next case» crop of the ds scene: the 1200×600 scene is cut to a 1200×320 strip, so the cards sit lower and the key line hides */
+.next .cv-ds .dsh-k{display:none}
+
+/* ---------- 3. QA fix: the FigJam cursor of a right-aligned sticky group hung 17–23 px past the viewport at 1024 (compare, freemove) ---------- */
+@media(max-width:1279px){#top .fcur{right:0}}
+
+/* r11 — единая метка смоделированных (иллюстративных) материалов: исследования, тесты, метрики.
+   Разметка: <span class="ill" title="Смоделированный пример — см. примечание внизу">Пример</span>
+   ставится один раз у заголовка блока/раздела, а не у каждой цифры. */
+#top .ill{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:10px;padding:2px 8px 2px 7px;border:1px dashed var(--ink-deco);border-radius:999px;font:500 12px/16px var(--f-mono);letter-spacing:0;color:var(--ink-3);white-space:nowrap;text-transform:none}
+#top .ill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+#top .ill-note{margin-top:12px;font-size:13px;line-height:20px;color:var(--ink-3);max-width:44em}
+/* profile cover: phone screenshots carry their own transparent rounded corners; CSS radius follows them (≈67 px of 750 × 1624) */
+#top .cv-profile img.pm:not(#_),.cv-profile img.pm{border-radius:10px}
+
+/* phone screenshots: radius follows the device proportion (10.9% of the short side) so the status bar is never clipped */
+#top.p-profile img[src$="/c-add.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-add.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-chart.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-chart.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-full.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-full.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-land.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-land.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/c-load.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-load.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-macd-d.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-macd-d.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-macd.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-macd.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-rebase-d.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-rebase-d.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-rebase.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-rebase.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/c-tap.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/c-tap.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/cv-chart.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/cv-chart.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/cv-obzor.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/cv-obzor.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/cv-rebase.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/cv-rebase.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-add.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-add.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-alert-a.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-alert-a.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-alert.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-alert.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-builtin.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-builtin.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-create.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-create.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-empty.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-empty.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-full.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-full.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-fx.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-fx.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-list.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-list.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-mine.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-mine.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/i-mine0.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/i-mine0.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/l-chart.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/l-chart.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/l-dadd.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/l-dadd.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/l-draw.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/l-draw.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/l-draw0.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/l-draw0.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/l-type.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/l-type.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/ls-drop.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/ls-drop.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/ls-modal.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/ls-modal.webp"]:not(#_):not(#__):not(#___){border-radius:5.03%/10.90%}
+#top.p-profile img[src$="/n-fail.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/n-fail.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/n-none.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/n-none.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/n-ofail.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/n-ofail.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/n-onone.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/n-onone.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/ob-new.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/ob-new.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+#top.p-profile img[src$="/ob-old.webp"]:not(#_):not(#__):not(#___),.cv-profile img[src$="/ob-old.webp"]:not(#_):not(#__):not(#___){border-radius:10.90%/5.03%}
+
+/* three-phone covers: corner radius follows the phone proportion (750x1624 → 10.9% of width / 5.03% of height), never a fixed px (owner 2026-12-07) */
+.cv img.ph:not(#_):not(#__){border-radius:10.9%/5.03%}
+
+/* r16: case numbers removed from the dropdown — drop the empty number column; item text lines up with the group name text (after the 14px mark), «Ещё работы» heading too; «↑» sits in the mark slot */
+.cnav-p a:has(.n:empty){grid-template-columns:minmax(0,1fr) auto;padding-left:42px}
+.cnav-p a .n:empty{display:none}
+.cnav-more .cnav-gh{padding-left:42px}
+.cnav-p .cnav-all a{grid-template-columns:14px minmax(0,1fr)}
+@media(max-width:599px){.cnav-p a:has(.n:empty),.cnav-more .cnav-gh{padding-left:38px}}
+
+/* r20f — page scrollbar in the site's style: thin pill thumb on the page background, no arrows; light theme inverted */
+@supports selector(::-webkit-scrollbar){
+  html::-webkit-scrollbar{width:12px;height:12px;background:var(--bg)}
+  html::-webkit-scrollbar-track{background:var(--bg)}
+  html::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px;border:3px solid var(--bg);min-height:48px}
+  html::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28)}
+  html::-webkit-scrollbar-thumb:active{background:rgba(255,255,255,.4)}
+  html::-webkit-scrollbar-button{display:none;width:0;height:0}
+  html::-webkit-scrollbar-corner{background:var(--bg)}
+  html[data-theme="light"]::-webkit-scrollbar-thumb{background:rgba(10,10,11,.2)}
+  html[data-theme="light"]::-webkit-scrollbar-thumb:hover{background:rgba(10,10,11,.34)}
+  html[data-theme="light"]::-webkit-scrollbar-thumb:active{background:rgba(10,10,11,.46)}
+}
+@supports not selector(::-webkit-scrollbar){
+  html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) var(--bg)}
+  html[data-theme="light"]{scrollbar-color:rgba(10,10,11,.26) var(--bg)}
+}
+
+/* r20i — header: right-side buttons never shrink (on the operator case at 390 the long case title squeezed them and the theme button stuck out 9px); the case title shrinks with ellipsis instead */
+.hdr .hdr-r,.hdr .hdr-back{flex:none}
+.hdr .cnav{min-width:0;flex:0 1 auto}
+.hdr .cnav-b{max-width:100%;min-width:0}
+.hdr .cnav-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 2026-12-15: payment & legal links (pay / offer / privacy) + IP requisites in every footer */
+/* footer legal line on every page */
+.ftr .ftr-legal{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;width:100%;order:9;margin-top:8px;color:var(--ink-3)}
+.ftr .ftr-legal a{color:var(--ink-2)}
+@media (hover:hover){.ftr .ftr-legal a:hover{color:var(--ink)}}
+.ftr .ftr-legal a[aria-current]{color:var(--ink)}
+.ftr .ftr-legal .ftr-ip{margin-left:0}

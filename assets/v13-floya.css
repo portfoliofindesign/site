@@ -1,0 +1,287 @@
+/* v13-floya.css — case-only rules for floya.html (r9). Loaded after site.css, v13-compact.css, v13-r4.css.
+   Every rule is scoped to .p-floya / .cv-floya. Grid: §0 of v13-r4.css (text track 880 / 12 cols / gutter var(--g); wide track via .bleed).
+   1. Case tint + cover scene .cv-floya (desktop home + two phones)
+   2. «Один сценарий на трёх экранах»: segmented switch .fl-seg, row .fl-row = phone 2 cols + phone 2 cols + desktop 8 cols (wide track)
+   3. Live prototype: portrait phone stage 375×812 on 5 cols + «что попробовать» on 7 (≥ 1024), stacked below; popup never rotates
+   Product UI inside screenshots keeps its own colours in both site themes. */
+
+/* 1 */
+body.p-floya{--tint:#D62F50}
+.cv-floya{--tint:#D62F50;--ny:-24%}
+.cv-floya .cv-main{width:66%;left:5%;top:14%}
+.cv-floya .s1{width:17%;right:19%;top:9%}
+.cv-floya .s2{width:17%;right:4%;top:20%}
+@media(max-width:599px){
+  .cv-floya .cv-main{width:118%;left:6%;top:40%}
+  .cv-floya .s1{width:34%;right:auto;left:8%;top:6%}
+}
+
+/* 2 */
+.p-floya .fl-scale{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-floya .fl-seg{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-pill,999px);background:var(--s2)}
+.p-floya .fl-seg button{height:36px;padding:0 16px;border:0;border-radius:var(--r-pill,999px);background:none;color:var(--ink-2);font:inherit;font-size:15px;line-height:20px;cursor:pointer;white-space:nowrap}
+@media (hover:hover){.p-floya .fl-seg button:hover{color:var(--ink)}}
+.p-floya .fl-seg button[aria-selected="true"]{background:var(--s1);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.p-floya .fl-row{display:grid;grid-template-columns:calc((100% - 11*var(--g))/12*2 + var(--g)) calc((100% - 11*var(--g))/12*2 + var(--g)) minmax(0,1fr);column-gap:var(--g);align-items:end;margin-top:24px}
+.p-floya .fl-row figure{margin:0}
+.p-floya .fl-ph,.p-floya .fl-dt{position:relative;overflow:hidden;background:var(--s2);box-shadow:var(--sh-screen)}
+.p-floya .fl-ph{aspect-ratio:375/812;border-radius:clamp(12px,1.4vw,20px)}
+.p-floya .fl-dt{aspect-ratio:1440/900;border-radius:var(--r-s)}
+.p-floya .fl-ph img,.p-floya .fl-dt img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.p-floya .fl-row figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--ink-3)}
+.p-floya .fl-row figcaption b{font-weight:500;color:var(--ink)}
+.p-floya .fl-diff{list-style:none;margin:24px 0 0;padding:0;max-width:calc((100% - 11*var(--g))/12*8 + 7*var(--g))}
+.p-floya .fl-diff li{display:grid;grid-template-columns:calc((100% - 7*var(--g))/8*2 + var(--g)) minmax(0,1fr);column-gap:var(--g)}
+.p-floya .fl-diff .lbl{padding-top:3px}
+.p-floya [data-s][hidden]{display:none!important}
+@media(max-width:1023px){
+  .p-floya .fl-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .p-floya .fl-row .fl-d{grid-column:1/-1;grid-row:1}
+  .p-floya .fl-diff{max-width:none}
+}
+@media(max-width:599px){
+  .p-floya .fl-seg{display:flex;width:100%}
+  .p-floya .fl-seg button{flex:1;padding:0 8px;font-size:14px}
+  .p-floya .fl-diff li{grid-template-columns:none;row-gap:4px}
+}
+
+.p-floya .pair img.ph{width:min(100%,320px);height:auto}
+
+/* 3 */
+.p-floya .fl-lv{display:grid;grid-template-columns:calc((100% - 11*var(--g))/12*5 + 4*var(--g)) minmax(0,1fr);column-gap:var(--g);align-items:start;margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-floya .fl-lv .live{margin:0}
+.p-floya .fl-live .hpf{background:#F5F1F2;border-radius:clamp(16px,2vw,28px);overflow:hidden}
+.p-floya .fl-live .hp-poster{width:100%;height:100%;object-fit:cover}
+.p-floya .fl-try{list-style:none;margin:0;padding:48px 0 0;display:grid;gap:20px;counter-reset:t}
+.p-floya .fl-try li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;counter-increment:t}
+.p-floya .fl-try li::before{content:"0" counter(t);grid-row:span 2;font:400 12px/22px var(--f-mono);color:var(--ink-3)}
+.p-floya .fl-try b{font-weight:500}
+.p-floya .fl-try span{color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){
+  .p-floya .fl-lv{grid-template-columns:minmax(0,1fr)}
+  .p-floya .fl-lv .live{width:min(100%,400px);margin-inline:auto}
+  .p-floya .fl-try{padding-top:24px}
+}
+@media(max-width:599px){.p-floya .fl-lv .hps:not(.open){aspect-ratio:375/600!important}}
+/* full-screen popup: portrait stage, never rotated (site.js rotates on narrow portrait screens) */
+.p-floya .fl-live .hps.open>.hpf{width:min(94vw,calc(88dvh*375/812))!important;height:auto!important;aspect-ratio:375/812;transform:translate(-50%,-50%)!important}
+
+/* research chart: the shared ≤599 reset of .vrd loses to `li>span:last-child{grid-column:3}`; keep the value under its label here */
+@media(max-width:599px){#top.p-floya .vrd li>span:last-child{grid-column:2}}
+
+/* 4. r15 rollout (2026-12-07): signals template.
+   Prototype panel: «what to try» on the left, portrait phone stage on the right (its right edge = panel edge, so the r15 corner button lands in the corner);
+   ≤1023 the phone goes first and centres. Three-platform slides are transparent composites: no outline/radius on them. */
+#top.p-floya .live.proto .fl-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-4);align-items:start}
+#top.p-floya .live.proto .fl-try{padding:0;gap:var(--sp-3)}
+#top.p-floya .live.proto .fl-try li{grid-template-columns:32px minmax(0,1fr)}
+#top.p-floya .live.proto .fl-try li::before{font:500 15px/26px var(--f-sans);color:var(--ink-3)}
+#top.p-floya .live.proto .fl-try b{font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
+#top.p-floya .live.proto .fl-try span{font-size:16px;line-height:24px;color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){
+  #top.p-floya .live.proto .fl-pg{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}
+  #top.p-floya .live.proto .fl-pg>.hpw{order:-1;width:min(100%,360px);margin-inline:auto}
+}
+@media(max-width:599px){#top.p-floya .fl-pg .hps:not(.open){aspect-ratio:375/600!important}}
+#top.p-floya .sld .sld-s>img.p3{outline:0!important;border-radius:0;box-shadow:none!important}
+#top.p-floya #step6 .plate img{display:block;width:100%;max-width:440px;margin-inline:auto}
+#top.p-floya .sx .k{font:400 15px/22px var(--f-sans);letter-spacing:0;text-transform:none}
+/* shared D10 (.rs 200px label column) also wins on phones; stack the research rows ≤767 like C4 intended */
+@media(max-width:767px){#top.p-floya .rs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* 5. final review (r15b): scenario chart without outlines, case tint instead of default blue */
+#top.p-floya .sx .s{outline:0;background:var(--s2)}
+#top.p-floya .sx .f{box-shadow:none;background:color-mix(in srgb,var(--tint) 14%,var(--s2))}
+#top.p-floya .sx .f .k{color:color-mix(in srgb,var(--tint) 70%,var(--ink))}
+#top.p-floya .sx .ar::before{border-color:var(--ink-3)}#top.p-floya .sx .ar::after{border-left-color:var(--ink-3)}
+@media(max-width:599px){#top.p-floya .sx .ar::after{border-left-color:transparent;border-top-color:var(--ink-3)}}
+
+/* 6. r16 (2026-12-07): mobile-only case — two apps (buyer / seller), roles map, phone screens.
+   Phone screenshots are opaque 750px-wide exports; corners = 10.9% of the short side, vertical radius per image via --ry. */
+#top.p-floya{--fy-b:#D62F50;--fy-s:#8E5BD6;--fy-c:#E0A100}
+html[data-theme="light"] #top.p-floya{--fy-b:#C0243F;--fy-s:#6E3FBF;--fy-c:#9A6B00}
+#top.p-floya img.fy-ph:not(#_):not(#__){border-radius:10.9%/var(--ry,5.03%);box-shadow:none}
+/* cover: three phones, buyer home in front */
+#top.p-floya .cv-floya .cv-main{width:22%;left:39%;top:7%;z-index:2}
+#top.p-floya .cv-floya .s1{width:19%;left:15%;right:auto;top:17%;z-index:1}
+#top.p-floya .cv-floya .s2{width:19%;right:15%;left:auto;top:17%;z-index:1}
+#top.p-floya .cv-floya img.ph:not(#_){border-radius:10.9%/5.03%}
+@media(max-width:599px){
+  #top.p-floya .cv-floya .cv-main{width:44%;left:28%;top:8%}
+  #top.p-floya .cv-floya .s1{width:36%;left:2%;top:20%}
+  #top.p-floya .cv-floya .s2{width:36%;right:2%;top:20%}
+}
+/* app label chip */
+#top.p-floya .fy-k{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px 6px 10px;border-radius:999px;font-size:15px;line-height:20px;font-weight:500;color:color-mix(in srgb,var(--fy-acc,var(--ink-2)) 80%,var(--ink));background:color-mix(in srgb,var(--fy-acc,var(--ink-3)) 16%,transparent)}
+#top.p-floya .fy-k::before{content:"";flex:none;width:10px;height:16px;border-radius:3px;border:1.5px solid currentColor;box-sizing:border-box}
+#top.p-floya .fy-k.web::before{width:16px;height:12px;border-top-width:3.5px}
+#top.p-floya .fy-b{--fy-acc:var(--fy-b)}
+#top.p-floya .fy-s{--fy-acc:var(--fy-s);--tint:var(--fy-s)}
+#top.p-floya .fy-m{--fy-acc:var(--ink-3)}
+/* app sections: label above the heading, soft accent glow at the top of the section */
+#top.p-floya .fy-app{position:relative}
+#top.p-floya .fy-app>.fy-k+.sh{margin-top:var(--sp-2)}
+#top.p-floya .fy-app>.sh+p{margin-top:var(--sp-3)}
+#top.p-floya .fy-app>p+.fg-links,#top.p-floya .fy-part>p+.fg-links,#top.p-floya .fy-part>.cmp+.fg-links{margin-top:var(--sp-3)}
+#top.p-floya .fy-part{margin-top:var(--sp-5)}
+#top.p-floya .fy-part>h3{margin:0}
+#top.p-floya .fy-part>h3+p{margin-top:var(--sp-3)}
+#top.p-floya .fy-part>p+.cmp,#top.p-floya .fy-part>.fg-links+.sld,#top.p-floya .fy-part>.sld+.chart,#top.p-floya .fy-part>p+.sld{margin-top:var(--sp-4)}
+#top.p-floya .fy-part>.cmp+.fg-links{margin-top:var(--sp-4)}
+#top.p-floya .fy-s .cmp>figure.ok{background:radial-gradient(90% 55% at 50% 0%,color-mix(in srgb,var(--fy-s) 18%,transparent),transparent 75%),var(--s1)}
+/* phones inside .cmp: same width on both sides */
+#top.p-floya .cmp>figure>img.fy-ph{display:block;width:min(100%,280px);height:auto;margin:var(--sp-3) auto 0;opacity:1}
+#top.p-floya .cmp>figure.no>img.fy-ph{margin-top:auto;padding-top:0}
+#top.p-floya .cmp>figure.no>.why{margin-bottom:var(--sp-3)}
+#top.p-floya .cmp>figure{display:flex;flex-direction:column}
+/* roles map */
+#top.p-floya .fy-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-4)}
+#top.p-floya .fy-role{padding:var(--pad-p);border-radius:var(--rad-p);background:var(--s1)}
+#top.p-floya .fy-role>h3{margin:var(--sp-2) 0 0}
+#top.p-floya .fy-role>h3+p{margin-top:var(--sp-2);font-size:16px;line-height:24px;color:var(--ink-2)}
+#top.p-floya #roles>.fy-roles+h3,#top.p-floya #roles>.fy-life+h3{margin-top:var(--sp-5)}
+#top.p-floya #roles>h3+.fy-life,#top.p-floya #roles>h3+.stk-g{margin-top:var(--sp-3)}
+@media(max-width:899px){#top.p-floya .fy-roles{grid-template-columns:minmax(0,1fr)}}
+#top.p-floya .cmp>figure>img.fy-ph:not(#_):not(#__){margin-top:auto}
+#top.p-floya .cmp>figure>.why{margin-bottom:var(--sp-3)}
+#top.p-floya .fy-k{display:flex;width:fit-content}
+
+/* 7. r17 (2026-12-07): seller web cabinet released, App designed — neutral dot for the released web side */
+#top.p-floya .cmp.fy-next>figure.no>.lbl::before{color:var(--ink-3)}
+#top.p-floya .fy-part>.fy-k+h3{margin-top:var(--sp-2)}
+
+/* 8. r18 (2026-12-07): chips one line, role rows, order path as swimlane.
+   Chips: one line (nowrap + ellipsis), 8px radius so a forced wrap never turns into a blob; icon sits on the first line. */
+#top.p-floya .fy-k{max-width:100%;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:fit-content;padding:6px 12px 6px 30px;position:relative}
+#top.p-floya .fy-k::before{position:absolute;left:11px;top:8px}
+#top.p-floya .fy-k.web::before{left:9px;top:10px}
+/* roles: three full-width rows, title column + text column */
+#top.p-floya .fy-roles{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}
+#top.p-floya .fy-role{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--sp-3);align-items:start}
+#top.p-floya .fy-role>.fy-rh>h3{margin:var(--sp-2) 0 0}
+#top.p-floya .fy-role>p{margin:0;font-size:16px;line-height:24px;color:var(--ink-2)}
+@media(max-width:767px){#top.p-floya .fy-role{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-2)}}
+#top.p-floya #roles>.fy-roles+h3,#top.p-floya #roles>.fy-flow+h3{margin-top:var(--sp-5)}
+#top.p-floya #roles>h3+.fy-flow{margin-top:var(--sp-3)}
+/* order path */
+#top.p-floya .fy-flow{--cg:24px;--rg:8px;--y:74px;--lc:color-mix(in srgb,var(--ink-3) 55%,transparent);position:relative}
+#top.p-floya .fy-flow .b{--la:var(--fy-b)}#top.p-floya .fy-flow .s{--la:var(--fy-s)}#top.p-floya .fy-flow .c{--la:var(--fy-c)}
+#top.p-floya .fy-steps{list-style:none;margin:0;padding:0;counter-reset:st}
+#top.p-floya .fy-steps>li{counter-increment:st;position:relative}
+#top.p-floya .fy-card{position:relative;padding:16px 16px 18px 56px;border-radius:var(--rad-m,12px);background:var(--s2)}
+#top.p-floya .fy-card::before{content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 15px/1 var(--f-sans);color:#fff;background:var(--la)}
+#top.p-floya .fy-card>h4{margin:0;font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+#top.p-floya .fy-card>p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--ink-2)}
+#top.p-floya .fy-card>.fy-hd{margin:0 0 4px;color:color-mix(in srgb,var(--la) 75%,var(--ink));font-weight:500}
+
+#top.p-floya .fy-card>.fy-rule{margin-top:12px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--la) 12%,var(--s1));color:var(--ink)}
+#top.p-floya .fy-ln{display:block;width:fit-content;margin:0 0 6px;padding:1px 8px;border-radius:6px;font-size:15px;line-height:22px;font-weight:500;color:color-mix(in srgb,var(--la) 80%,var(--ink));background:color-mix(in srgb,var(--la) 16%,transparent)}
+#top.p-floya .fy-lanes{display:none;list-style:none;margin:0;padding:0}
+/* ≤767: vertical timeline, lane chip on every step, line along the numbers */
+@media(max-width:767px){
+  #top.p-floya .fy-steps{display:grid;gap:var(--sp-1)}
+  #top.p-floya .fy-steps>li+li::before{content:"";position:absolute;left:29px;top:calc(-1*var(--sp-1));height:calc(var(--sp-1) + 16px);width:2px;background:var(--lc)}
+}
+/* ≥768: swimlane — one column per actor, steps top→bottom in order, elbow lines show the handoff to another actor */
+@media(min-width:768px){
+  #top.p-floya .fy-flow{--cg:12px;--rg:28px}
+  #top.p-floya .fy-lanes{display:grid;position:absolute;inset:0;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg)}
+  #top.p-floya .fy-lanes>li{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:var(--rad-p);background:color-mix(in srgb,var(--la) 8%,var(--s1))}
+  #top.p-floya .fy-lanes b{font-size:17px;line-height:24px;font-weight:500;color:color-mix(in srgb,var(--la) 80%,var(--ink))}
+  #top.p-floya .fy-lanes span{font-size:15px;line-height:22px;color:var(--ink-3)}
+  #top.p-floya .fy-steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--cg);row-gap:var(--rg);padding:112px 0 16px}
+  #top.p-floya .fy-steps>li{grid-column:var(--l);grid-row:var(--r);padding:0 12px}
+  #top.p-floya .fy-ln{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0}
+  /* same lane: straight line down; other lane: down, across, down */
+  #top.p-floya .fy-steps>li+li::after{content:"";position:absolute;left:calc(50% - 1px);top:calc(-1*var(--rg));width:2px;height:var(--rg);background:var(--lc)}
+  #top.p-floya .fy-steps>li.hl::after{top:calc(-.5*var(--rg));height:calc(.5*var(--rg))}
+  #top.p-floya .fy-steps>li.hl::before{content:"";position:absolute;top:calc(-1*var(--rg));height:calc(.5*var(--rg) - 1px);border:0 solid var(--lc);border-bottom-width:2px;left:calc(50% - 1px - var(--dc)*(100% + var(--cg)));width:calc(var(--dc)*(100% + var(--cg)));border-left-width:2px}
+  #top.p-floya .fy-steps>li.hr::before{left:calc(50% - 1px);width:calc(-1*var(--dc)*(100% + var(--cg)));border-left-width:0;border-right-width:2px}
+}
+html[data-theme="light"] #top.p-floya .fy-card{background:#fff}
+
+/* App Store link under the hero meta, same as MyMental */
+
+/* store links live inside the «Платформы» meta cell (owner: the separate row left a gap) */
+#top .meta .meta-stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#top .meta .meta-stores .fg-btn{min-height:44px;padding:0 12px 0 14px;gap:10px}
+#top .meta .meta-stores .st-logo{flex:none;display:block}
+@media(max-width:767px){#top .meta .meta-stores{grid-column:1/-1}}
+
+/* 9. audit 2026-12-13: «Один заказ с двух сторон» — buyer app ↔ seller web cabinet, same order, large phones.
+   Wide track (.bleed). Panel 28 radius with a buyer→seller colour wash (case's own language, no fintech greys).
+   Row = buyer phone | number + text | seller phone; ≤767 two phones side by side, text under them. */
+#top.p-floya .fy-st{display:block;width:fit-content;margin:0;padding:2px 10px;border-radius:8px;font-size:15px;line-height:22px;font-weight:500;color:var(--ink-2);background:var(--s2)}
+#top.p-floya .fy-st.b{color:color-mix(in srgb,var(--fy-b) 80%,var(--ink));background:color-mix(in srgb,var(--fy-b) 14%,transparent)}
+#top.p-floya .fy-st.s{color:color-mix(in srgb,var(--fy-s) 80%,var(--ink));background:color-mix(in srgb,var(--fy-s) 16%,transparent)}
+#top.p-floya .fy-st.rel{color:color-mix(in srgb,#2FB36A 75%,var(--ink));background:color-mix(in srgb,#2FB36A 16%,transparent)}
+#top.p-floya .fy-st.plan{color:var(--ink-2);background:var(--s2)}
+#top.p-floya .fy-part>.fy-st+h3{margin-top:var(--sp-2)}
+#top.p-floya .fy-legend{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
+#top.p-floya .fy-one>.sh+p{margin-top:var(--sp-3)}
+#top.p-floya .fy-pairs{list-style:none;margin:var(--sp-4) auto 0;padding:clamp(20px,3vw,48px);display:grid;gap:clamp(40px,4vw,64px);border-radius:28px;
+  background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--fy-b) 20%,transparent),transparent 70%),radial-gradient(60% 45% at 100% 100%,color-mix(in srgb,var(--fy-s) 22%,transparent),transparent 70%),var(--s1)}
+#top.p-floya .fy-legend+.fy-pairs{margin-top:var(--sp-3)}
+#top.p-floya .fy-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(20px,3vw,48px);align-items:center}
+#top.p-floya .fy-pair>figure{margin:0;max-width:300px;justify-self:center;width:100%}
+#top.p-floya .fy-pair img.fy-ph{display:block;width:100%;height:auto}
+#top.p-floya .fy-pb img.fy-ph{box-shadow:0 24px 48px -24px color-mix(in srgb,var(--fy-b) 60%,transparent)!important}
+#top.p-floya .fy-ps img.fy-ph{box-shadow:0 24px 48px -24px color-mix(in srgb,var(--fy-s) 60%,transparent)!important}
+#top.p-floya .fy-pair figcaption{margin-top:var(--sp-2);font-size:15px;line-height:22px;color:var(--ink-2)}
+#top.p-floya .fy-pb figcaption b{font-weight:500;color:color-mix(in srgb,var(--fy-b) 80%,var(--ink))}
+#top.p-floya .fy-ps figcaption b{font-weight:500;color:color-mix(in srgb,var(--fy-s) 80%,var(--ink))}
+#top.p-floya .fy-pm{position:relative;text-align:center}
+#top.p-floya .fy-pn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font:600 17px/1 var(--f-sans);color:#fff;background:linear-gradient(135deg,var(--fy-b),var(--fy-s))}
+#top.p-floya .fy-pm>h3{margin:var(--sp-2) 0 0}
+#top.p-floya .fy-pm>p{margin:var(--sp-2) 0 0;font-size:16px;line-height:24px;color:var(--ink-2);text-align:left}
+/* arrows from the text toward both phones (desktop only) */
+@media(min-width:768px){
+  #top.p-floya .fy-pm::before,#top.p-floya .fy-pm::after{content:"";position:absolute;top:20px;width:clamp(12px,2.2vw,40px);height:2px;background:color-mix(in srgb,var(--ink-3) 50%,transparent)}
+  #top.p-floya .fy-pm::before{right:100%;margin-right:4px}
+  #top.p-floya .fy-pm::after{left:100%;margin-left:4px}
+}
+@media(max-width:767px){
+  #top.p-floya .fy-pair{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--sp-2);row-gap:var(--sp-3);align-items:start}
+  #top.p-floya .fy-pm{grid-column:1/-1;grid-row:2;text-align:left;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:var(--sp-2);align-items:center}
+  #top.p-floya .fy-pm>h3{margin:0}
+  #top.p-floya .fy-pm>p{grid-column:1/-1}
+  #top.p-floya .fy-pair figcaption{font-size:15px;line-height:20px}
+}
+html[data-theme="light"] #top.p-floya .fy-pairs{background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--fy-b) 12%,transparent),transparent 70%),radial-gradient(60% 45% at 100% 100%,color-mix(in srgb,var(--fy-s) 12%,transparent),transparent 70%),#fff}
+/* released web cabinet: text + one phone */
+#top.p-floya .fy-solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);column-gap:var(--sp-4);align-items:start}
+#top.p-floya .fy-solo-t>h3{margin:var(--sp-2) 0 0}
+#top.p-floya .fy-solo-t>h3+p{margin-top:var(--sp-3)}
+#top.p-floya .fy-solo-t>p+.fg-links{margin-top:var(--sp-3)}
+#top.p-floya .fy-solo-ph{margin:0}
+#top.p-floya .fy-solo-ph img{display:block;width:100%;height:auto}
+#top.p-floya .fy-solo-ph figcaption{margin-top:var(--sp-2);font-size:15px;line-height:22px;color:var(--ink-2)}
+#top.p-floya .fy-solo-ph figcaption b{font-weight:500;color:var(--ink)}
+@media(max-width:767px){#top.p-floya .fy-solo{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}#top.p-floya .fy-solo-ph{width:min(100%,240px)}}
+/* r1 (review-b): middle column one alignment and wider; sub-block gaps on the template 56/40; mobile: step label above the phones */
+#top.p-floya .fy-pair:not(#_){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+#top.p-floya .fy-pm:not(#_){text-align:left}
+#top.p-floya .fy-pm>h3:not(#_){margin-top:var(--sp-2)}
+#top.p-floya .fy-part:not(#_){margin-top:var(--sp-4)}
+#top.p-floya #roles>.fy-roles+h3:not(#_),#top.p-floya #roles>.fy-flow+h3:not(#_){margin-top:var(--sp-4)}
+@media(min-width:768px){#top.p-floya .fy-pm::before,#top.p-floya .fy-pm::after{display:none}}
+@media(max-width:767px){
+  #top.p-floya .fy-pm:not(#_){grid-row:1}
+  #top.p-floya .fy-pm>h3:not(#_){margin:0}
+  #top.p-floya .fy-pair>figure{grid-row:2}
+  #top.p-floya .fy-pairs:not(#_){padding:16px}
+  #top.p-floya .fy-pair:not(#_){column-gap:8px}
+}
+@media(max-width:767px){#top.p-floya .fy-pair:not(#_){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* r2 contrast: released tag in light theme, formula highlight in dark theme (≥4.5:1) */
+html[data-theme="light"] #top.p-floya .fy-st.rel{color:#16683B}
+html:not([data-theme="light"]) #top.p-floya .goal-f b:not(#_){color:color-mix(in srgb,var(--tint) 60%,#fff)}
+/* r3 contrast (dark): lane and app chips lifted to ≥4.5:1 */
+html:not([data-theme="light"]) #top.p-floya .fy-ln:not(#_){color:color-mix(in srgb,var(--la) 55%,#fff)}
+html:not([data-theme="light"]) #top.p-floya .fy-k:not(#_){color:color-mix(in srgb,var(--fy-acc,var(--ink-2)) 60%,#fff)}
+
+/* final review 2026-12-13: on phones keep 76px above the phone frame so the popup close button never sits on it */
+@media (max-width:700px){.p-floya .fl-live .hps.open>.hpf{width:min(calc(100vw - 112px),calc((100dvh - 152px)*375/812))!important}}
+
+/* final review 2026-12-13: hero chip off the «В корзину» row */
+@media(min-width:600px){#top.p-floya .case-hero .cv-try:not(#_):not(#__){left:auto;right:24px}}

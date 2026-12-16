@@ -1,0 +1,37 @@
+@font-face{font-family:'CoFo Sans';src:url(../fonts/CoFoSans-Regular.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:'CoFo Sans';src:url(../fonts/CoFoSans-Medium.woff2) format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'CoFo Sans';src:url(../fonts/CoFoSans-Bold.woff2) format('woff2');font-weight:600 700;font-display:block}
+.hsp{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;--k:1;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.hsp-st{position:absolute;left:50%;top:0;width:375px;height:812px;transform:translateX(-50%) scale(var(--k));transform-origin:50% 0;overflow:hidden;background:#fff;user-select:none;-webkit-user-select:none}
+.hsp .scr{position:absolute;left:0;top:0;width:375px;height:812px;overflow:hidden;background:#fff}
+.hsp .b,.hsp .a,.hsp .t{position:absolute;box-sizing:border-box;margin:0}
+.hsp .a{display:block;pointer-events:none}
+.hsp .t{display:block;font-kerning:normal;will-change:opacity} 
+.hsp .scr>.b:first-child{border-radius:0!important}
+.hsp .scr.mv{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.hsp .hot{cursor:pointer;pointer-events:auto}
+.hsp .hot.ov::after{content:'';position:absolute;inset:0;border-radius:inherit;background:transparent;pointer-events:none}
+@media (hover:hover){.hsp .hot.ov:hover::after{background:rgba(33,39,49,.04)}}
+.hsp .hot.ov:active::after{background:rgba(33,39,49,.08)}
+@media (hover:hover){.hsp .hot.op:hover{opacity:.72}}
+.hsp .hot.op:active{opacity:.56}
+.hsp .sp{position:absolute;z-index:3}
+.hsp .sp.dis{cursor:default}
+.hsp .sp.dis:active::after{background:transparent}@media (hover:hover){.hsp .sp.dis:hover::after{background:transparent}}
+.hsp .sv{position:absolute;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.hsp .sv::-webkit-scrollbar{display:none}
+.hsp .sb{position:absolute;right:2px;width:6px;z-index:4;opacity:0;transition:opacity .3s;pointer-events:none}
+.hsp .sb.on{opacity:1;pointer-events:auto}
+.hsp .sb i{display:block;width:4px;margin-left:1px;border-radius:2px;background:rgba(33,39,49,.32);cursor:default;pointer-events:auto}
+@media (hover:hover){.hsp .sb:hover i{background:rgba(33,39,49,.48)}}
+.hsp .inp{all:unset;position:absolute;box-sizing:border-box;z-index:3;font-family:'CoFo Sans';font-weight:400;font-size:14px;line-height:14px;height:14px;color:#000;caret-color:#007BFC;cursor:text}
+.hsp .inp::placeholder{color:#9393a3;opacity:1}
+.hsp .fbox{position:absolute;z-index:2;border-radius:8px;cursor:text;pointer-events:auto}
+.hsp .fbox.f{box-shadow:inset 0 0 0 1px #007bfc}
+.hsp .fbox.e{box-shadow:inset 0 0 0 1px #f0443e}
+.hsp .dig{position:absolute;width:23.8px;height:16px;font:400 14px/14px 'CoFo Sans';color:#000;text-align:center;z-index:3}
+.hsp .spin{animation:hspSpin .9s linear infinite;transform-origin:50% 50%}
+@keyframes hspSpin{to{transform:rotate(360deg)}}
+.hsp .ovl{position:absolute;inset:0;z-index:5}
+.hsp .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6}
+@media (prefers-reduced-motion:reduce){.hsp .scr.mv{transition:none}.hsp .sb{transition:none}.hsp .spin{animation-duration:3s}}

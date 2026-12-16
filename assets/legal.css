@@ -1,0 +1,77 @@
+/* Payment & legal pages (pay / offer / privacy), 2026-12-15. Built on the case-page shell and tokens (--ink*, --s1, --line, --acc). */
+.p-legal main{padding-bottom:96px}
+/* hero: tighter than case pages (case-hero default is 136px top; legal docs need less ceremony) */
+.p-legal .case-hero{padding-top:72px}
+.p-legal .case-hero h1{text-wrap:balance}
+#top.p-legal .case-hero>.lg-sub{margin-top:16px;font-size:17px;line-height:27px;color:var(--ink-2);max-width:600px}
+#top.p-legal .case-hero>.lg-date{margin-top:6px;font-size:14px;line-height:20px;color:var(--ink-3)}
+@media(max-width:599px){.p-legal .case-hero{padding-top:64px}}
+
+/* document: readable column + sticky side TOC on wide screens */
+.lg-doc{margin-top:36px}
+.lg-toc{border-radius:14px;background:var(--s1);margin-bottom:40px}
+.lg-toc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 20px;font-weight:500;font-size:15px;cursor:pointer;border-radius:14px}
+.lg-toc summary::-webkit-details-marker{display:none}
+.lg-toc summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.lg-toc[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.lg-toc summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.lg-toc nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 24px;padding:4px 20px 20px}
+.lg-toc nav a{display:block;padding:7px 0;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:20px;transition:color .15s}
+.lg-toc nav a[aria-current="true"]{color:var(--ink)}
+@media(hover:hover){.lg-toc nav a:hover{color:var(--ink)}}
+.lg-doc article{max-width:66ch;font-size:16px;line-height:27px;color:var(--ink-2)}
+.lg-doc article h2{margin:52px 0 18px;font-size:22px;line-height:30px;font-weight:500;letter-spacing:-.01em;color:var(--ink);scroll-margin-top:calc(var(--hdr) + 16px)}
+.lg-doc article h2:first-child{margin-top:0}
+.lg-doc article p{margin:0 0 14px}
+.lg-doc article ul{margin:0 0 18px;padding-left:20px}
+.lg-doc article li{margin:7px 0}
+.lg-doc article li::marker{color:var(--ink-3)}
+.lg-doc article strong{font-weight:500;color:var(--ink)}
+.lg-doc article a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+@media(hover:hover){.lg-doc article a:hover{text-decoration-color:currentColor}}
+.lg-doc article :is(p,li){text-wrap:pretty;overflow-wrap:anywhere}
+/* sticky side TOC on ≥1200px */
+@media(min-width:1200px){
+  .lg-doc{display:grid;grid-template-columns:1fr 220px;gap:0 48px;align-items:start}
+  .lg-doc article{grid-column:1;max-width:none}
+  .lg-toc{grid-column:2;grid-row:1/999;position:sticky;top:calc(var(--hdr) + 20px);max-height:calc(100dvh - var(--hdr) - 40px);overflow-y:auto;scrollbar-width:none;background:none;border-radius:0;margin-bottom:0}
+  .lg-toc::-webkit-scrollbar{display:none}
+  .lg-toc summary{display:none}
+  .lg-toc nav{display:flex;flex-direction:column;gap:0;padding:0;grid-template-columns:unset}
+  .lg-toc nav a{font-size:13px;line-height:18px;padding:5px 0 5px 12px;color:var(--ink-3);border-left:2px solid var(--line);transition:color .12s,border-color .12s}
+  .lg-toc nav a[aria-current="true"]{color:var(--ink);border-left-color:var(--acc)}
+}
+
+/* payment */
+.lg-pay{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px 48px;align-items:start;max-width:960px}
+.lg-note{border-radius:16px;background:var(--s1);padding:20px 24px;font-size:16px;line-height:26px;color:var(--ink-2)}
+.lg-note strong{color:var(--ink);font-weight:500}
+.lg-steps{margin:24px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+.lg-steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;font-size:16px;line-height:24px;color:var(--ink-2)}
+.lg-steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--s1);color:var(--ink);font-size:14px;font-weight:500}
+/* right column: QR card + button + legal — no extra wrapper card, QR image is already visually rich */
+.lg-qr{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.lg-qr img.qr{width:100%;border-radius:16px}
+/* SBP button — theme-aware so it always stands out from the page bg */
+.lg-sbp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;background:#fff;color:#08062e;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .16s}
+html[data-theme="light"] .lg-sbp{background:#08062e;color:#fff}
+@media(hover:hover){.lg-sbp:hover{opacity:.88}}
+.lg-sbp:active{transform:scale(.98)}
+.lg-sbp:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lg-sbp-logo{height:27px;width:auto;flex-shrink:0}
+.lg-legal{margin:0;font-size:14px;line-height:20px;color:var(--ink-3);text-align:center}
+.lg-legal a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+/* ≤899px single column: dissolve .lg-qr so its children can be ordered freely */
+@media(max-width:899px){
+  .lg-pay{display:flex;flex-direction:column;gap:20px}
+  .lg-qr{display:contents}
+  /* mobile order: button(1) → QR(2) → legal(3) → note+steps(4) */
+  .lg-sbp{order:1;min-height:56px}
+  .lg-qr img.qr{order:2;width:auto;max-width:min(340px,calc(100vw - 48px));align-self:center}
+  .lg-legal{order:3}
+  .lg-pay-left{order:4}
+}
+@media(max-width:767px){
+  .lg-doc{margin-top:32px}
+  .lg-doc article h2{margin-top:40px;font-size:20px;line-height:28px}
+}

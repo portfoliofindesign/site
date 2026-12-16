@@ -1,0 +1,106 @@
+/* v13-samolet.css — case-only additions for samolet.html (r12: long-term apartment rental inside «Самолет Плюс»). Loaded after site.css, v13-compact.css, v13-r4.css.
+   1. Case tint + cover scene .cv-samolet (three phones; hero 1200×640 / home card / 390).
+   2. Phone galleries: 3-up variant .gallery.g3 (4-up is the shared .gallery).
+   3. Live prototype: portrait phone stage (375×812) on 5 columns + «что попробовать» on 7 (≥ 1024), stacked below.
+   4. Popup: the phone stays portrait on narrow screens (site.js rotates landscape stages, a phone must not turn). */
+
+/* 1 */
+body.p-samolet{--tint:#007BFC}
+.cv-samolet{--tint:#007BFC;--ny:-24%}
+.cv-samolet .cv-main{width:22%;left:39%;top:7%;z-index:2}
+.cv-samolet .s1{width:19%;left:15%;top:17%;z-index:1}
+.cv-samolet .s2{width:19%;right:15%;top:17%;z-index:1}
+.cv-samolet img.ph{border-radius:clamp(14px,1.6vw,24px)}
+@media(max-width:599px){
+  .cv-samolet .cv-main{width:48%;left:38%;top:8%}
+  .cv-samolet .s1{width:40%;left:6%;top:18%}
+}
+
+/* 2 */
+.p-samolet .gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-samolet .gallery figcaption{text-align:center;margin-top:12px}
+@media(max-width:599px){.p-samolet .gallery.g3{grid-template-columns:none}}
+
+/* 3 */
+.p-samolet .sm-live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-samolet .sm-live .live{margin:0}
+.p-samolet .sm-live .hpf{background:#fff;border-radius:24px}
+.p-samolet .sm-try{list-style:none;padding:48px 0 0;margin:0;display:grid;gap:20px;counter-reset:t}
+.p-samolet .sm-try li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;counter-increment:t}
+.p-samolet .sm-try li::before{content:"0" counter(t);grid-row:span 2;font:400 12px/20px var(--f-mono);color:var(--ink-3)}
+.p-samolet .sm-try b{font-weight:500}
+.p-samolet .sm-try span{color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){
+  .p-samolet .sm-live{grid-template-columns:minmax(0,1fr)}
+  .p-samolet .sm-live .live{width:min(100%,400px);margin-inline:auto}
+  .p-samolet .sm-try{padding-top:8px}
+}
+@media(max-width:599px){.p-samolet .sm-live .live{width:100%}}
+
+/* 4 */
+.p-samolet .hps.open>.hpf{width:min(94vw,calc(88vh * 375 / 812));height:auto;aspect-ratio:375/812;transform:translate(-50%,-50%);border-radius:24px}
+@keyframes smIn{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+.p-samolet .hps.open>.hpf{animation-name:smIn}
+@media (prefers-reduced-motion:reduce){.p-samolet .hps.open>.hpf{animation:none}}
+
+/* rhythm the shared rules do not cover on this page */
+.p-samolet .sec>.stk-g+p{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-samolet .dec>.gallery+.dec-f,.p-samolet .dec>.plate+.dec-f{margin-top:24px}
+.p-samolet .dec>.plate+.plate,.p-samolet .dec>.gallery+.plate{margin-top:24px}
+.p-samolet .sec>.plate+.plate{margin-top:24px}
+.p-samolet .sec>.plate+p{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+
+
+/* r15 rollout */
+/* prototype (final review): «что попробовать» left, portrait phone right — same as geos/floya, so the r15 corner button sits in the panel corner, not on the phone */
+#top.p-samolet .live.proto .sm-live{margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-4);align-items:start}
+#top.p-samolet .live.proto .sm-try{padding:0;gap:var(--sp-3)}
+#top.p-samolet .live.proto .sm-try li::before{font:500 15px/26px var(--f-sans);color:var(--ink-3)}
+#top.p-samolet .live.proto .sm-try b{font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
+#top.p-samolet .live.proto .sm-try span{font-size:16px;line-height:24px;color:var(--ink-2);margin-top:4px}
+#top.p-samolet .live.proto .hpf{background:#fff}
+#top.p-samolet .live.proto>.sm-live+.pr-note{margin-top:var(--sp-3)}
+@media(max-width:1023px){
+  #top.p-samolet .live.proto .sm-live{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}
+  #top.p-samolet .live.proto .sm-live>.hpw{order:-1;width:min(100%,360px);margin-inline:auto}
+}
+@media(max-width:599px){#top.p-samolet .sm-live .hps:not(.open){aspect-ratio:375/600!important}}
+/* phone screens in sliders keep the screen's rounded corners (as geos) */
+#top.p-samolet .sld.tall .sld-s>img{border-radius:clamp(14px,1.6vw,20px)}
+#top.p-samolet .ctabs-p>.cmp+.sld,#top.p-samolet .ctabs-p>.sld+.plate{margin-top:var(--sp-4)}
+/* next card: the next case is a phone app — show the screen upright */
+#top .next .nx-p.nx-ph img{left:30%;width:40%;top:10%;border-radius:14px 14px 0 0}
+#top.p-samolet .plate>figcaption b{font-weight:500;color:var(--ink)}
+#top.p-samolet .hps.open>.hpf{border-radius:24px}
+
+/* audit 2026-12-13 r1: «Решения» opens with one row — what each side sees while the rent is being signed.
+   Readable crops of the exact region the caption names (wide track, agent column wider: its crop is a desktop block). ≤767 one column. */
+#top.p-samolet{--sm-a:#007BFC;--sm-t:#2FA36B;--sm-o:#E08A00}
+html[data-theme="light"] #top.p-samolet{--sm-a:#0066D6;--sm-t:#1E8655;--sm-o:#B26A00}
+#top.p-samolet #steps>.sh+p{margin-top:var(--sp-3)}
+#top.p-samolet .sm-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-4);margin-bottom:var(--sp-4)}
+#top.p-samolet .sm-sd{--c:var(--sm-a);margin:0;display:flex;flex-direction:column;padding:var(--pad-p);border-radius:var(--rad-p,24px);background:var(--s1)}
+#top.p-samolet .sm-sd.t{--c:var(--sm-t)}#top.p-samolet .sm-sd.o{--c:var(--sm-o)}
+#top.p-samolet .sm-who{display:block;width:fit-content;max-width:100%;white-space:nowrap;padding:2px 10px;border-radius:8px;font-size:15px;line-height:22px;font-weight:500;color:color-mix(in srgb,var(--c) 80%,var(--ink));background:color-mix(in srgb,var(--c) 14%,transparent)}
+#top.p-samolet .sm-sm{margin-top:var(--sp-2);flex:1;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;background:#F3F6FB}
+#top.p-samolet .sm-sm img{display:block;width:100%;height:auto}
+#top.p-samolet .sm-sd>figcaption{margin-top:var(--sp-2);font-size:16px;line-height:24px;color:var(--ink-2)}
+#top.p-samolet .sm-sd>figcaption b{display:block;font-weight:500;color:var(--ink)}
+@media(max-width:767px){#top.p-samolet .sm-row{grid-template-columns:minmax(0,1fr)}}
+/* r1b: three rows instead of three columns — crops stay near 1:1 so the statuses are readable */
+#top.p-samolet .sm-row:not(#_){grid-template-columns:minmax(0,1fr);width:auto;margin-inline:0}
+#top.p-samolet .sm-sd:not(#_){display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);grid-template-areas:"who who" "m cap";column-gap:var(--sp-3);align-items:center}
+#top.p-samolet .sm-who{grid-area:who}
+#top.p-samolet .sm-sm{grid-area:m}
+#top.p-samolet .sm-sd>figcaption:not(#_){grid-area:cap;margin-top:var(--sp-2)}
+@media(max-width:767px){#top.p-samolet .sm-sd:not(#_){grid-template-columns:minmax(0,1fr);grid-template-areas:"who" "m" "cap"}}
+/* r2: one scale for all three crops — 1 UI px = 1 CSS px (agent 1x crop at natural width, phone 2x crops at half width); on phones all shrink together (~12px UI text at 390) */
+#top.p-samolet .sm-sd:not(#_){grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+#top.p-samolet .sm-sm img:not(#_){width:auto;max-width:100%;height:auto}
+#top.p-samolet .sm-sd.a .sm-sm img{width:400px}
+#top.p-samolet .sm-sd.t .sm-sm img,#top.p-samolet .sm-sd.o .sm-sm img{width:375px}
+#top.p-samolet .sm-sm:not(#_){background:#fff;padding:8px 0}
+@media(max-width:599px){#top.p-samolet .sm-sm:not(#_){margin-inline:calc(-1*var(--pad-p));border-radius:0}}
+
+/* final review 2026-12-13: keep 76px above the phone frame on phones (popup close button) */
+@media (max-width:700px){.p-samolet .hps.open>.hpf{width:min(calc(100vw - 112px),calc((100vh - 152px) * 375 / 812))}}

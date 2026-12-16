@@ -1,0 +1,58 @@
+/* Mobile-app covers: three phones in 3D, slow sway, screens change (2026-12-14).
+   Markup: .cv.dv > .cv-scene > .dv-rig > .ip.ip-l|ip-c|ip-r > .ip-scr > img × 2.
+   site.js writes the scroll zoom into .cv-scene transform, so perspective lives on .cv-scene itself.
+   Animations run only while the cover is on screen (.zm is set by site.js). */
+.co-cases .cv.dv{overflow:hidden;isolation:isolate;background-color:var(--s1)}
+/* one backing for every case cover (owner liked it in the ?cv=3d trial): soft light from the top, darker floor */
+.co-cases .cv{background-image:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.11),transparent 58%),radial-gradient(80% 60% at 50% 115%,rgba(0,0,0,.35),transparent 70%)}
+html[data-theme=light] .co-cases .cv{background-image:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.9),transparent 60%),radial-gradient(80% 60% at 50% 115%,rgba(17,17,20,.08),transparent 70%)}
+.co-cases .cv.dv .cv-scene{perspective:1500px;perspective-origin:50% 20%}
+
+.dv-rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(7deg) rotateY(-14deg);
+  animation:dv-sway 11s ease-in-out infinite alternate}
+@keyframes dv-sway{from{transform:rotateX(8deg) rotateY(-16deg)}to{transform:rotateX(4deg) rotateY(14deg)}}
+
+/* device: generic phone body (on ::before, so cqw resolve against .ip), titanium edge, island, back plate for thickness */
+.ip{position:absolute;left:50%;top:11%;height:104%;aspect-ratio:375/774;container-type:size;transform-style:preserve-3d;
+  animation:dv-bob 5s ease-in-out infinite alternate}
+.ip::before{content:"";position:absolute;inset:0;border-radius:15cqw;
+  background:linear-gradient(140deg,#4a4d55 0%,#1b1c20 22%,#26282d 60%,#0f1012 100%);
+  box-shadow:inset 0 0 0 .6cqw #6a6d75,inset 0 0 0 1.4cqw #0a0a0b,0 30px 50px -18px rgba(0,0,0,.7),0 60px 90px -40px rgba(0,0,0,.55)}
+.ip::after{content:"";position:absolute;inset:0;border-radius:15cqw;background:#0b0c0e;box-shadow:inset 0 0 0 .6cqw #34363b;transform:translateZ(-8px)}
+.ip-l{transform:translateX(-134%) translateZ(-90px) rotateY(20deg);animation-delay:-1.7s}
+.ip-c{transform:translateX(-50%) translateZ(50px);z-index:2}
+.ip-r{transform:translateX(34%) translateZ(-90px) rotateY(-20deg);animation-delay:-3.4s}
+@keyframes dv-bob{from{translate:0 0}to{translate:0 -2.5%}}
+
+.ip-scr{position:absolute;inset:3.6cqw;border-radius:11.6cqw;overflow:hidden;background:#000;transform:translateZ(.5px)}
+.ip-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.ip-scr img.s2{opacity:0;animation:dv-x 9s ease-in-out infinite}
+.ip-l .ip-scr img.s2{animation-delay:-3s}
+.ip-r .ip-scr img.s2{animation-delay:-6s}
+@keyframes dv-x{0%,46%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+/* island + moving glare */
+.ip-scr::after{content:"";position:absolute;z-index:3;top:2.4cqw;left:50%;width:27cqw;height:7.6cqw;translate:-50% 0;border-radius:99px;background:#000}
+.ip-scr::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.13) 42%,rgba(255,255,255,0) 54%);background-size:250% 100%;
+  animation:dv-glare 11s ease-in-out infinite alternate}
+@keyframes dv-glare{from{background-position:100% 0}to{background-position:0 0}}
+
+/* hover: the rig comes a little closer */
+.dv-rig{scale:1;transition:scale 480ms var(--e-out)}
+@media (hover:hover){.co a.case:hover .cv.dv .dv-rig{scale:1.04}}
+
+/* run only on screen */
+.cv.dv :is(.dv-rig,.ip,.ip-scr img,.ip-scr::before){animation-play-state:paused}
+.cv.dv.zm :is(.dv-rig,.ip,.ip-scr img){animation-play-state:running}
+.cv.dv.zm .ip-scr::before{animation-play-state:running}
+
+/* small cards (Finam grid) and phones: a bit larger devices, softer angles */
+.co-cases>.case:not(.wide):not(:first-child:nth-last-child(odd)) .cv.dv .ip{top:12%;height:118%}
+@media (max-width:599px){.ip{top:13%;height:110%}.ip-l{transform:translateX(-124%) translateZ(-70px) rotateY(18deg)}.ip-r{transform:translateX(24%) translateZ(-70px) rotateY(-18deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .dv-rig,.ip,.ip-scr img.s2,.ip-scr::before{animation:none!important}
+  .dv-rig{transform:rotateX(6deg) rotateY(-12deg);transition:none}}
+
+/* theme-matched screens: dark screens in the dark theme, light in the light one */
+html[data-theme=light] .ip-scr img.dk,html:not([data-theme=light]) .ip-scr img.lt{display:none}

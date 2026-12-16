@@ -1,0 +1,90 @@
+/* v13 · chat.html («Клиентский чат», 2026-12-07 split) — case-only rules, every rule scoped to #top.p-chat.
+   1. Cover: three phones (like MyMental); 2. phone radius; 3. section-level spacing for open sub-sections (mirrors the .ctabs-p rules of r15);
+   4. result list; 5. mobile prototype. */
+
+/* 1. cover */
+#top.p-chat .cv-chat{background:radial-gradient(70% 80% at 50% 105%,rgba(61,107,255,.5),transparent 70%),radial-gradient(40% 50% at 85% 0%,rgba(255,196,64,.14),transparent 70%),#0D1222}
+#top.p-chat .cv-chat .cv-main{width:22%;left:39%;top:7%;z-index:2}
+#top.p-chat .cv-chat .s1{width:19%;left:15%;right:auto;top:17%;z-index:1}
+#top.p-chat .cv-chat .s2{width:19%;right:15%;left:auto;top:17%;z-index:1}
+@media(max-width:599px){
+  #top.p-chat .cv-chat .cv-main{width:44%;left:44%;top:8%}
+  #top.p-chat .cv-chat .s1{width:38%;left:6%;top:16%}
+  #top.p-chat .cv-chat .s2{display:none}
+}
+
+/* 2. iPhone screens (375×812): corner radius 10.9% of the short side, so the status bar is never clipped */
+#top.p-chat img.ph:not(#_):not(#__):not(#___){border-radius:10.9%/5.03%}
+
+#top.p-chat .sec>p+p{margin-top:var(--sp-2)}
+#top.p-chat :is(.sec,.dec)>.fg-links{display:flex;flex-wrap:wrap;gap:8px}
+#top.p-chat :is(.sec,.dec)>p+.fg-links{margin-top:var(--sp-3)}
+#top.p-chat :is(.sec,.dec)>.fg-links+*{margin-top:var(--sp-4)}
+#top.p-chat :is(.sec,.dec)>:is(p,.chart,.sld,figure)+:is(.sld,.chart,figure){margin-top:var(--sp-4)}
+#top.p-chat .sec>*+article.dec{margin-top:var(--sp-5)}
+#top.p-chat .sec>.sh+p{margin-top:var(--sp-3)}
+
+/* 4. two-part values ("6% → 20%") stay on one line in the result list */
+#top.p-chat .sec.fin .eff-r li{grid-template-columns:210px minmax(0,1fr)}
+#top.p-chat .sec.fin .eff-v{white-space:nowrap}
+@media(max-width:767px){#top.p-chat .sec.fin .eff-r li{grid-template-columns:1fr}}
+@media(max-width:767px){#top.p-chat .rs>li{grid-template-columns:1fr;gap:2px}}
+
+/* 5. mobile prototype (hp-chatm.html): «what to try» on the left, portrait phone on the right; ≤1023 the phone goes first (same layout as floya) */
+#top.p-chat .live.proto .ch-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-4);align-items:start}
+#top.p-chat .live.proto .ch-try{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);counter-reset:t}
+#top.p-chat .live.proto .ch-try li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;counter-increment:t}
+#top.p-chat .live.proto .ch-try li::before{content:"0" counter(t);grid-row:span 2;font:500 15px/26px var(--f-sans);color:var(--ink-3)}
+#top.p-chat .live.proto .ch-try b{font-size:var(--fs-body);line-height:1.6;font-weight:500;color:var(--ink)}
+#top.p-chat .live.proto .ch-try span{font-size:16px;line-height:24px;color:var(--ink-2);margin-top:4px}
+#top.p-chat .live.proto .hpf{background:#F2F2F7;border-radius:10.9%/5.03%;overflow:hidden}
+/* the phone background follows the theme, so no light hairline shows under the dark screen at the rounded edge */
+html:not([data-theme=light]) #top.p-chat .live.proto .hpf{background:#1A1A1F}
+#top.p-chat .live.proto .hp-poster{width:100%;height:100%;object-fit:cover}
+#top.p-chat .live.proto .hps.open>.hpf{width:min(94vw,calc(88dvh*375/812))!important;height:auto!important;aspect-ratio:375/812;transform:translate(-50%,-50%)!important}
+@media(max-width:1023px){
+  #top.p-chat .live.proto .ch-pg{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}
+  #top.p-chat .live.proto .ch-pg>.hpw{order:-1;width:min(100%,340px);margin-inline:auto}
+}
+
+/* audit 2026-12-13 (fintech-a): «От интервью до цифры» — observation → decision → measurement under the rating section */
+#top.p-chat .dec>h3+.rs{margin-top:var(--sp-3)}
+/* r1: active-lane labels in the «Было/Стало» flows were 4.04:1 in the dark theme; lighten to ≥4.5:1 */
+html:not([data-theme="light"]) #top.p-chat .flow .nd.a .k:not(#_):not(#__){color:color-mix(in srgb,var(--acc) 60%,#fff)}
+
+/* audit r1 (#23): larger cover phones at desktop — the centre screen was ~195px wide; the box size stays, phones crop at the bottom edge */
+@media(min-width:600px){
+  #top.p-chat .cv-chat .cv-main:not(#_){width:30%;left:35%;top:6%}
+  #top.p-chat .cv-chat .s1:not(#_){width:25%;left:7%;top:14%}
+  #top.p-chat .cv-chat .s2:not(#_){width:25%;right:7%;left:auto;top:14%}
+}
+/* audit r1 (P1-2): mobile hero — title → intro → compact preview → results → meta; first number stays inside 390×844 */
+@media(max-width:767px){
+  #top.p-chat .case-hero{display:flex;flex-direction:column}
+  #top.p-chat .case-hero>.cv{order:2}
+  #top.p-chat .case-hero>.hres{order:3}
+  #top.p-chat .case-hero>.meta{order:4}
+  #top.p-chat .case-hero>.cv.cv-chat:not(#_):not(#__){aspect-ratio:auto;height:240px;margin-top:var(--sp-3)}
+  #top.p-chat .case-hero>.hres:not(#_):not(#__){margin-top:var(--sp-3)}
+}
+@media(max-width:599px){
+  #top.p-chat .cv-chat .cv-main:not(#_):not(#__){width:52%;left:42%;top:8%}
+  #top.p-chat .cv-chat .s1:not(#_):not(#__){width:44%;left:4%;top:14%}
+  #top.p-chat .cv-chat .cv-try:not(#_):not(#__){top:16px;bottom:auto;left:16px}
+}
+/* r2: on short narrow screens (≤380px) a 240px preview pushes the first number past 740; numbers go first there */
+@media(max-width:380px){
+  #top.p-chat .case-hero>.hres{order:2}
+  #top.p-chat .case-hero>.cv{order:3}
+}
+/* round 3: inline phone prototype fits the viewport (1268×713); desktop only, so mobile URL-bar changes cause no height jumps */
+@media(min-width:1024px){#top.p-chat .live.proto .ch-pg>.hpw{width:min(340px,calc((100vh - 140px)/2.165));justify-self:center}}
+/* round 3: goal formula emphasis was 4.26:1 */
+html:not([data-theme="light"]) #top.p-chat .goal-f b:not(#_):not(#__){color:color-mix(in srgb,var(--acc) 60%,#fff)}
+html[data-theme="light"] #top.p-chat .goal-f b:not(#_):not(#__){color:color-mix(in srgb,var(--acc) 55%,#000)}
+
+/* final review 2026-12-13: on phones keep 76px above the phone frame so the popup close button never sits on it */
+@media (max-width:700px){#top.p-chat .live.proto .hps.open>.hpf{width:min(calc(100vw - 112px),calc((100dvh - 152px)*375/812))!important}}
+
+/* final review: «Обо мне» deep links land below the fixed header */
+#top.p-chat #mistake{scroll-margin-top:96px}

@@ -1,0 +1,38 @@
+/* Task visual (.tv): one picture in «Задача» between the intro paragraph and the pains.
+   .tv-flow  scheme «Кто → Что мешало → Решение»: neutral nodes → one tint node, same language as .sx.
+   .tv-shot  one «Как было» screen of the case, reused from img/; .tv-ph = phone screenshot beside its caption.
+   Linked last on case pages. Spacing 8/16/24/56 (--sp-1…--sp-4), radii --rad-p/--rad-m. */
+
+#top .sec>.tv{margin-top:var(--sp-4)}
+#top .sec>.tv+.pain{margin-top:var(--sp-4)}
+
+/* scheme */
+#top .tv-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4);counter-reset:none}
+#top .tv-flow>li{position:relative;margin:0;padding:var(--sp-2) var(--sp-3) var(--sp-3);border-radius:var(--rad-m);background:var(--s1);display:flex;flex-direction:column;gap:var(--sp-1)}
+#top .tv-flow>li::before,#top .tv-flow>li::after{content:none}
+#top .tv-flow>li:not(:last-child)::before{content:"";position:absolute;top:50%;left:calc(100% + 12px);width:calc(var(--sp-4) - 26px);border-top:1.5px solid var(--ink-3)}
+#top .tv-flow>li:not(:last-child)::after{content:"";position:absolute;top:50%;left:calc(100% + var(--sp-4) - 14px);translate:0 -50%;border:5px solid transparent;border-left:7px solid var(--ink-3);border-right:0}
+#top .tv-flow>li.tv-me{background:color-mix(in srgb,var(--tint) 14%,var(--s1))}
+#top .tv-k{display:block;font:400 15px/22px var(--f-sans);color:var(--ink-3)}
+#top .tv-flow>li.tv-me .tv-k{color:color-mix(in srgb,var(--tint) 70%,var(--ink))}
+html[data-theme="light"] #top .tv-flow>li.tv-me .tv-k{color:color-mix(in oklch,var(--tint) 55%,#000)}
+#top .tv-v{margin:0;font:500 clamp(17px,.3vw + 15.6px,19px)/1.4 var(--f-sans);letter-spacing:-.005em;color:var(--ink);text-wrap:pretty}
+
+/* «как было» screen */
+#top .tv-shot{margin-left:0;margin-right:0;margin-bottom:0;padding:var(--pad-p);border-radius:var(--rad-p);background:var(--s1);display:grid;gap:var(--sp-2)}
+#top .tv-shot img{display:block;width:100%;height:auto;border-radius:var(--rad-m);opacity:.9}
+#top .tv-shot figcaption{display:flex;flex-direction:column;gap:var(--sp-1)}
+#top .tv-shot .tv-d{margin:0;font-size:16px;line-height:24px;color:var(--ink-3)}
+#top .tv-shot.tv-ph{grid-template-columns:minmax(0,208px) minmax(0,1fr);align-items:center;gap:var(--sp-4)}
+html[data-theme="light"] #top .tv-shot img{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px;opacity:1}
+
+@media (max-width:599px){
+  #top .tv-flow{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  #top .tv-flow>li:not(:last-child)::before{top:calc(100% + 4px);left:var(--sp-3);width:0;height:calc(var(--sp-3) - 14px);border-top:0;border-left:1.5px solid var(--ink-3)}
+  #top .tv-flow>li:not(:last-child)::after{top:calc(100% + var(--sp-3) - 10px);left:calc(var(--sp-3) - 4.25px);translate:none;border:5px solid transparent;border-top:7px solid var(--ink-3);border-bottom:0}
+  #top .tv-shot.tv-ph{grid-template-columns:minmax(0,148px) minmax(0,1fr);gap:var(--sp-2)}
+}
+#top .tv-shot:not(.tv-ph) img{aspect-ratio:16/9;object-fit:cover;object-position:50% 30%}
+
+/* phone «Как было»: the panel hugs the phone + caption instead of spanning the column (owner: empty space on the right) */
+@media(min-width:600px){#top .tv-shot.tv-ph{width:fit-content;max-width:100%;grid-template-columns:208px minmax(0,360px)}}

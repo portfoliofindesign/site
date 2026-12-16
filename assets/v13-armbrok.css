@@ -1,0 +1,83 @@
+/* v13-armbrok.css — case-only additions for armbrok.html (r9). Loaded after site.css, v13-compact.css, v13-r4.css.
+   1. Case tint + cover scene .cv-armbrok (three phones; hero 1200×640 / home card / 390).
+   2. Phone galleries: 3-up variant .gallery.g3 (4-up is the shared .gallery).
+   3. Live prototype: portrait phone stage (375×812) on 5 columns + «что попробовать» on 7 (≥ 1024), stacked below. */
+
+/* 1 */
+body.p-armbrok{--tint:#E5372F}
+.cv-armbrok{--tint:#E5372F;--ny:-24%}
+.cv-armbrok .cv-main{width:22%;left:39%;top:7%;z-index:2}
+.cv-armbrok .s1{width:19%;left:15%;top:17%;z-index:1}
+.cv-armbrok .s2{width:19%;right:15%;top:17%;z-index:1}
+.cv-armbrok img.ph{border-radius:clamp(14px,1.6vw,24px)}
+@media(max-width:599px){
+  .cv-armbrok .cv-main{width:48%;left:38%;top:8%}
+  .cv-armbrok .s1{width:40%;left:6%;top:18%}
+}
+
+/* 2 */
+.p-armbrok .gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-armbrok .gallery figcaption{text-align:center;margin-top:12px}
+@media(max-width:599px){.p-armbrok .gallery.g3{grid-template-columns:none}}
+
+/* 3 */
+.p-armbrok .ab-live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-armbrok .ab-live .live{margin:0}
+.p-armbrok .ab-live .hpf{background:#F6F5F5;border-radius:24px}
+.p-armbrok .ab-try{list-style:none;padding:48px 0 0;margin:0;display:grid;gap:20px;counter-reset:t}
+.p-armbrok .ab-try li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;counter-increment:t}
+.p-armbrok .ab-try li::before{content:"0" counter(t);grid-row:span 2;font:400 12px/20px var(--f-mono);color:var(--ink-3)}
+.p-armbrok .ab-try b{font-weight:500}
+.p-armbrok .ab-try span{color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){
+  .p-armbrok .ab-live{grid-template-columns:minmax(0,1fr)}
+  .p-armbrok .ab-live .live{width:min(100%,400px);margin-inline:auto}
+  .p-armbrok .ab-try{padding-top:8px}
+}
+@media(max-width:599px){.p-armbrok .ab-live .live{width:100%}.p-armbrok .ab-live .hps:not(.open){aspect-ratio:375/520!important}}
+
+/* r15 rollout */
+/* prototype: phone + «что попробовать» inside the dark proto panel */
+#top.p-armbrok .live.proto .ab-live{margin-top:0}
+#top.p-armbrok .ab-try{padding-top:8px}
+#top.p-armbrok .ab-try li::before{font:400 15px/24px var(--f-sans)}
+#top.p-armbrok .live.proto>.ab-live+.pr-note{margin-top:var(--sp-3)}
+@media(min-width:1024px){#top.p-armbrok .live.proto .ab-live{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:var(--sp-4)}}
+/* rejected / released phone variants side by side */
+#top.p-armbrok .ab-cmp>figure>img{display:block;width:min(100%,280px);height:auto;margin-inline:auto}
+@media(max-width:767px){#top.p-armbrok .ab-cmp{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#top.p-armbrok .ab-cmp>figure{padding:16px}}
+#top.p-armbrok .ctabs-p>.cmp+.sld{margin-top:var(--sp-4)}
+/* next card: the next case is a phone app — show the screen upright */
+#top .next .nx-p.nx-ph img{left:30%;width:40%;top:10%;border-radius:14px 14px 0 0}
+
+
+/* final review (r15b): like floya — steps left, phone right (its corner = panel corner, so the shared full-screen button sits beside the heading, not on the phone); same step typography as floya */
+#top.p-armbrok .live.proto .ab-try{padding:0;gap:var(--sp-3)}
+#top.p-armbrok .live.proto .ab-try li::before{font:500 15px/26px var(--f-sans);color:var(--ink-3)}
+#top.p-armbrok .live.proto .ab-try b{font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
+#top.p-armbrok .live.proto .ab-try span{font-size:16px;line-height:24px;color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){#top.p-armbrok .live.proto .ab-live{row-gap:var(--sp-3)}#top.p-armbrok .live.proto .ab-live>.hpw{order:-1;width:min(100%,360px);margin-inline:auto}}
+
+/* a1: mobile hero order as in signals: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){#top.p-armbrok .case-hero{display:flex;flex-direction:column}#top.p-armbrok .case-hero>.cv{order:2}#top.p-armbrok .case-hero>.hres{order:3}#top.p-armbrok .case-hero>.meta{order:4}}
+
+/* a1 (review #23): larger phones on the case hero at desktop, cropped by the box bottom */
+@media(min-width:768px){
+  #top.p-armbrok .case-hero .cv-armbrok .cv-main{width:30%;left:35%;top:6%}
+  #top.p-armbrok .case-hero .cv-armbrok .s1{width:24%;left:7%;top:15%}
+  #top.p-armbrok .case-hero .cv-armbrok .s2{width:24%;right:7%;top:15%}
+}
+/* a1: hero numbers describe the design, not results — neutral colour, smaller */
+#top.p-armbrok .case-hero .hres b:not(#_):not(#__){color:var(--ink);font-size:clamp(32px,1.6vw + 16px,40px)}
+
+/* r2: compact mobile preview so the first number stays on the first screen (390x844) */
+@media(max-width:599px){#top.p-armbrok .case-hero>.cv:not(#_):not(#__){aspect-ratio:auto;height:200px;margin-top:var(--sp-3)}#top.p-armbrok .case-hero>.hres:not(#_):not(#__){margin-top:var(--sp-3)}}
+
+/* r2: hero chip on the right phone empty lower area, off the splash screen «Create Account» */
+@media(min-width:600px){#top.p-armbrok .case-hero .cv-try{left:auto;right:24px}}
+
+/* r3: goal formula numbers, dark theme: >=4.5:1 */
+html:not([data-theme="light"]) #top.p-armbrok .goal-f b:not(#_):not(#__){color:color-mix(in srgb,var(--tint) 62%,#fff)}
+
+/* r3: at <=380px the first number goes before the preview (360x740 first screen) */
+@media(max-width:380px){#top.p-armbrok .case-hero>.hres{order:2}#top.p-armbrok .case-hero>.cv{order:3}}

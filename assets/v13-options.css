@@ -1,0 +1,33 @@
+/* v13 · options.html — case-only tweaks. Loaded after site.css; every rule is scoped to .p-options.
+   r15: old v1 width pair / alts / dec-f spacing rules dropped with the restructure. */
+.p-options .alts{margin-top:var(--sp-3,24px)}
+/* 390: the dense anatomy frame scrolls sideways instead of shrinking to unreadable */
+@media(max-width:599px){
+  .p-options .op-sc{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .p-options .op-sc::-webkit-scrollbar{display:none}
+  .p-options .op-sc>.anno{width:760px}
+}
+/* r15: values stay on one line; research rows stack on phones (shared D10 rule sets 200px columns after the mobile rule) */
+#top.p-options .sec.fin .eff-v{white-space:nowrap}
+@media(max-width:767px){#top.p-options .rs>li{grid-template-columns:1fr;gap:2px}}
+#top.p-options .alts li{border:0}
+/* r15 final pass: legend keys look like the pins they explain (tint fill, white digit) instead of an ink dot with a 12px mono digit */
+#top.p-options .legend li::before{top:0;background:color-mix(in srgb,var(--tint) 82%,#000);color:#fff;font:600 14px/24px var(--f-sans)}
+/* r15 final pass: before/after labels on the version slider were 11-12px; floor is 15px */
+#top.p-options .oba-l{font-size:15px;line-height:20px}
+
+/* r1: hero cover shows the whole order window so no numbers are cut at the left edge (desktop only; mobile keeps the site.css crop) */
+@media (min-width:600px){#top.p-options .case-hero .cv-options .cv-main{width:108%;left:-2.5%;top:-17%}}
+
+/* a1: mobile hero order as in signals: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){#top.p-options .case-hero{display:flex;flex-direction:column}#top.p-options .case-hero>.cv{order:2}#top.p-options .case-hero>.hres{order:3}#top.p-options .case-hero>.meta{order:4}}
+
+/* r2: compact mobile preview so the first number stays on the first screen (390x844) */
+@media(max-width:599px){#top.p-options .case-hero>.cv:not(#_):not(#__){aspect-ratio:auto;height:200px;margin-top:var(--sp-3)}#top.p-options .case-hero>.hres:not(#_):not(#__){margin-top:var(--sp-3)}}
+
+/* r2: compact mobile cover — the tooltip crop is soft at this scale and gets cut; show the chart only */
+@media(max-width:599px){#top.p-options .case-hero .cv-options .cv-live{display:none}}
+@media(max-width:599px){#top.p-options .case-hero .cv-options .cv-main:not(#_):not(#__){top:-150%}}
+
+/* r3: goal formula numbers, dark theme: >=4.5:1 */
+html:not([data-theme="light"]) #top.p-options .goal-f b:not(#_):not(#__){color:color-mix(in srgb,var(--tint) 62%,#fff)}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/fav/me-32.png" type="image/png" sizes="32x32"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinamTrade — окно ввода формулы (прототип)</title>
+<link rel="stylesheet" href="assets/hp-formulas.css">
+</head><body>
+<div class="hfm"><div class="hfm-s" id="st">
+  <button class="chip" id="chip" type="button" aria-label="Изменить формулу"><i class="fx" id="chipfx"></i><span></span></button>
+  <button class="ftg" id="ftg" type="button" aria-label="Математические операции с инструментом"></button>
+  <div class="ap" id="ap"></div>
+  <div class="ov on" id="ov">
+    <div class="md" id="md" role="dialog" aria-label="Формула">
+      <div class="hd" id="hd">
+        <div class="fld" id="fld"><div class="hl" id="hl" aria-hidden="true"></div><textarea id="ta" rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Формула: ТИКЕР@БИРЖА, знаки + - / * ^ и числа"></textarea></div>
+        <div class="fbx" id="fbx" style="position:absolute;left:475px;top:4px;width:5px"></div>
+        <div class="ops" id="ops"></div>
+      </div>
+      <div class="lsw" id="lsw"><div class="ls" id="ls"></div></div>
+      <div class="ft" id="ft"><button class="rs" id="rs" type="button">Сбросить</button><button class="go" id="go" type="button">Применить<span class="dots"><i></i><i></i><i></i></span></button></div>
+    </div>
+  </div>
+  <div class="tip" id="tip" role="status" aria-live="polite"><svg width="5" height="10" viewBox="0 0 5 10"><path d="M5 0v10L.6 5.8a1.1 1.1 0 0 1 0-1.6z" fill="#1a1a1f"/></svg><div><span id="tipt"></span></div></div>
+  <div class="hlp" id="hlp"><b>Как написать формулу</b><p>Инструмент — <code>ТИКЕР@БИРЖА</code>, например <code>SBER@MOEX</code>. Между инструментами и&nbsp;числами — знаки <code>+ - / * ^</code>.</p><p>Подробнее — в&nbsp;справочном центре</p></div>
+</div></div>
+<script src="assets/hp-formulas.js"></script>
+</body></html>

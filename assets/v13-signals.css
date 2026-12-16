@@ -1,0 +1,66 @@
+/* v13 · signals.html — case-only tweaks (engineer B). Loaded after site.css; every rule is scoped to .p-signals.
+   .sg-v   — variant frames in .tabs share one crop (1072/483, top-aligned) so switching tabs does not jump
+   .sg-tag — a mono label sitting on the tester frame («13+ полей на одну попытку»)
+   .pair img.wide — wide screens fill their column */
+.p-signals .sg-v img{width:100%;aspect-ratio:1072/483;object-fit:cover;object-position:50% 0}
+.p-signals .sg-tag{position:relative}
+.p-signals .sg-tag>.lbl{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);
+  background:var(--ink);color:var(--bg);box-shadow:var(--sh-pill)}
+.p-signals .pair img.wide{width:100%}
+.p-signals .tabs+.dec{margin-top:clamp(40px,1.905vw + 28.6px,56px)}
+.p-signals .dec .side{margin-top:24px}
+@media(max-width:599px){.p-signals .sg-tag>.lbl{bottom:12px}}
+/* rhythm between blocks site.css does not pair up (side/steps/callout/tabs → decision, research, insert) */
+.p-signals .sec>:is(.side,.steps,.callout,.tabs,.more,.dec,.pair,.plate)+:is(.dec,.rx,.callout){margin-top:clamp(48px,2.857vw + 30.9px,72px)}
+.p-signals .sec>.dec+.live{margin-top:40px}
+.p-signals .sec>:is(p,.quote)+.jtbd,.p-signals .sh+.jtbd{margin-top:32px}
+/* fix pass: step-1 crop (button with stars, a9) and the risk card with pins (a5) */
+.p-signals .crop-f>.plate.crop{margin:0}
+.p-signals .crop-f>.plate.crop img{left:auto;right:0}
+.p-signals .crop-f>figcaption{margin-top:12px}
+.p-signals .steps+.crop-f{margin-top:24px}
+.p-signals .sec>.crop-f+.dec{margin-top:clamp(48px,2.857vw + 30.9px,72px)}
+.p-signals .sg-risk{text-align:center}
+.p-signals .sg-risk .anno{display:inline-block;max-width:100%;vertical-align:top}
+.p-signals .sg-risk .anno>img{width:auto;max-width:100%}
+
+/* a11y contrast (r3) — the tag pill is inverted (bg = --ink); a later .lbl/.plate rule was repainting its text --ink-3 (3.1:1) */
+#top .case-main .plate.sg-tag>.lbl{color:var(--bg)}  /* must beat v13-compact #top :is(.case-main,.case-hero) .lbl:not(…) (1,3,0), loaded later */
+
+/* audit 2026-12-13 (fintech-a) */
+/* «Решения»: one short line under the heading names the client path the tabs follow */
+#top.p-signals #steps>.sh+.sg-path{margin-top:var(--sp-3);color:var(--ink-2)}
+#top.p-signals #steps>.sg-path+.ctabs{margin-top:var(--sp-3)}
+/* first visual of step 1: arrows of two indicators before/after, 2×2 so each state reads large */
+#top.p-signals .sg-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+#top.p-signals .sg-ba>figure{margin:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+#top.p-signals .sg-ba img{display:block;width:100%;height:auto;border-radius:8px}
+#top.p-signals .sg-ba figcaption{margin:0;font-size:16px;line-height:24px;color:var(--ink-2)}
+#top.p-signals .sg-ba figcaption b{color:var(--ink);font-weight:500}
+#top.p-signals .ctabs-p>.sg-ba+.live{margin-top:var(--sp-4)}
+#top.p-signals .ctabs-p>.live-cap+.stk-g{margin-top:var(--sp-4)}
+@media(max-width:599px){#top.p-signals .sg-ba{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}}
+/* mobile hero: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){
+  #top.p-signals .case-hero{display:flex;flex-direction:column}
+  #top.p-signals .case-hero>.cv{order:2}
+  #top.p-signals .case-hero>.hres{order:3}
+  #top.p-signals .case-hero>.meta{order:4}
+  /* compact preview so the first result number still lands on the first screen (390×844) */
+  #top.p-signals .case-hero>.cv.cv-signals:not(#_):not(#__){aspect-ratio:auto;height:240px;margin-top:var(--sp-3)}
+  #top.p-signals .case-hero>.cv.cv-signals+.meta,#top.p-signals .case-hero>.hres:not(#_):not(#__){margin-top:var(--sp-3)}
+  #top.p-signals .cv-signals .cv-sat:not(#_):not(#__){display:none}
+  #top.p-signals .cv-signals .cv-main:not(#_):not(#__){left:0;width:100%;top:auto;bottom:0;height:auto}
+  #top.p-signals .cv-signals .cv-try:not(#_):not(#__){top:16px;left:16px}
+}
+/* r2: overlap grid — image→caption 16, card→card ≥40 */
+#top.p-signals .sg-ba:not(#_){gap:var(--sp-4) var(--sp-3)}
+#top.p-signals .sg-ba>figure:not(#_){gap:var(--sp-2)}
+/* r2: on short narrow screens (≤380px) a 240px preview pushes the first number past 740; numbers go first there */
+@media(max-width:380px){
+  #top.p-signals .case-hero>.hres{order:2}
+  #top.p-signals .case-hero>.cv{order:3}
+}
+
+/* final review: «Обо мне» deep links land below the fixed header */
+#top.p-signals #order{scroll-margin-top:96px}

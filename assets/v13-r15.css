@@ -1,0 +1,630 @@
+/* r15 — scan pass of the case pages (2026-12-07). Linked LAST on case pages.
+   Owner: cases too detailed, too many footnotes/small captions, result hard to find; ragged text, extra lines, visual garbage.
+   Part A = global noise cleanup (safe for every case). Part B = new blocks of the scan structure
+   (hero result .hres, problem list .plist, JTBD .jt, research .rs, finale .fin).
+   Rollback: remove the <link> (site backup: _site2_r15_pre-scan_backup). */
+
+/* ================= A. noise cleanup ================= */
+
+/* A1. Hairlines: keep only table rows of metrics and the active tab line */
+#top :is(.jtbd dl>div,ol.hy>li,article.rx,ol.steps>li,.ctabs-n,.meta){border:0}
+#top .case-main .more{border-bottom:0}
+#top .fn{border-top:0;padding-top:0}
+#top .ctabs-l [role=tab]{border-top:0}
+
+/* A2. Repeated numbering and small service labels */
+#top .ill,#top .chn,#top .ctabs-l [role=tab] .n,#top .ch-h>.lbl,#top .live-h,#top ol.hy .no{display:none}
+#top .ctabs-l [role=tab] .t{margin-top:0;padding-top:14px}
+
+/* A3. Type floor: nothing that carries meaning below 15px, sans instead of mono 12–13 */
+#top .case-main :is(.lbl,.eff-s,.flow .k,.chk .lbl),#top .case-hero .meta .lbl{font:400 15px/22px var(--f-sans)!important;letter-spacing:0!important;text-transform:none!important}
+#top .case-main .eff-r .eff-s{color:var(--ink-3)!important}
+#top .fn{font-size:15px;line-height:24px}
+#top :is(.case-main,.case-hero) :is(.live-cap,figure>figcaption){font-size:16px;line-height:24px}
+
+/* A4. Comb: ragged short last lines */
+#top :is(.case-main,.case-hero) :is(p,li,dd,dt,.rx-find,figcaption){text-wrap:pretty}
+
+/* A5. Hero meta: 4 narrow columns → 2×2 */
+#top .case-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;padding-block:0}
+#top .case-hero .meta>div{display:grid;gap:4px}
+#top .case-hero .meta dd{font-size:17px;line-height:26px;color:var(--ink)}
+
+/* ================= B. scan structure ================= */
+
+/* B1. Hero result: the answer to "what came out of it" on the first screen */
+#top .case-hero .hres{margin-top:var(--cs-media,56px);max-width:880px}
+#top .hres-h{font:500 15px/22px var(--f-sans);letter-spacing:0;color:var(--ink-3)}
+#top .hres ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+#top .hres li{display:grid;gap:8px;align-content:start;margin:0;padding:0}
+#top .hres li::before{content:none}
+#top .hres b{font:500 clamp(40px,2.4vw + 18px,56px)/1 var(--f-sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+#top .hres li span{font-size:17px;line-height:25px;color:var(--ink-2);text-wrap:pretty}
+#top .hres>p{margin-top:24px;font-size:17px;line-height:26px;color:var(--ink-2)}
+#top .hres>p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+@media(max-width:767px){#top .hres ul{grid-template-columns:1fr;gap:20px}}
+
+/* B2. One-column lists with a bold lead: problems, JTBD, research */
+#top :is(.plist,.jt,.rs){list-style:none;margin:0;padding:0;display:grid;gap:24px}
+#top :is(.plist,.jt,.rs)>li{margin:0;padding:0}
+#top :is(.plist,.jt,.rs)>li::before{content:none}
+#top .sec>p+:is(.plist,.jt,.rs){margin-top:24px}
+#top :is(.jt,.rs)>li>b{display:block;font-size:var(--fs-body);line-height:1.5;font-weight:500;color:var(--ink)}
+#top :is(.jt,.rs)>li>p{margin-top:4px;color:var(--ink-2)}
+#top .plist>li>b{color:var(--ink);font-weight:500}
+#top .sh+.jt{margin-top:var(--cs-h2,32px)}
+#top .jt+.rs,#top .sec>.stk-g+.rs{margin-top:var(--cs-media,56px)}
+/* stickies: author line is part of the note, keep it readable */
+#top .stk>figcaption.au:not(#_){margin-top:12px;font-size:13px;line-height:18px}
+#top .rs{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+@media(max-width:767px){#top .rs{grid-template-columns:1fr;gap:24px}}
+
+/* B3. Contribution: one column (two narrow columns made the comb) */
+#top .contrib{columns:1}
+#top .contrib li{margin-bottom:12px}
+
+/* B4. Finale: the result section is the second anchor after the hero */
+#top .sec.fin .eff-r{margin-top:var(--cs-media,56px)}
+#top .sec.fin .eff-r li{grid-template-columns:160px minmax(0,1fr)}
+#top .sec.fin .eff-v{font-size:clamp(32px,1.2vw + 22px,40px);line-height:1}
+@media(max-width:767px){#top .sec.fin .eff-r li{grid-template-columns:1fr}}
+
+/* A5 mobile: 2×2 is still too narrow at 390 → one column, label left of value */
+@media(max-width:599px){
+  #top .case-hero .meta{grid-template-columns:1fr;gap:12px}
+  #top .case-hero .meta>div{grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline}
+  #top .case-hero .meta dd{font-size:16px;line-height:24px}
+}
+
+/* B5. Metrics in the case colour so they don't get lost (owner). Light theme: darkened for ≥3:1 on large text */
+#top :is(.hres b,.sec.fin .eff-v){color:var(--tint)}
+html[data-theme="light"] #top :is(.hres b,.sec.fin .eff-v){color:color-mix(in oklch,var(--tint) 70%,#000)}
+
+/* B6. Variants without nested tabs: the released one full width, rejected ones side by side, verdict + reason visible at once */
+#top .cmp>figure.wide{grid-column:1/-1}
+#top .cmp>figure.ok{background:color-mix(in srgb,var(--up) 9%,var(--s1))}
+#top .cmp>figure.no>.why{margin-bottom:20px}
+#top .cmp>figure.no img{margin-top:auto}
+#top .cmp>figure>.lbl.ok{color:var(--up)}
+#top .cmp>figure>.lbl.no{color:var(--ink-3)}
+#top .cmp .ttl{font-size:17px;line-height:24px}
+#top .cmp .why{font-size:16px;line-height:24px;color:var(--ink-2)}
+#top .cmp>figure.no img{opacity:.85}
+
+/* ================= C. r15b — after unslop / fundamentals / hiring-lead reviews ================= */
+
+/* C1. Hero: results right under the lead (first screen), cover after them; meta cells align to the top, no centring */
+#top .case-hero>.hres{margin-top:var(--cs-media,56px)}
+#top .case-hero>.hres+.cv{margin-top:var(--cs-media,56px)}
+#top .case-hero .meta,#top .case-hero .meta>div{align-items:start}
+
+/* C2. One accent per case: case tint for TOC, tabs and links (indicator colours stay inside the charts) */
+#top .toc a.on::before{background:var(--tint)}
+#top .case-main p a:not(.btn),#top .hres>p a{text-decoration-color:var(--tint)}
+#top .ctabs-l{gap:32px;justify-content:flex-start}
+#top .ctabs-l [role=tab]{flex:none;min-width:0;padding-bottom:12px}
+#top .ctabs-l [role=tab] .t{padding-top:0}
+#top .ctabs-l [role=tab]::before{top:auto;bottom:0;background:var(--tint)}
+#top .ctabs-n .lbl{color:var(--ink-3)}
+
+/* C3. Problems as statements: one big line each + a quiet detail — a different density in the middle of the page */
+#top .pain{list-style:none;margin:var(--cs-h2,32px) 0 0;padding:0;display:grid;gap:28px;counter-reset:none}
+#top .pain>li{margin:0;padding:0}#top .pain>li::before{content:none}
+#top .pain .pain-t{font:500 clamp(21px,.95vw + 15.3px,28px)/1.25 var(--f-sans);letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+#top .pain .pain-d{margin-top:6px;font-size:17px;line-height:26px;color:var(--ink-3)}
+#top .pain .num{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* C4. Research: method on the left, finding on the right — one row each, not a 2×2 grid of equal cards */
+#top .rs{grid-template-columns:1fr;gap:20px}
+#top .rs>li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline}
+#top .rs>li>b{font-size:16px;line-height:24px;color:var(--ink-3);font-weight:500}
+#top .rs>li>p{margin:0;color:var(--ink)}
+@media(max-width:767px){#top .rs>li{grid-template-columns:1fr;gap:2px}}
+
+/* C5. Headings belong to what follows (proximity): less room below than above */
+#top .case-main .sec>.sh+*{margin-top:24px}
+
+/* C6. Released variant reads at a glance */
+#top .cmp>figure.ok{background:color-mix(in srgb,var(--up) 14%,var(--s1))}
+
+/* C8. Live scene: no blurred colour wash behind the chart (it came from the story frame, here it reads as decoration) */
+#top .sgv-bg{display:none}
+
+/* C10. Sticky task tabs: stay under the header while the reader is inside "Решения", move up when the header hides.
+   Full-width backdrop via box-shadow + clip-path (no pseudo boxes, so no horizontal overflow) */
+#top .ctabs-l{position:sticky;top:var(--hdr,64px);z-index:20;padding-top:12px;background:var(--bg);
+  box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax -1px);transition:top 200ms var(--e-out)}
+body:has(.hdr.hide) #top .ctabs-l,#top:has(.hdr.hide) .ctabs-l{top:0}
+@media(prefers-reduced-motion:reduce){#top .ctabs-l{transition:none}}
+
+/* C11. Slider of mockup screens: one screen at a time with its caption, swipe or arrows, "n / N" */
+#top .sld{position:relative;background:var(--s1);border-radius:var(--r-m,24px);padding:clamp(16px,2.4vw,32px)}
+#top .sld-t{display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:12px}
+#top .sld-t::-webkit-scrollbar{display:none}
+#top .sld-s{margin:0;scroll-snap-align:start;display:grid;align-content:start;gap:16px}
+#top .sld-s>img{display:block;width:100%;height:auto;border-radius:12px;outline:1px solid oklch(1 0 0/.1);outline-offset:-1px}
+#top .sld-s>figcaption{font-size:16px;line-height:24px;color:var(--ink-2);max-width:640px;padding-right:120px}
+#top .sld-s>figcaption b{color:var(--ink);font-weight:500}
+#top .sld-c{position:absolute;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);display:flex;align-items:center;gap:8px}
+#top .sld-n{min-width:48px;margin-right:4px;font-size:15px;line-height:20px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right}
+#top .sld-b{width:40px;height:40px;border:0;border-radius:20px;background:var(--s3);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#top .sld-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#top .sld-b:disabled{opacity:.35;cursor:default}
+@media(hover:hover) and (pointer:fine){#top .sld-b:not(:disabled):hover{background:var(--line-2,#34343A)}}
+#top .sld-b:active:not(:disabled){transform:scale(.97)}
+/* tall screens (popups): several side by side, the next one peeks */
+#top .sld.tall .sld-t{grid-auto-columns:min(300px,72%)}
+#top .sld.tall .sld-s>figcaption{padding-right:0}
+#top .sld.tall{padding-bottom:88px}
+html[data-theme="light"] #top .sld-s>img{outline-color:oklch(0 0 0/.1)}
+@media(max-width:599px){#top .sld-s>figcaption{padding-right:0}#top .sld{padding-bottom:72px}#top .sld-c{bottom:16px}}
+
+/* C12. Hero: no small "Результат" label above the numbers (owner) — kept for screen readers only */
+#top .hres-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#top .hres ul{margin-top:0}
+
+/* C10c. Pinned tabs: the edge fade (mask) also made the backdrop transparent and notes showed through → no mask on the pinned bar;
+   backdrop extends 12px below the tabs so content never touches them */
+#top .ctabs-l:is(.sc,.sl){-webkit-mask-image:none;mask-image:none}
+#top .ctabs-l{clip-path:inset(0 -100vmax -12px)}
+
+/* C13. Cover opens the prototype (popup of #proto): whole cover clickable + a visible pill for touch and keyboard */
+#top .cv[data-proto-open]{cursor:pointer}
+#top .cv-try{position:absolute;z-index:3;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 20px;border:0;border-radius:22px;
+  background:#F4F4F5;color:#0A0A0B;font:500 15px/20px var(--f-sans);box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;transition:transform 160ms var(--e-out)}
+#top .cv-try svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#top .cv-try:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){#top .cv-try:hover{background:#fff}}
+@media(max-width:599px){#top .cv-try{left:12px;bottom:12px;height:40px;padding:0 14px 0 16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#top .cv-try{transition:none}}
+
+/* C14. Prototype: heading and the hint live inside the panel, above the stage */
+#top .live.proto>.pr-h{max-width:640px;padding:clamp(24px,2.4vw,32px) 0 clamp(20px,1.6vw,24px)}
+#top .live.proto>.pr-h h2{margin:0;font-size:var(--cs-h2s,clamp(24px,1.1vw + 17.5px,32px));line-height:1.2;color:#fff}
+#top .live.proto>.pr-h p{margin-top:8px;font-size:17px;line-height:26px;color:#BDBDC4}
+/* C14b. More room between the hint and the stage; full-screen button in the panel corner, 24px from both edges (= panel padding) */
+#top .live.proto>.pr-h{padding-bottom:clamp(28px,2.4vw,40px);padding-right:64px}
+#top .live.proto .hps:not(.open)>.hpx{top:calc(24px - var(--prh,120px));right:0;width:40px;height:40px}
+
+/* C15. Finale: no hairline after the last metric and above "Как считали" (owner) */
+#top .sec.fin .eff-r>li:last-child{border-bottom:0}
+#top .sec.fin .eff-more{border-top:0}
+
+/* C16. Tab panels: the heading sits at the same spot in every tab (no margin collapsing through hidden panels), and closer to its text */
+#top .ctabs.on>.ctabs-p{display:flow-root;margin:0}
+#top .ctabs-p>.ch-h h3{margin-top:0}
+#top .ctabs-p>.ch-h+*{margin-top:16px}
+#top .ctabs-p>.ch-h{margin-bottom:0}
+
+/* C17. Prototype credit under the stage (owner) */
+#top .live.proto>.pr-note{margin:16px 0 0;padding-bottom:4px;font-size:15px;line-height:22px;color:#9C9CA5;text-align:left}
+#top .live.proto>.pr-note{display:flex;align-items:center;gap:10px}
+#top .live.proto>.pr-note>img{flex:none;width:20px;height:20px;margin:0}
+#top .live.proto>.pr-note{align-items:flex-start}#top .live.proto>.pr-note>img{margin-top:1px}
+/* C17b. Credit stays quiet: dimmer text (still ≥4.5:1 on the panel), icon toned down */
+#top .live.proto>.pr-note{color:#80808A;margin-top:12px}
+#top .live.proto>.pr-note>img{width:16px;height:16px;margin-top:3px;opacity:.7;filter:saturate(.6)}
+
+/* ================= D. Spacing & surface system (r15d, owner: "система отступов, чтобы не прыгали") =================
+   One scale, each step ≈ 2× the previous (gap between groups ≥ 2× gap inside a group). Every vertical gap on the case page
+   takes one of these roles — nothing else:
+     --sp-1   8      label → value, number → its caption
+     --sp-2  16      text → text (p+p), media → its caption, heading h3 → its text in a card
+     --sp-3  24      section/tab heading → content; block → its "Подробнее"; panel inner padding (desktop)
+     --sp-4  40–56   text ↔ media/panel, block ↔ block inside a section or tab
+     --sp-5  64–104  sub-articles inside a tab (dec), section → footnote
+     --sp-6 112–176  section ↔ section
+   Surfaces: one panel radius (--rad-p 16), one media radius inside panels (--rad-m 10), one panel padding (--pad-p),
+   so every panel's content sits on the same inner edge. */
+#top{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:round(clamp(40px,1.905vw + 32.6px,56px),4px);--sp-5:round(clamp(64px,3.81vw + 49.1px,104px),4px);--sp-6:round(clamp(112px,6.476vw + 86.7px,176px),4px);
+  --rad-p:16px;--rad-m:10px;--pad-p:clamp(16px,1.6vw + 6px,24px);
+  --cs-para:var(--sp-2);--cs-head:var(--sp-3);--cs-h2:var(--sp-3);--cs-cap:var(--sp-2);--cs-pair:var(--sp-3);--cs-media:var(--sp-4);--cs-block:var(--sp-5);--cs-sec:var(--sp-6)}
+
+/* D1. headings → content: always --sp-3 (fixes "Что решал я" 0px and "Как я решал" 12px) */
+#top .case-main .sec>.sh+*{margin-top:var(--sp-3)}
+#top .sec>.sh+.ctabs>.ctabs-l,#top .sec>.sh+.ctabs{margin-top:0}
+#top .sec>.sh+.ctabs{padding-top:calc(var(--sp-3) - 12px)}
+#top .ctabs-p>.ch-h+*,#top .dec>h3+*{margin-top:var(--sp-3)}
+#top .ctabs-l{margin-bottom:var(--sp-4)}
+
+/* D2. text → text and captions: --sp-2 everywhere */
+#top :is(.sec,.ctabs-p,.dec)>p+p{margin-top:var(--sp-2)}
+#top .ctabs-p>.live+.live-cap,#top .live.proto>.pr-note,#top .sld-s{row-gap:var(--sp-2)}
+#top .ctabs-p>.live+.live-cap,#top .live.proto>.pr-note{margin-top:var(--sp-2)}
+#top .sld-s{gap:var(--sp-2)}
+
+/* D3. block ↔ block and text ↔ media: --sp-4; "Подробнее"/"Как считали" after a block: --sp-3 */
+#top .case-hero>*+*:not(h1+.t-lead){margin-top:var(--sp-4)}
+#top .case-hero>h1+.t-lead{margin-top:var(--sp-3)}
+#top :is(.sec,.ctabs-p)>*+details.more,#top .sec.fin>.eff-r+.eff-more{margin-top:var(--sp-3)}
+#top .ctabs-p>*+article.dec{margin-top:var(--sp-5)}
+
+/* D4. surfaces: one radius, one padding, one inner edge */
+#top :is(.cv,.live,.live.proto,.live.ins,.cmp>figure,.sld,.plate,.sec.band::before){border-radius:var(--rad-p)}
+#top :is(.cmp>figure,.sld,.plate.sg-risk){padding:var(--pad-p)}
+#top .live.proto{padding-inline:var(--pad-p);padding-bottom:var(--pad-p)}
+#top .live.proto>.pr-h{padding-top:var(--pad-p);padding-bottom:var(--sp-4)}
+#top .live.proto .hps:not(.open)>.hpx{top:calc(var(--pad-p) - var(--prh,120px))}
+#top .sld-c{right:var(--pad-p);bottom:var(--pad-p)}
+#top .sld.tall{padding-bottom:calc(var(--pad-p) + 64px)}
+#top :is(.cmp img,.sld-s>img,.hpf,.plate img){border-radius:var(--rad-m)}
+#top .stk-g{gap:var(--sp-3)}
+#top .cmp{gap:var(--sp-3)}
+#top .sec.fin#result{padding:var(--pad-p)}
+#top .cv-try{left:var(--pad-p);bottom:var(--pad-p)}
+
+/* D5. type: one body size for running text, one secondary size; proto heading = section h2 */
+#top .live.proto>.pr-h h2{font-size:clamp(26px,1.19vw + 18.86px,36px);line-height:1.18;letter-spacing:-.02em}
+#top .live.proto>.pr-h p,#top .contrib li{font-size:var(--fs-body);line-height:1.6}
+#top :is(.hres li span,.pain .pain-d,.cmp .why,.sld-s>figcaption){font-size:16px;line-height:24px}
+#top .cmp .ttl{font-size:var(--fs-body);line-height:1.4;font-weight:500}
+#top .cmp .why{color:var(--ink-2)}
+#top .cmp>figure>.ttl{margin-top:var(--sp-1)}#top .cmp>figure>.why{margin-top:var(--sp-1)}
+#top .hres li{gap:var(--sp-1)}
+#top .sld-s>figcaption{margin-top:0}
+
+/* D6. More air inside panels (owner): one padding for every panel, 20 → 40 */
+#top{--pad-p:round(clamp(20px,1.6vw + 17px,40px),4px)}
+
+/* C18. Cover: signals card (indicator added, arrows + dots) instead of the old side crop */
+#top .cv-signals .cv-sat.sig{width:25%;right:3%;left:auto;top:36%;border-radius:var(--rad-m);background:#fff}
+@media (max-width:640px){#top .cv-signals .cv-sat.sig{display:none}}
+
+/* D7. Owner: bigger panel radius; media inside keeps its own smaller radius (padding 40 > 24 → separate surfaces) */
+#top{--rad-p:24px;--rad-m:12px}
+
+/* D8. Annotation pins: one size and type (colour in D8b: deeper tint, white digits) */
+#top .pin,#top .pin.hot{width:28px;height:28px;font:600 14px/28px var(--f-sans,inherit);box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 25%,transparent)}
+
+/* D9. Prototype frame: no light background behind the dark iframe (white specks at rounded corners) */
+#top .hpf{background:#131316;box-shadow:none}
+[data-theme="light"] #top .hpf{box-shadow:0 0 0 1px oklch(0 0 0 / .1)}
+
+/* D10. Rhythm review fixes */
+@media (max-width:599px){#top .sld:not(.tall){padding-bottom:calc(var(--pad-p) + 56px)}}
+@media (max-width:1023px){#top .case-main>.sec.band{--bw:100%}}
+#top .case-main>.sec.band::before{border-radius:var(--rad-p)}
+#top .live.ins{padding:0 var(--pad-p) var(--pad-p)}
+#top .ctabs-p *{scroll-margin-top:40px}
+#top .pain{gap:var(--sp-3)}#top .pain .pain-d{margin-top:var(--sp-1)}
+#top .rs{gap:var(--sp-3)}#top .contrib li{margin-bottom:var(--sp-2)}
+#top .cmp>figure>img{margin-top:var(--sp-2)}
+@media (min-width:768px){#top .rs>li{grid-template-columns:200px minmax(0,1fr)}}
+
+/* D11. Concentric radii (owner): panel radius = inner media radius + panel padding, so the panel wraps its content */
+#top{--rad-m:12px;--rad-p:calc(var(--rad-m) + var(--pad-p))}
+
+/* D12. Sticky-note shadow was cut at the section edge: content-visibility:auto clips paint overflow */
+#top .case-main>.sec{content-visibility:visible}
+
+/* D13. Light theme: clean, cool, soft shadows; inside panels — outline only (grey shadow on a tinted panel reads as dirt) */
+[data-theme="light"] #top{--sh-screen:0 0 0 1px oklch(0 0 0 / .08),0 16px 32px -20px rgba(20,24,40,.16);--sh-float:0 0 0 1px oklch(0 0 0 / .08),0 20px 40px -24px rgba(20,24,40,.18)}
+[data-theme="light"] #top .stk{box-shadow:0 1px 2px rgba(20,24,40,.06),0 12px 24px -14px rgba(20,24,40,.22)}
+[data-theme="light"] #top :is(.cmp>figure,.sld,.plate,.live.ins) img{box-shadow:0 0 0 1px oklch(0 0 0 / .08)}
+
+/* D14. Owner: radii were too big. Outer panels 20–28, media inside 8, buttons inside panels — rounded squares 12 */
+#top{--rad-m:8px;--rad-p:round(clamp(20px,.6vw + 18px,28px),4px);--rad-b:12px}
+#top :is(.sld-b,.live.proto .hpx,.cv-try,.live .hp-open){border-radius:var(--rad-b)}
+
+/* D15. Typography review fixes */
+#top{font-variant-numeric:normal}
+#top :is(.hres b,.sec.fin .eff-v){font-variant-numeric:normal;letter-spacing:-.02em}
+#top .sld-n{font-variant-numeric:tabular-nums}
+#top .stk p{line-height:1.45}
+#top .case-main .contrib>li:not(#_){font-size:var(--fs-body);line-height:1.6}
+#top :is(.cmp .why,.sld-s>figcaption):not(#_){color:var(--ink-2)}
+#top .toc a{font-size:15px;line-height:22px}
+#top :is(.cnav-n,.next .lbl){font:400 15px/22px var(--f-sans);letter-spacing:0}
+#top .t-foot{font-size:15px;line-height:22px}
+#top .ctabs-p>.ch-h h3{letter-spacing:-.015em}
+#top .dec>h3{line-height:1.3}
+#top .more>summary::after{width:10px;height:10px}
+
+/* E1. Next case: one card — text + CTA on the left, the whole next cover on the right (was a random crop strip) */
+#top .next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:var(--sp-4);margin-top:var(--sp-5);padding:var(--pad-p);border-radius:var(--rad-p);background:var(--s1);transition:background-color 200ms var(--e-out)}
+#top .next .nx-t{display:flex;flex-direction:column;align-items:flex-start}
+#top .next .lbl{color:var(--ink-3)}
+#top .next h2{margin-top:var(--sp-2);font-size:clamp(24px,.8vw + 19px,30px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+#top .next .nx-go{display:inline-flex;align-items:center;gap:8px;margin-top:var(--sp-3);height:44px;padding:0 16px 0 20px;border-radius:var(--rad-b);background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
+#top .next .nx-go svg{transition:transform 200ms var(--e-out)}
+#top .next .cv{margin:0;aspect-ratio:1200/640;border-radius:var(--rad-m);overflow:hidden}
+#top .next .cv-scene{inset:0;top:0;height:100%}
+#top .next .cv img{transition:transform 300ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){
+  #top .next:hover{background:var(--s2)}
+  #top .next:hover .nx-go svg{transform:translateX(3px)}
+  #top .next:hover .cv-main{transform:scale(1.02)}
+}
+#top .next:active .nx-go{transform:scale(.97)}
+#top .next:focus-visible{outline:2px solid var(--tint);outline-offset:4px}
+@media (max-width:767px){
+  #top .next{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  #top .next .cv{order:-1}
+}
+@media (prefers-reduced-motion:reduce){#top .next *{transition:none!important}}
+#top .next{box-sizing:border-box;width:min(880px,calc(100% - 40px));max-width:none;margin-inline:auto}
+/* E2. Next-case thumbnail: the whole main screen, no crops, no floating satellites (works for every case's cover) */
+#top .next .cv,#top .next .cv-scene,#top .next .cv-main{translate:none}
+#top .next .cv-scene{inset:0;top:0;height:100%;transform:none}
+#top .next .cv .cv-main,#top .next .cv-options .cv-main{position:absolute;inset:0;width:100%;height:100%;left:0;top:0;right:auto;object-fit:cover;object-position:0 0;border-radius:0;box-shadow:none;aspect-ratio:auto}
+#top .next .cv :is(.cv-sat,.cv-live,.s1,.s2){display:none}
+#top .next .cv .cv-main{transform:scale(1.55);transform-origin:58% 46%;transition:scale 300ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){#top .next:hover .cv .cv-main{transform:scale(1.55);scale:1.03}}
+#top .next .cv-options .cv-live{display:block;position:absolute;inset:0;z-index:2}
+#top .next .cv-options .cv-live .cv-x{display:none}
+#top .next .cv-options .cv-live .s1{display:block;position:absolute;width:44%;left:44%;top:16%;border-radius:var(--rad-m);box-shadow:var(--sh-float)}
+
+/* E3. Result list: no hairline above the first row; text → list = --sp-4, list → «Как считали» = --sp-4 */
+#top .sec.fin .eff-r>li:first-child{border-top:0;padding-top:0}
+#top .sec.fin .eff-r>li:last-child{padding-bottom:0}
+#top .sec.fin .eff-r+.eff-more{margin-top:var(--sp-4)}
+#top .sec.fin .eff-more>summary{padding-block:0}
+/* D8b. Owner: white digits on pins; fill deepened a bit so white stays readable */
+#top .pin,#top .pin.hot{background:color-mix(in srgb,var(--tint) 82%,#000);color:#fff}
+/* E4. Next-case preview: a dedicated crop of the case's main window, centred on the case backdrop (no CSS cropping of the hero cover) */
+#top .next .nx-p{display:grid;place-items:center;aspect-ratio:16/10;padding:8%;border-radius:var(--rad-m);background:var(--cvbg,#19212E);overflow:hidden}
+#top .next .nx-p img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px oklch(1 0 0 / .1),0 16px 32px -16px rgba(0,0,0,.7);transition:scale 300ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){#top .next:hover .nx-p img{scale:1.03}}
+@media (max-width:767px){#top .next .nx-p{order:-1}}
+#top .next .nx-p{position:relative;display:block;padding:0}
+#top .next .nx-p img{position:absolute;left:12%;top:12%;width:82%;border-radius:8px 8px 0 0}
+
+#top .ctabs-p>.fg-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--sp-4)}
+#top .fg-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 16px;border-radius:var(--rad-b);background:var(--s2);color:var(--ink);font-size:15px;font-weight:500;line-height:20px;text-decoration:none;transition:background-color 160ms var(--e-out)}
+#top .fg-btn .fg-logo{flex:none;width:12px;height:18px}
+#top .fg-btn .fg-ext{flex:none;color:var(--ink-3);transition:transform 160ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){#top .fg-btn:hover{background:var(--s3)}#top .fg-btn:hover .fg-ext{transform:translate(2px,-2px)}}
+#top .fg-btn:active{transform:scale(.97)}
+#top .fg-btn:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#top .fg-btn,#top .fg-btn *{transition:none}}
+/* E5b. Owner: the reviewer must see which task the links belong to — caption names the tab's task; aria-label carries it too */
+#top .ctabs-p>.fg-links{display:block}
+#top .fg-links .fg-h{margin:0;color:var(--ink-3);font-size:15px;line-height:22px}
+#top .fg-links .fg-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--sp-2)}
+#top .ctabs-p>.fg-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--sp-2)}
+#top .ctabs-p>.fg-links+*{margin-top:var(--sp-3)}
+#top .fg-links .fg-btn{min-height:36px;padding:0 10px 0 12px;gap:8px;font-size:15px;background:var(--s1)}
+#top .fg-links .fg-btn .fg-logo{width:10px;height:15px}
+#top .fg-links .fg-btn .fg-ext{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine){#top .fg-links .fg-btn:hover{background:var(--s2)}}
+@media (max-width:599px){#top .fg-links .fg-btn{min-height:40px}}
+/* E5d. Owner: links after the task description */
+#top .ctabs-p>p+.fg-links{margin-top:var(--sp-3)}
+#top .ctabs-p>.fg-links+*{margin-top:var(--sp-4)}
+
+/* F1. Final rhythm review */
+#top .toc,#top .case-body>.toc{z-index:21}
+#top .fg-links .fg-btn{background:var(--s2)}
+@media (hover:hover) and (pointer:fine){#top .fg-links .fg-btn:hover{background:var(--s3)}}
+#top .case-main .fn{margin-top:var(--sp-3)}
+#top .dec .side{column-gap:var(--sp-4)}
+@media (max-width:599px){#top .ctabs-l [role=tab] .t,#top .cv-try{font-size:15px}}
+#top .sgv-tb button,#top .sgv.m .sgv-tb button{font-size:15px}
+#top .case-hero .meta{row-gap:var(--sp-3)}
+#top .case-hero .meta>div{gap:0}
+#top .next .nx-p img{left:8%;top:10%;width:84%}
+#top .cv .cv-main{border-radius:var(--rad-m)}
+
+/* F2. Final typography/surfaces review */
+#top :is(.cmp>figure,.sld,.plate,.anno,.cv-scene,.live.ins) img:not(.sgv img){outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px}
+[data-theme="light"] #top :is(.cmp>figure,.sld,.plate,.anno,.cv-scene,.live.ins) img:not(.sgv img){outline-color:oklch(0 0 0 / .1)}
+#top{--sh-screen:0 24px 48px -24px rgba(0,0,0,.85);--sh-float:0 32px 64px -20px rgba(0,0,0,.9)}
+[data-theme="light"] #top{--sh-screen:0 16px 32px -20px rgba(20,24,40,.16);--sh-float:0 20px 40px -24px rgba(20,24,40,.18)}
+[data-theme="light"] #top :is(.cmp>figure,.sld,.plate,.live.ins) img{box-shadow:none}
+#top .sgv img{box-shadow:none;outline:0}
+@media (max-width:599px){#top{--pad-p:20px;--rad-p:28px}}
+#top .cv-scene>img{border-radius:var(--rad-m)}
+[data-theme="light"] #top .cv-try{box-shadow:var(--sh-float)}
+#top :is(.nx-go,.cv-try) svg,#top .fg-links .fg-btn .fg-ext{width:18px;height:18px}
+#top :is(.fg-btn,.sld-b,.cv-try,.next,.hpx){-webkit-tap-highlight-color:transparent}
+#top .fg-btn{transition:background-color 160ms var(--e-out),transform 160ms var(--e-out)}
+#top .next .nx-go{transition:transform 160ms var(--e-out)}
+#top .ctabs-p>.live-cap{color:var(--ink-2)}
+#top :is(.hres>p,.meta dd){font-size:16px;line-height:24px}
+#top .pain .num{font-variant-numeric:normal}
+#top .next h2{font-size:clamp(22px,.95vw + 14.4px,28px);line-height:1.25}
+/* F3. Owner disliked the muddy green fill of «В релизе»: neutral panel like the others + soft tint glow from the top edge */
+#top .cmp>figure.ok{background:radial-gradient(90% 55% at 50% 0%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 75%),var(--s1)}
+[data-theme="light"] #top .cmp>figure.ok{background:radial-gradient(90% 55% at 50% 0%,color-mix(in srgb,var(--tint) 14%,transparent),transparent 75%),var(--s1)}
+
+/* F4 (rollout review): flow schemes .sx — no outlines, tint fill instead of shared blue */
+#top .sx .s{outline:0;background:var(--s2)}
+#top .sx .f{box-shadow:none;background:color-mix(in srgb,var(--tint) 14%,var(--s2))}
+#top .sx .f .k{color:color-mix(in srgb,var(--tint) 70%,var(--ink))}
+#top .sx .ar::before{border-color:var(--ink-3)}
+#top .sx .ar::after{border-left-color:var(--ink-3)}
+
+/* F5 (rollout review): chart captions 16/24 sans (were 13px mono, below the 15px floor) */
+#top .chart>figcaption.chart-cap:not(#_){font:400 16px/24px var(--f-sans);color:var(--ink-2);margin-top:var(--sp-3);text-wrap:pretty}
+
+/* F6 (rollout review): legend numbers styled like pins */
+#top .legend li::before{background:color-mix(in srgb,var(--tint) 82%,#000);color:#fff}
+
+/* G1: «Как поймём, что получилось» — metric tree + hypothesis + success criteria in «Задача» */
+#top .goal{margin-top:var(--sp-5)}
+#top .goal>h3{margin:0 0 var(--sp-3)}
+#top .goal-f{max-width:none;margin:0 0 var(--sp-2);padding:var(--sp-3) var(--pad-p);border-radius:var(--rad-p);background:var(--s1);font-size:clamp(17px,.4vw + 15.5px,20px);line-height:1.5;text-wrap:pretty}
+#top .goal-f b{color:var(--tint);font-weight:600}
+#top .goal>p:not(.goal-f){margin:0 0 var(--sp-4);color:var(--ink-2)}
+#top .goal>p.goal-f:not(#_){max-width:none}
+/* G2: English metric names under criteria and result metrics */
+#top .goal .rs>li>b .en{display:block;margin-top:2px;font-weight:400;font-size:15px;line-height:22px;color:var(--ink-3)}
+#top .eff-r p.en:not(#_){margin-top:var(--sp-1);font-size:15px;line-height:22px;color:var(--ink-3)}
+
+/* English metric names: one step quieter than captions (ink-4 is AA-safe in both themes) */
+#top .en:not(#_):not(#__){color:var(--ink-4)}
+/* sticky notes: author line and cursor label up to the text floor (owner rule >=15px; cursor is a label, 13) */
+#top .stk>figcaption.au:not(#_):not(#__){font-size:15px;line-height:20px}
+#top .fcur span:not(#_){font-size:13px;line-height:16px}
+
+/* ================= G. Cross-case audit fixes (2026-12-08, skills review: layout / ui / type) ================= */
+/* G1. Before/after cards: the screenshot follows its text at --sp-2, never pushed to the card bottom */
+#top .cmp>figure>:is(img,.mm-ph):last-child:not(#_):not(#__):not(#___){margin-top:var(--sp-2);padding-top:0}
+#top .cmp>figure{align-content:start}
+.p-formulas .fx-alts>figure img:not(#_){margin-top:var(--sp-2)}
+/* G2. Chart panels join the surface system: one radius, one padding */
+#top .chart:not(#_){border-radius:var(--rad-p);padding:var(--pad-p)}
+#top .flow{--acc:var(--tint,var(--acc))}
+#top .flow>.nd:not(#_){border-radius:var(--rad-m)}
+/* G3. Captions: 16 below their media, one size (16/24) and one colour at every width */
+#top .chart>figcaption.chart-cap:not(#_):not(#__),#top.p-ds .iso-c:not(#_){margin-top:var(--sp-2)}
+#top :is(.cmp .why,.sld-s>figcaption,.live-cap,.plate>figcaption,.chart-cap,.iso-c):not(.live *):not(#_):not(#__){font-size:16px;line-height:24px;color:var(--ink-2)}
+/* G4. Plates: same padding as the other panels (was 16 at 390, uneven 32/40/28 on .plate.art) */
+#top .plate:not(#_){padding:var(--pad-p)}
+/* G5. Prototype credit: 16 below the prototype on every case (was 24 on profile, armbrok, samolet) */
+#top .live.proto>.pr-note:not(#_):not(#__){margin-top:var(--sp-2)}
+/* G6. Floya roles: separate panels, not one slab */
+#top.p-floya .fy-roles:not(#_){gap:var(--sp-3)}
+#top.p-floya .fy-card>h4+p:not(#_){margin-top:var(--sp-1)}
+/* G7. MyMental result numbers: same size as every other case */
+#top.p-mymental .sec.fin .eff-v:not(#_),#top.p-mymental .sec .eff-r .eff-v:not(#_){font-size:clamp(32px,1.2vw + 22px,40px);line-height:1}
+/* G8. ArmBrok before/after at phone width: one column so captions keep a readable line */
+@media(max-width:767px){#top.p-armbrok .ab-cmp:not(#_){grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}#top.p-armbrok .ab-cmp>figure:not(#_){padding:var(--pad-p)}#top.p-armbrok .ab-cmp>figure>img:not(#_){width:min(100%,240px)}}
+/* G9. Full phone screens: corner = 10.9% of the short side (owner rule), on every case */
+#top:is(.p-armbrok,.p-mymental,.p-samolet,.p-geos) :is(.sld-s,.cmp>figure)>img:is([width="750"][height="1624"],[width="750"][height="1623"],[width="375"][height="812"],[width="740"][height="1602"]):not(#_):not(#__){border-radius:10.9%/5.03%}
+#top:is(.p-mymental,.p-samolet) .sld-s>img[width="750"][height="1768"]:not(#_):not(#__){border-radius:10.9%/4.62%}
+#top.p-mymental .sld-s>img[width="750"][height="2208"]:not(#_):not(#__){border-radius:10.9%/3.7%}
+#top .next .nx-p.nx-ph img:not(#_):not(#__){border-radius:10.9% 10.9% 0 0/7.43% 7.43% 0 0}
+/* G10. Segmented controls inside panels: rounded squares like every other in-panel button */
+#top :is(.onb-sw,.pr-sw,.fl-seg,.oba-l):not(#_){border-radius:var(--rad-b)}
+#top :is(.onb-sw,.pr-sw,.fl-seg) button:not(#_){border-radius:8px}
+#top .cmp>figure>.why:not(#_):not(#__){margin-bottom:0}
+/* G11. Hero cover: freemove phone off the top panel edge */
+@media(min-width:600px){#top .case-hero .cv-freemove .s1:not(#_){top:9%}}
+
+/* ================= I. checklist polish (2026-12-08, review C §1–5; owner-approved) =================
+   Whole px everywhere on the case page: clamp() sizes wrapped in round(), unitless line-heights replaced by
+   round(<factor>em, 2px) for running text (19/30, 17/28, 22/34) and round(…, 4px) for headings (36/44, 28/36, 22/28).
+   The selectors below repeat the rules that set the fractional values, so specificity and reach stay the same.
+   Tokens --sp-4/5/6, --pad-p and --rad-p are rounded at their definitions in part D (round(…, 4px)). */
+
+/* I1. Type tokens and running text */
+#top{--fs-body:round(clamp(17px,.1905vw + 16.26px,19px),1px);--fs-2:round(clamp(16px,.0952vw + 15.63px,17px),1px);--fs-cap:round(clamp(15px,.0952vw + 14.63px,16px),1px)}
+#top :where(.case-main,.case-hero) :where(p:not(.lbl,.t-small,.live-cap,.crop-hint,.n-xl,.n-m,.mono),li):where(:not(.live *,.eff *,.cv *,.toc *,.hpw *)){line-height:round(1.6em,2px)}
+#top :is(.pr-c>p,.contrib li,.jtbd dd,.legend li,.rx-out,.rxg>.rx .rx-find,.rx-find,.s30>ol>li,.s30>ol>li>p,.note p,.more ul.dash li,
+  .tabs [role=tabpanel]>.lbl+p,.cmp figure.txt p,.alts li,.dec-f dd.cost,.dgrid>.dec>p,.callout p,.outs li,.hy .if,.lbl.sub+.hy .if,.delta li,.later li){line-height:round(1.55em,2px)}
+#top :is(.outs li,.hy .if,.callout p){line-height:round(1.6em,2px)}
+#top .live.proto>.pr-h p,#top .contrib li,#top .case-main .contrib>li:not(#_){line-height:round(1.6em,2px)}
+#top .case-hero .t-lead{font-size:round(clamp(19px,.286vw + 17.9px,22px),1px);line-height:round(1.55em,2px)}
+#top .goal-f{font-size:round(clamp(17px,.4vw + 15.5px,20px),1px);line-height:round(1.5em,2px)}
+#top .cmp .ttl{line-height:round(1.4em,2px)}
+
+/* I2. Headings: base h1/h2/h3 at the same specificity as site.css (element only), so class rules still win */
+:where(#top) h1{font-size:round(clamp(32px,2.857vw + 14.86px,56px),1px);line-height:round(1.08em,4px)}
+:where(#top) h2{font-size:round(clamp(26px,1.19vw + 18.86px,36px),1px);line-height:round(1.18em,4px)}
+:where(#top) h3{font-size:round(clamp(19px,.357vw + 16.86px,22px),1px);line-height:round(1.36em,4px)}
+#top .live.proto>.pr-h h2{font-size:round(clamp(26px,1.19vw + 18.86px,36px),1px);line-height:round(1.18em,4px)}
+/* odd 28/35 → 28/36 */
+#top .pain .pain-t{font-size:round(clamp(21px,.95vw + 15.3px,28px),1px);line-height:round(1.25em,4px)}
+#top .next h2{font-size:round(clamp(22px,.95vw + 14.4px,28px),1px);line-height:round(1.25em,4px)}
+#top .next .nx-go,#top .hdr-back{line-height:20px}
+/* result numbers: 52.56 / 39.28 → 52 / 39 on a whole line box */
+#top .hres b{font-size:round(clamp(40px,2.4vw + 18px,56px),2px);line-height:1}
+#top .sec.fin .eff-v,#top.p-mymental .sec.fin .eff-v:not(#_),#top.p-mymental .sec .eff-r .eff-v:not(#_){font-size:round(clamp(32px,1.2vw + 22px,40px),1px);line-height:round(1em,2px)}
+#top.p-mymental .mm-scale b:not(#_){font-size:round(clamp(22px,.6vw + 17px,26px),1px);line-height:round(1.15em,2px)}
+
+/* I3. Hierarchy (§3): sub-headings were 22 on a 19 body (1.16) → 28/36 (1.47); tab title 28 → 30/36 (1.58) */
+#top .ctabs-p>.ch-h h3{font-size:round(clamp(24px,.714vw + 19.71px,30px),1px);line-height:round(1.2em,4px)}
+#top :is(.goal,.dec)>h3:not(#_){font-size:round(clamp(22px,.714vw + 17.71px,28px),1px);line-height:round(1.28em,4px);letter-spacing:-.015em}
+/* floya: card titles were 16 under a 19 body → 20/28 semibold, a heading inside the card */
+#top.p-floya .fy-card>h4:not(#_){font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+/* mymental: the hero panel title (20/28, 600) joins the case h3 step: 22/28, 500 */
+#top.p-mymental .mm-scale-h:not(#_){font-size:round(clamp(19px,.357vw + 16.86px,22px),1px);line-height:28px;font-weight:500;letter-spacing:0}
+
+/* I4. Off-scale spacing in small components (§1): 2/3/6/10/14/18/30 → 0/4/8/12/16/20/32 */
+#top .eff-r li>div{padding-top:4px}
+#top .goal .rs>li>b .en:not(#_){margin-top:0}
+#top .toc ol{gap:4px}
+#top .ctabs-l [role=tab]{padding-top:12px}  /* 14+20+12 → 12+20+12 = 44 */
+#top .fg-btn{gap:8px;padding:0 16px}
+#top .fg-links .fg-btn:not(#_){padding:0 12px}
+#top .flow>.nd:not(#_){gap:8px;padding:16px 20px 20px}
+@media (min-width:1024px){#top .flow>.nd:not(#_){padding:16px}}
+#top .sx .s,#top .sx .f{padding:16px 20px}
+#top.p-options .alts li{padding-block:16px}
+#top .rb-t{gap:12px}
+#top .rb-ax{padding-left:12px}
+@media (max-width:759px){#top .lane{gap:12px}}
+#top.p-ds .nm-c{gap:8px}
+#top.p-ds .pf-r{row-gap:4px;margin-bottom:12px}
+#top.p-ds .nd>.o{padding-top:12px}
+#top.p-ds .iso-t.sq:not(#_){border-radius:round(up,.9cqw,2px)}
+#top.p-floya .fy-card{padding:16px 16px 20px 56px}
+#top.p-floya .fy-card>.fy-rule{padding:8px 12px}
+#top.p-floya .fy-k:not(#_){padding:8px 12px 8px 32px}
+#top.p-floya .fy-k::before{top:10px}
+#top.p-floya .fy-k.web::before{top:12px}
+#top.p-mymental .mm-shift .lbl{margin-bottom:8px}
+#top.p-mymental .mm-k{gap:12px}
+#top.p-mymental .mm-flow>li{gap:4px;padding:12px 16px}
+/* before/after switch labels: 5/11 → 4/12, same 32px height (line box 20 → 22) */
+#top .oba .oba-l:not(#_){padding:4px 12px;line-height:22px}
+@media (max-width:600px){#top .oba .oba-l:not(#_){padding:4px 8px;line-height:18px}}  /* phones: 3/8 → 4/8, same 28px height */
+
+/* I5. Shadows (§4): light theme uses the site's soft panel shadow; dark .cmp screenshots .85 → .5 */
+#top .cmp figure img{box-shadow:0 24px 48px -24px rgba(0,0,0,.5)}
+html[data-theme="light"] #top .next .nx-p img{box-shadow:0 0 0 1px oklch(0 0 0 / .08),0 20px 40px -24px rgba(20,24,40,.18)}
+html[data-theme="light"] #top.p-mymental .mm-web{box-shadow:0 0 0 1px oklch(0 0 0/.1),0 20px 40px -24px rgba(20,24,40,.18)}
+/* I4b. leftovers found by the re-measure */
+#top.p-scripts .cmp>figure>img:not(.ed):not(#_):not(#__):not(#___){margin-top:var(--sp-2)}  /* was auto → 27.75 */
+#top .meta .meta-stores .fg-btn:not(#_){padding:0 12px 0 16px;gap:8px}
+#top.p-mymental .mm-hyp>li>b .en:not(#_){margin-top:0}
+@media(max-width:767px){#top .rs>li:not(#_){gap:4px}}
+@media(max-width:599px){#top.p-ds .ctb-r:not(#_){row-gap:8px}#top.p-mymental :is(.mm-wplate,.mm-duo,.mm-spec,.mm-grid4,.mm-ds) figcaption:not(#_){line-height:round(1.5em,2px)}}
+#top.p-floya .fy-ln:not(#_){margin-bottom:8px;padding:0 8px;line-height:24px}
+
+/* hero results: columns hug their content, equal 56px gutters (owner: col 1 and 2 looked cramped) */
+@media(min-width:768px){
+#top .hres ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(min-content,248px);justify-content:start;column-gap:56px}
+#top .hres b{min-width:max-content}
+}
+
+/* prelaunch fixes (agent E, report-B) */
+
+/* P1. Header on narrow screens: the case button shrinks, the title truncates with an ellipsis, ⌄ stays visible;
+   «NN / 11» hides below 400px so the title keeps some room */
+.hdr .cnav{flex:0 1 auto;min-width:0}
+.hdr .cnav-b{max-width:100%;min-width:0}
+.hdr .cnav-b .cnav-t{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hdr .cnav-b :is(.cnav-n,.cnav-i){flex:none}
+@media(max-width:399px){.hdr .cnav-b .cnav-n{display:none}}
+
+#top .fg-links .fg-btn:not(#_){background:transparent;box-shadow:inset 0 0 0 1px var(--line-2)}
+@media (hover:hover) and (pointer:fine){#top .fg-links .fg-btn:not(#_):hover{background:var(--s2)}}
+
+/* P3. Tab rows: wrap onto a second line on ≥768 instead of cutting the last tab (samolet);
+   edge fade on scrollable rows comes back as a sticky gradient (the mask made the pinned backdrop transparent, C10c) */
+@media(min-width:768px){#top .ctabs-l{flex-wrap:wrap;row-gap:8px}}
+#top .ctabs-l::before,#top .ctabs-l::after{content:"";position:sticky;z-index:1;flex:none;align-self:stretch;width:48px;pointer-events:none;opacity:0;transition:opacity 160ms var(--e-out)}
+#top .ctabs-l::before{order:-1;left:0;margin-right:-56px;background:linear-gradient(90deg,var(--bg),transparent)}
+#top .ctabs-l::after{order:99;right:0;margin-left:-56px;background:linear-gradient(270deg,var(--bg),transparent)}
+#top .ctabs-l.sc::after,#top .ctabs-l.sl::before{opacity:1}
+@media(min-width:768px){#top .ctabs-l::before,#top .ctabs-l::after{display:none}}
+@media(prefers-reduced-motion:reduce){#top .ctabs-l::before,#top .ctabs-l::after{transition:none}}
+
+/* P4. mymental result: «40 → 80%» and «31 → 22%» need a wider value column than 160px */
+@media(min-width:768px){#top.p-mymental .sec.fin .eff-r li:not(#_){grid-template-columns:200px minmax(0,1fr)}}
+
+/* P5. Light theme contrast (≥4.5:1): goal-formula words, active scheme kickers, «В релизе»/«Стало» */
+html[data-theme="light"] #top .goal-f b:not(#_){color:color-mix(in srgb,var(--tint) 60%,#000)}
+html[data-theme="light"] #top .flow .nd.a .k:not(#_){color:color-mix(in srgb,var(--acc) 50%,#000)}
+html[data-theme="light"] #top .lbl{--up:#157A45}
+
+/* P6. Touch targets at least 44px; padding plus an equal negative margin keeps the layout in place */
+#top .sec.fin details.eff-more>summary:not(#_){min-height:44px}
+.ftr-contacts a,.ftr .ftr-up{display:inline-block;padding-block:12px;margin-block:-12px}
+/* anchored to the top-right corner so the 44px area stays inside the story frame (it clips at its edges) */
+:is(.sgo,.p-compare,.p-profile) .onb-x::after{content:"";position:absolute;right:-6px;top:-6px;width:44px;height:44px}
+
+/* P7. options annotation pins: text at 15px (owner's minimum), pins grow to fit */
+#top .anno .pin:not(#_){width:28px;height:28px;font-size:15px;line-height:28px}
+
+/* P8. «Отклонили / В релизе» phone pairs: one column below 600px (two 150px columns were too narrow) */
+@media(max-width:599px){#top .cmp:has(>figure.ok,>figure.no):not(#_){grid-template-columns:minmax(0,1fr)}}
+
+/* P9. freemove: positive metrics in green, not the pink-red case accent (owner-approved); same tint logic as the other cases */
+#top.p-freemove :is(.hres b,.sec.fin .eff-v):not(#_){color:#19B36B}
+html[data-theme="light"] #top.p-freemove :is(.hres b,.sec.fin .eff-v):not(#_){color:color-mix(in oklch,#19B36B 70%,#000)}
+
+/* P10. floya: the sr-only lane label (≥768) gets no padding back from I4b */
+@media(min-width:768px){#top.p-floya .fy-ln:not(#_):not(#__){margin:0;padding:0}}

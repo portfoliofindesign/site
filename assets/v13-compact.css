@@ -1,0 +1,202 @@
+/* v13-compact.css — compact presentation for the 5 case pages (variant A). Loaded after site.css and v13-<case>.css.
+   Accent only via var(--acc)/var(--acc-fill). Hovers instant, no highlighted click areas, motion off under reduced motion.
+
+   .s30      «Кейс за 30 секунд» in the hero: div.s30 > p.lbl + ol > li × 3 (span.lbl Проблема / Что я сделал / Результат + p).
+             Optional ul.s30-steps inside a cell (signals: links to the three step tabs).
+   .ctabs    tabs for decisions / steps / versions (JS: v13-compact.js). .ctabs-l = tablist strip (mono index + short name,
+             active = 2 px accent line on top, like the hero timeline), .ctabs-p = panel, .ctabs-n = prev/next row.
+             Without JS (no html.js) the panels stay stacked and the strip is not built.
+   .rxg      research episodes side by side (3 / 2 columns ≥ 1024, stacked below).
+   .dec-x    a decision's «Из рабочих материалов» plate next to its «Варианты / Цена решения» (≥ 1024), stacked below.
+   .sub      a sub-head inside a merged section (p.lbl.sub), e.g. «Что я предположил» under «Что делал я».
+   .why-x    the «Зачем» text next to its media (chat).
+   .reqs-src one «Откуда знаю» line for a group of requirement cards that share the same source (scripts). */
+
+/* ---------- 30-second summary ---------- */
+.s30{margin-top:clamp(32px,1.905vw + 20.6px,48px);padding-top:16px;border-top:1px solid var(--line)}
+.s30>ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:16px}
+.s30>ol>li{position:relative;font-size:16px;line-height:26px;color:var(--ink)}
+.s30>ol>li>.lbl{display:block;margin-bottom:8px}
+.s30>ol>li>p{font-size:16px;line-height:26px;color:var(--ink)}
+.s30>ol>li:not(:last-child)::after{content:"→";position:absolute;top:0;right:-19px;font:400 12px/16px var(--f-mono);color:var(--ink-4)}
+.s30-steps{margin-top:10px;border-top:1px solid var(--line)}
+.s30-steps li{border-bottom:1px solid var(--line)}
+.s30-steps a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding-block:7px;text-decoration:none;color:var(--ink);font-size:15px;line-height:22px}
+.s30-steps a .lbl{padding-top:3px}
+@media (hover:hover){.s30-steps a:hover .t{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}}
+.s30+.res{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+@media(max-width:1023px){.s30>ol{grid-template-columns:minmax(0,1fr);gap:20px}.s30>ol>li:not(:last-child)::after{content:none}}
+
+/* ---------- tabs for decisions / steps / versions ---------- */
+.ctabs-l{display:flex;gap:24px;margin-bottom:clamp(32px,1.905vw + 20.6px,48px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.ctabs-l::-webkit-scrollbar{display:none}
+.ctabs-l [role=tab]{position:relative;flex:1 1 0;min-width:112px;display:block;text-align:left;background:none;border:0;border-top:1px solid var(--line-2);
+  padding:14px 0 4px;margin:0;cursor:pointer;color:var(--ink-3);font:inherit}
+.ctabs-l [role=tab]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--acc-fill);opacity:0}
+.ctabs-l [role=tab] .n{display:block;font:400 12px/16px var(--f-mono);letter-spacing:0;color:var(--ink-4)}
+.ctabs-l [role=tab] .t{display:block;margin-top:6px;font-size:15px;line-height:20px;font-weight:500}
+@media (hover:hover) and (pointer:fine){.ctabs-l [role=tab]:hover{color:var(--ink)}}
+.ctabs-l [role=tab][aria-selected=true]{color:var(--ink)}
+.ctabs-l [role=tab][aria-selected=true]::before{opacity:1}
+.ctabs-l [role=tab][aria-selected=true] .n{color:var(--acc)}
+.ctabs-l [role=tab]:focus-visible{outline-offset:4px}
+.ctabs.on>.ctabs-p{margin:0}
+.ctabs.on>.ctabs-p:focus-visible{outline-offset:8px}
+.ctabs.uf>.ctabs-p[hidden]{display:block!important;content-visibility:hidden;height:0;overflow:hidden}
+/* no JS: panels stacked with the usual decision rhythm */
+html:not(.js) .ctabs>.ctabs-p+.ctabs-p{margin-top:clamp(64px,3.81vw + 41.1px,96px)}
+.ctabs-n{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:clamp(40px,1.905vw + 28.6px,56px);border-top:1px solid var(--line)}
+.ctabs-n button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:none;border:0;padding:16px 0 0;margin:0;cursor:pointer;color:var(--ink-2);font:inherit;text-align:left}
+.ctabs-n button.nx{grid-column:2;align-items:flex-end;text-align:right}
+.ctabs-n button .t{font-size:16px;line-height:24px;font-weight:500;color:var(--ink)}
+@media (hover:hover){.ctabs-n button:hover .t{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}}
+/* a step / version panel that is a whole chapter: its own head */
+.ctabs-p>.ch-h{margin-bottom:clamp(24px,1.905vw + 12.6px,32px)}
+.ctabs-p>.ch-h h3{margin-top:8px;font-size:clamp(22px,.714vw + 17.71px,28px);line-height:1.25}
+/* rhythm inside a chapter-panel (the shared rules are written for .sec>…) */
+.ctabs-p>:is(p,.quote,.jtbd,.hy,.tabs,.side,.plate,.pair,.live,.callout,.more,.dec,.rx,.legend,.steps,figure,.crop-f,ul,.cmp,.duo)+:is(.dec,.rx,.callout,.live,.tabs,.side,.pair,.plate,.crop-f,figure,.jtbd,.cmp,.duo){margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.ctabs-p>:is(.dec,.side,.tabs,.callout,.crop-f,.live-cap,.legend)+:is(.dec,.live,.rx,.callout){margin-top:clamp(48px,2.857vw + 30.9px,72px)}
+.ctabs-p>:is(p,.jtbd,.hy,.quote,.side)+p{margin-top:16px}
+.ctabs-p>.jtbd.epi+.hy{margin-top:24px}
+.ctabs-p>.hy.one{margin-bottom:0}
+.ctabs-p>.hy.one+*{margin-top:32px}
+.ctabs-p>.steps+.crop-f{margin-top:24px}
+.ctabs-p>.live+.live-cap{margin-top:16px}
+.ctabs-p>p+.more,.ctabs-p>:is(.live-cap,.pair,.plate,.quote,.callout)+.more{margin-top:24px}
+.ctabs-p>.dec>.dec-f+.dec-x,.dec>.dec-x{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+
+/* ---------- research side by side ---------- */
+.rxg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0 24px}
+.rxg>.rx{display:block;padding-block:20px 24px;border-top:1px solid var(--line);border-bottom:0}
+.rxg>.rx .rx-who .mono{margin-top:6px}
+.rxg>.rx>div+div{margin-top:14px}
+.rxg>.rx .rx-find{font-size:16px;line-height:26px}
+.rxg>.rx .rx-out{margin-top:10px;font-size:15px;line-height:22px}
+.rxg>.rx .rx-out .lbl{display:block;margin:0 0 2px}
+@media(max-width:1023px){.rxg{grid-template-columns:minmax(0,1fr)}.rxg>.rx:last-child{border-bottom:1px solid var(--line)}}
+.rxg+.quote,.sec>.rxg+*{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.sec>:is(p,.pr,.jtbd-g)+.rxg{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+
+/* ---------- artefact next to its trade-off ---------- */
+@media(min-width:1024px){
+  .dec-x{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .dec-x>.dec-f,.dec-x>:is(.alts,.callout,div){margin-top:0}
+  .dec-x>.plate.art{padding:24px}
+  .dec-x>.plate.art img{max-height:420px;width:auto}
+  .dec-x.r{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+.dec-x>div>.alts+.dec-f,.dec-x>div>.dec-f+.callout,.dec-x>div>.alts+.callout{margin-top:24px}
+@media(max-width:1023px){.dec-x>*+*{margin-top:24px}}
+:is(.sec,.dec,.ctabs-p)>:is(p,.legend,.plate,.pair,.side,.duo,.cmp,figure,ul)+.dec-x{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+
+/* ---------- merged sections ---------- */
+.lbl.sub{display:block;margin-top:clamp(40px,1.905vw + 28.6px,56px);margin-bottom:16px}
+.lbl.sub+h3{margin-bottom:20px}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){.ctabs-l,.ctabs-n button{scroll-behavior:auto;transition:none!important}}
+
+/* ---------- short decisions two per row (≥ 1024): div.dgrid > article.dec × N ---------- */
+@media(min-width:1024px){
+  .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,2.857vw + 30.9px,72px) 40px;align-items:start}
+  .dgrid>.dec+.dec{margin-top:0}
+  .dgrid>.dec>h3{font-size:20px;line-height:28px}
+  .dgrid>.dec>p{font-size:16px;line-height:26px}
+  .dgrid .dec-x{display:block}
+  .dgrid .dec-x>*+*{margin-top:24px}
+  .dgrid .dec-x>.plate.art img{max-height:none;width:100%}
+  .dgrid .pair{padding:24px;gap:16px}
+  .dgrid .plate:not(.art){padding:20px}
+}
+:is(.ctabs-p,.sec)>:is(p,.legend,.plate,.dec)+.dgrid{margin-top:clamp(48px,2.857vw + 30.9px,72px)}
+@media(max-width:1023px){.dgrid>.dec+.dec{margin-top:clamp(64px,3.81vw + 41.1px,96px)}}
+
+/* ---------- quote beside a side note (≥ 1024): div.qn > figure.quote + aside.note ---------- */
+.qn{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+@media(min-width:1024px){.qn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.qn>*{margin-top:0!important;max-width:none}}
+@media(max-width:1023px){.qn>*+*{margin-top:32px}}
+/* one «откуда знаю» line for a group of cards with the same source */
+.lbl.reqs-src a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+@media (hover:hover){.lbl.reqs-src a:hover{text-decoration-color:var(--acc)}}
+.sec>.rx+.lbl.sub{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+
+/* hypotheses as a sub-block of «Что делал я»: one step quieter than a section of their own */
+.lbl.sub+.hy>li{padding-block:16px}
+.lbl.sub+.hy .if{font-size:16px;line-height:26px}
+.lbl.sub+.hy .no{line-height:26px}
+.lbl.sub+.rxg{margin-top:0}
+.sec>.quote+.lbl.sub{margin-top:clamp(40px,1.905vw + 28.6px,56px)}
+.sec>.pr+p{margin-top:clamp(24px,1.905vw + 12.6px,32px)}
+/* scrolling tab strip (390, 5 tabs): fade the edge that has more tabs behind it */
+.ctabs-l.sc{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.ctabs-l.sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+.ctabs-l.sc.sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+@media(max-width:599px){.ctabs-l{gap:16px}.ctabs-l [role=tab]{min-width:100px}.ctabs-l [role=tab] .t{font-size:14px}
+  .ctabs-n{gap:16px}.ctabs-n button .t{font-size:15px;line-height:22px}}
+
+body:not(.p-index){
+  --cs-para:clamp(16px,.1905vw + 15.26px,18px);--cs-cap:clamp(12px,.381vw + 10.51px,16px);--cs-head:clamp(16px,.381vw + 14.51px,20px);
+  --cs-h2:clamp(20px,.762vw + 17.03px,28px);--cs-pair:clamp(16px,.762vw + 13.03px,24px);--cs-media:clamp(32px,1.524vw + 26.06px,48px);
+  --cs-block:clamp(48px,3.048vw + 36.11px,80px);--cs-nav:clamp(40px,2.286vw + 31.09px,64px);--cs-sec:clamp(88px,5.333vw + 67.2px,144px);
+  --ink-cap:color-mix(in srgb,var(--ink-2) 55%,var(--ink-3));
+  --fs-body:clamp(17px,.1905vw + 16.26px,19px);--fs-2:clamp(16px,.0952vw + 15.63px,17px);--fs-cap:clamp(15px,.0952vw + 14.63px,16px)}
+
+/* ---------- type ---------- */
+#top :where(.case-main,.case-hero) :where(p:not(.lbl,.t-small,.live-cap,.crop-hint,.n-xl,.n-m,.mono),li):where(:not(.live *,.eff *,.cv *,.toc *,.hpw *)){font-size:var(--fs-body);line-height:1.6}
+#top :where(.case-main) p:where(:not(.live *,.eff *)){max-width:38em}
+#top .case-hero .t-lead{font-size:clamp(19px,.286vw + 17.9px,22px);line-height:1.55}
+/* secondary text (cards, lists, tickets, legends, research, summary) */
+#top :is(.pr-c>p,.contrib li,.jtbd dd,.legend li,.rx-out,.rxg>.rx .rx-find,.rx-find,.s30>ol>li,.s30>ol>li>p,.note p,.more ul.dash li,
+  .tabs [role=tabpanel]>.lbl+p,.cmp figure.txt p,.alts li,.dec-f dd.cost,.dgrid>.dec>p,.callout p,.outs li,.hy .if,.lbl.sub+.hy .if,.delta li,.later li){font-size:var(--fs-2);line-height:1.55}
+#top :is(.outs li,.hy .if,.callout p){font-size:var(--fs-body);line-height:1.6}
+#top .steps li{font-size:var(--fs-cap);line-height:1.5}
+/* captions: one style, more contrast */
+#top :is(.case-main,.case-hero) :is(figure>figcaption,.cap,.t-small,.live-cap,.crop-hint,.dec-f dd:not(.cost),.cmp .why,.hy .chk p,.rx-who .mono,.colleagues):not(.live *,.eff *){
+  font:400 var(--fs-cap)/1.5 var(--f-sans);color:var(--ink-cap);letter-spacing:0}
+/* one mono label level */
+#top :is(.case-main,.case-hero) .lbl:not(.live *,.eff *){font-size:13px;line-height:18px;color:var(--ink-3)}
+#top .case-main figure.quote>figcaption.lbl{font:400 var(--fs-cap)/1.5 var(--f-sans);color:var(--ink-cap)}
+/* sub-heads inside a section: a quiet sans heading instead of a second mono label */
+#top .case-main .lbl.sub{font:500 clamp(19px,.286vw + 17.9px,22px)/1.36 var(--f-sans);color:var(--ink);letter-spacing:-.005em;margin-bottom:0}
+#top .case-main .lbl.sub.reqs-src{font:400 var(--fs-cap)/1.5 var(--f-sans);color:var(--ink-cap)}
+#top .case-main .dec>h3,#top .case-main .ctabs-p>h3{margin-bottom:0}
+#top .case-main .sh{margin-bottom:0}
+
+/* ---------- vertical rhythm ----------
+   F = a flow container: section, decision, tab panel, «подробнее» body. Every child gets its gap from what it is. */
+#top .case-main>.sec{margin-top:var(--cs-sec)}
+#top .case-main>.sec:first-child{margin-top:0}
+#top .case-main>.sec.ch{margin-top:calc(var(--cs-sec)/2);padding-top:calc(var(--cs-sec)/2)}
+#top .case-body{margin-top:var(--cs-sec)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>*+*{margin-top:var(--cs-media)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>:is(p,ul.dash,.later):not(.lbl,.t-small,.live-cap,.crop-hint)+:is(p,ul.dash,.later):not(.lbl,.t-small,.live-cap,.crop-hint){margin-top:var(--cs-para)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>:is(.sh)+*{margin-top:var(--cs-h2)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>:is(h3,.ch-h,.lbl.sub:not(.reqs-src))+*{margin-top:var(--cs-head)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>*+:is(figcaption,.cap,.live-cap,.crop-hint,.legend,.steps,.colleagues,.lbl.sub.reqs-src){margin-top:var(--cs-cap)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>:is(.plate,.pair,.gallery,figure:not(.quote),.crop-f,.steps)+:is(.plate,.pair,.gallery,figure:not(.quote),.crop-f){margin-top:var(--cs-pair)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>*+:is(dl.dec-f,details.more){margin-top:var(--cs-pair)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>.jtbd.epi+.hy{margin-top:var(--cs-pair)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>.rx+.rx{margin-top:0}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>*+:is(article.dec,.lbl.sub:not(.reqs-src),.dgrid){margin-top:var(--cs-block)}
+#top :is(.sec,.dec,.ctabs-p,.more-b>div)>*+nav.ctabs-n{margin-top:var(--cs-nav)}
+#top .case-main .ctabs-l{margin-bottom:var(--cs-media)}
+#top .case-main .dgrid{row-gap:var(--cs-block)}
+@media(max-width:1023px){#top .case-main .dgrid>.dec+.dec{margin-top:var(--cs-block)}}
+#top .case-main .more-b>div>:last-child{margin-bottom:var(--cs-media)}
+#top .case-main .dec-x>div>*+*{margin-top:var(--cs-pair)}
+#top .case-main .hy.one{margin-bottom:0}
+#top .case-main .fn{margin-top:var(--cs-block)}
+/* hero */
+#top .case-hero h1{margin-top:20px}
+#top .case-hero .t-lead{margin-top:var(--cs-head)}
+#top .case-hero .cv{margin-top:var(--cs-block)}
+#top .case-hero .meta{margin-top:var(--cs-media)}
+#top .case-hero .s30,#top .case-hero .s30+.res,#top .case-hero .res{margin-top:var(--cs-media)}
+#top .case-hero .s30>ol{margin-top:var(--cs-head)}
+#top .case-hero .res .n-xl+p{margin-top:var(--cs-head)}
+#top .case-hero .res .t-small{margin-top:12px}
+#top .next{margin-top:var(--cs-block)}
+#top .case-main .pr-c>h3:first-child{margin-top:0}
+
+/* a11y contrast (r3) — step arrow is decoration: keep the old faint grey */
+.s30>ol>li:not(:last-child)::after{color:var(--ink-deco)}

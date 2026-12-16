@@ -1,0 +1,169 @@
+/* v13-compare.css — case-only additions for compare.html (engineer C). Loaded after site.css; everything prefixed .p-compare.
+   1. (moved) .plate.crop with --w/--s/--x/--y/--h (+ --ms/--mx/--my/--mh) now lives in site.css. Formula crops show the popup at 1:1.
+   2. figure.crop-f — crop + caption.
+   3. .pair with phones that carry their own frame (img.fr): no screen shadow, rounded to the frame.
+   4. Rhythm gaps the shared rules do not cover on this page. */
+
+/* 2 */
+.p-compare .crop-f>.plate.crop{margin:0}
+.p-compare .crop-f+.crop-f{margin-top:clamp(16px,.952vw + 10.3px,24px)}
+/* 3 */
+.p-compare .plate.phone{display:flex;flex-direction:column;align-items:center}
+.p-compare .plate.phone>figcaption{text-align:center}
+.p-compare .plate img.fr{border-radius:13% / 6.6%}
+/* 4 */
+.p-compare .sec>.pr+.rx{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-compare .sec>.alts{margin-top:clamp(24px,1.905vw + 12.6px,40px);max-width:894px}
+.p-compare .sec>.alts+.dec-f{margin-top:24px}
+.p-compare .sec>.rx+details.more{margin-top:24px}
+
+.p-compare .onb-g{display:grid;grid-template-columns:384px minmax(0,400px);gap:clamp(40px,6vw,96px);justify-content:center;align-items:center;padding:8px 0 24px}
+.p-compare .onb-sw{display:flex;gap:4px;padding:3px;border-radius:var(--r-pill);background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.p-compare .onb-sw button{height:30px;padding:0 14px;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-3);font:500 13px/30px var(--f-sans);cursor:pointer}
+@media (hover:hover){.p-compare .onb-sw button:hover{color:var(--ink)}}
+.p-compare .onb-sw button[aria-pressed=true]{background:var(--s3);color:var(--ink)}
+.p-compare .onb-slot{min-width:0}
+.p-compare .onb-slot[hidden]{display:none}
+.p-compare .onb-slot .cst{width:100%}
+.p-compare .onb-v{position:relative;outline:none}
+.p-compare .onb-st{position:relative;aspect-ratio:496/775;border-radius:14px;overflow:hidden;background:#0c0c0c;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p-compare .onb-v:focus-visible .onb-st{outline:2px solid #ffba30;outline-offset:4px}
+.p-compare .onb-f{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 240ms var(--e-out),visibility 0s 240ms}
+.p-compare .onb-f.on{opacity:1;visibility:visible;transition:opacity 240ms var(--e-out),visibility 0s}
+.p-compare .onb-f img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.p-compare .onb-f img.k{opacity:0;transition:opacity 300ms var(--e-out)}
+.p-compare .onb-f img.k.on{opacity:1}
+.p-compare .onb-tr{position:absolute;top:3.226%;left:calc(3.226% + var(--i)*21.976%);width:20.363%;height:.32%;min-height:2px;border-radius:3px;overflow:hidden;pointer-events:none}
+.p-compare .onb-tr i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,151,55,.8),#ffdf37 55%,#ffee93)}
+.p-compare .onb-x{position:absolute;right:2.4%;top:1.4%;width:6.4%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.p-compare .onb-x:focus-visible,.p-compare .onb-c button:focus-visible,.p-compare .onb-re:focus-visible{outline:2px solid #ffba30;outline-offset:2px}
+.p-compare .onb-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c0c0c;cursor:default}
+.p-compare .onb-end[hidden]{display:none}
+.p-compare .onb-end p{margin:0;font-size:14px;line-height:20px;color:var(--ink-3)}
+.p-compare .onb-re{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border:0;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font:500 14px/1 var(--f-sans);cursor:pointer}
+@media (hover:hover){.p-compare .onb-re:hover{background:rgba(255,255,255,.2)}}
+.p-compare .onb-c{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.p-compare .onb-c button{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--s2);color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+@media (hover:hover){.p-compare .onb-c button:hover{color:var(--ink);background:var(--s3)}}
+.p-compare .onb-c svg{width:18px;height:18px;display:block}
+.p-compare .onb-pp .pl{display:none}.p-compare .onb-pp[aria-pressed=false] .pl{display:block}.p-compare .onb-pp[aria-pressed=false] .pa{display:none}
+.p-compare .onb .story-o li{cursor:pointer}
+@media (hover:hover){.p-compare .onb .story-o li:hover b{color:var(--ink)}}
+.p-compare .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.p-compare .onb-f,.p-compare .onb-f.on,.p-compare .onb-f img.k{transition:none}}
+@media(max-width:899px){.p-compare .onb-g{grid-template-columns:minmax(0,384px);gap:32px}}
+@media(max-width:599px){.p-compare .onb .live-h{flex-wrap:wrap;height:auto;padding:10px 0;gap:8px}
+  .p-compare .onb-g{grid-template-columns:minmax(0,1fr);padding:0 0 8px;gap:24px}
+  .p-compare .onb .story-o p{font-size:0;line-height:0}.p-compare .onb .story-o b{margin:0;font-size:16px}.p-compare .onb .story-o li{padding:10px 0}}
+/* draft → final pair under the insert */
+.p-compare .onb-pair figure img{max-height:460px}
+/* hero: the fourth cover piece is a web story frame (portrait), not a landscape screen */
+.p-compare .case-hero .cv-compare .s2{width:17%;right:24%;top:46%;border-radius:10px}
+/* snap on the 1200 wide track (≥ 1280): story = wide col 2–5 (384), outline = wide col 7–11 (486) */
+@media(min-width:1280px){.p-compare .live.ins.onb>.onb-g{grid-template-columns:384px 486px;column-gap:126px;justify-content:start;margin-inline:78px 0}}
+
+/* 6. r15 rollout — phone frames in the tall slider carry their own frame (transparent PNG → webp): no outline/radius;
+   draft vs final stories side by side (portrait frames, capped height) */
+#top.p-compare .sld .sld-s>img.ph{outline:0!important;border-radius:0;box-shadow:none!important}
+#top.p-compare .cmp-onb>figure>img{width:auto;max-width:100%;max-height:440px;margin-inline:auto;border-radius:var(--rad-m)}
+#top.p-compare .ctabs-p>.chart+.sld,#top.p-compare .ctabs-p>.sld+.sld,#top.p-compare .ctabs-p>.live-cap+.cmp{margin-top:var(--sp-4)}
+#top.p-compare .ctabs-p>.chart>figcaption.chart-cap:not(#_){font:400 16px/24px var(--f-sans);letter-spacing:0;color:var(--ink-3)}
+#top.p-compare .onb .story-o .n{font-size:15px;line-height:22px}
+@media(max-width:767px){#top.p-compare .rs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* 7. r15 final pass
+   - shared r15 hides every .live-h, which also removed the «Веб | Приложение» switch of the stories insert; bring the switch back without the «Живая вставка» label
+   - schematic chart labels were 12-13px mono; 15px sans with tabular figures like the rest of the page */
+#top.p-compare .live.onb>.live-h{display:flex;justify-content:flex-start;height:auto;padding:0 0 var(--sp-3)}
+#top.p-compare .live.onb>.live-h>.lbl{display:none}
+#top.p-compare .onb-sw button{height:36px;padding:0 16px;font:500 15px/36px var(--f-sans)}
+@media(hover:none){#top.p-compare .onb-sw button:hover{color:var(--ink-3)}#top.p-compare .onb-sw button[aria-pressed=true]:hover{color:var(--ink)}}
+#top.p-compare :is(.rb-ax,.rb-l){font:400 15px/20px var(--f-sans);font-variant-numeric:tabular-nums}
+/* 8. mob pass (2026-12-07): #steps unfolded into five open sub-sections (like profile.html); «В приложении» = flow plate + phone slider.
+   Phone screens (393×852, corners filled with the edge colour): radius = 10.9% of the short side → 10.9% / 5.03% so the status bar is never clipped. */
+#top.p-compare #steps>.cm-sub{display:flow-root}
+#top.p-compare #steps>.cm-sub+.cm-sub{margin-top:var(--sp-5)}
+#top.p-compare img.cm-ph:not(#_):not(#__){border-radius:10.9%/5.03%;box-shadow:none}
+#top.p-compare .ctabs-p>.cm-flow+.sld{margin-top:var(--sp-4)}
+#top.p-compare .cm-flow{padding:var(--pad-p)}
+#top.p-compare .cm-fl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:32px;align-items:start}
+#top.p-compare .cm-fl>li{position:relative;margin:0;padding:0;container-type:inline-size}
+#top.p-compare .cm-fl img{display:block;width:100%;height:auto;margin:0}
+#top.p-compare .cm-fl p{margin:16px 0 0;font-size:15px;line-height:22px;color:var(--ink-2);text-wrap:pretty}
+#top.p-compare .cm-fl p b{display:block;font-weight:500;color:var(--ink)}
+#top.p-compare .cm-fl>li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 10px);top:calc(108.4cqw - 6px);width:9px;height:9px;border-top:2px solid var(--ink-3);border-right:2px solid var(--ink-3);transform:rotate(45deg)}
+@media (max-width:899px){
+  #top.p-compare .cm-flow{padding:var(--pad-p) 0;overflow:hidden}
+  #top.p-compare .cm-fl{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(168px,44%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad-p);padding-inline:var(--pad-p);scrollbar-width:none;overscroll-behavior-x:contain}
+  #top.p-compare .cm-fl::-webkit-scrollbar{display:none}
+  #top.p-compare .cm-fl>li{scroll-snap-align:start}
+}
+
+/* 9. review pass (rv, 2026-12-07): owner — «отступы внутренние/внешние», «расчёски», «когда сторис закрыты — всё криво», web stories animate like the app.
+   9a hero: the phone is the clean app screen (f-add, no device bezel), rounded like every phone screen on the page */
+#top.p-compare .cv-compare img.cv-sat.s1:not(#_):not(#__):not(#___){border-radius:10.9%/5.03%;box-shadow:var(--sh-float)}
+/* 9b stories panel: same inner padding as the other panels, switch inside it, story and outline top-aligned, controls under the story */
+#top.p-compare .live.ins.onb:not(#_){padding:var(--pad-p)}
+#top.p-compare .live.onb>.live-h:not(#_){display:flex;height:auto;margin:0 0 var(--sp-3);padding:0}
+#top.p-compare .live.ins.onb>.onb-g:not(#_){grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:var(--sp-4);row-gap:var(--sp-3);align-items:start;justify-content:stretch;margin:0;padding:0}
+#top.p-compare .onb-slot .cst:not(#_){width:100%;margin:0}
+#top.p-compare .onb .story-o ol:not(#_){margin:0;gap:0}
+#top.p-compare .onb .story-o li:not(#_){padding:var(--sp-2) 0}
+#top.p-compare .onb .story-o li:first-child:not(#_){border-top:0;padding-top:0}
+#top.p-compare .onb .story-o li:last-child{border-bottom:0}
+#top.p-compare .onb .story-o b{font-size:17px;line-height:24px;margin-bottom:4px}
+#top.p-compare .onb .story-o p{font-size:16px;line-height:24px;color:var(--ink-3)}
+#top.p-compare .onb .story-o .n{line-height:24px}
+#top.p-compare .onb-st{border-radius:var(--rad-m);box-shadow:0 0 0 1px oklch(1 0 0 / .08);background:#0c0c0c}
+#top.p-compare .onb-slot .cst-sc{border-radius:var(--rad-m);box-shadow:0 0 0 1px oklch(1 0 0 / .08)}
+#top.p-compare .onb-st img:not(#_):not(#__){outline:0;border-radius:0;box-shadow:none}
+#top.p-compare .onb-c:not(#_){display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:var(--sp-2)}
+#top.p-compare .onb-n{min-width:48px;margin-right:4px;font-size:15px;line-height:20px;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:right}
+#top.p-compare .onb-c button:not(#_){width:40px;height:40px;border-radius:var(--rad-b);background:var(--s3);color:var(--ink);box-shadow:none}
+@media(hover:hover) and (pointer:fine){#top.p-compare .onb-c button:not(#_):hover{background:var(--line-2,#34343A)}}
+#top.p-compare .onb-c button:active{transform:scale(.97)}
+/* closed: the last frame stays visible under a dim layer instead of a black box */
+#top.p-compare .onb-end:not(#_){gap:var(--sp-2);background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#top.p-compare .onb-end p{font-size:15px;line-height:22px;color:rgba(255,255,255,.72)}
+#top.p-compare .onb-re:not(#_){height:44px;border-radius:var(--rad-b);background:rgba(255,255,255,.14);font:500 15px/1 var(--f-sans)}
+/* 9c web story layers (img/compare/onb/w/): positioned in frame %, driven by v13-compare.js on the story clock */
+#top.p-compare .onb-f .ly{inset:auto;height:auto;transform-origin:50% 50%;will-change:transform,opacity}
+#top.p-compare .onb-f .og{opacity:0}
+#top.p-compare .onb-f .grp{position:absolute;inset:0;display:block;transform-origin:60% 80%;will-change:transform,opacity}
+#top.p-compare .onb-f .pn{transform-origin:60% 40%}
+#top.p-compare .onb-f .sr{position:absolute;display:block;opacity:0;transform-origin:92% -4%;will-change:transform,opacity}
+#top.p-compare .onb-f .sr>img{position:static;width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}
+#top.p-compare .onb-f .hl{position:absolute;left:.4%;top:32.5%;width:99.2%;height:21.25%;background:rgba(255,255,255,.08);opacity:0;transition:opacity 120ms ease-out}
+#top.p-compare .onb-f .tp{position:absolute;left:0;top:0;width:8.75%;aspect-ratio:1;margin:-4.375% 0 0 -4.375%;border-radius:50%;opacity:0;pointer-events:none;z-index:2;
+  background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.64),0 0 0 var(--ring,0px) rgba(255,255,255,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);will-change:transform,opacity}
+@media(max-width:899px){#top.p-compare .live.ins.onb>.onb-g:not(#_){grid-template-columns:minmax(0,1fr);max-width:400px;margin-inline:auto}}
+@media(max-width:599px){#top.p-compare .live.onb>.live-h:not(#_){margin-bottom:var(--sp-2)}
+  #top.p-compare .live.ins.onb>.onb-g:not(#_){row-gap:var(--sp-3)}
+  #top.p-compare .onb .story-o p:not(#_){font-size:0;line-height:0}
+  #top.p-compare .onb .story-o b:not(#_){margin:0;font-size:16px;line-height:24px}
+  #top.p-compare .onb .story-o li:not(#_){padding:12px 0}#top.p-compare .onb .story-o li:first-child:not(#_){padding-top:0}}
+/* 9d «В приложении / На сайте»: the frames are cropped to the visual and fill the card like the other comparisons */
+#top.p-compare .cmp-onb>figure>img:not(#_){width:100%;height:auto;max-height:none;margin:auto 0 0}
+#top.p-compare .cmp-onb>figure>.why{margin-bottom:var(--sp-2)}
+/* 9e rhythm outliers vs signals */
+#top.p-compare .rb-t:not(#_){margin-bottom:16px}
+/* 9f ragged text: short paragraphs and captions balance their lines instead of leaving one short line */
+#top.p-compare :is(.sec>p,.ctabs-p>p,.live-cap,.cm-fl p,.stk p,.cmp .why,.pain-d,.rs p,.goal>p,.sld-s>figcaption,.hres li span,.hres>p,.chart-cap,.eff-r p,.pr-h p,.story-o p,.contrib li):not(#_){text-wrap:balance}
+#top.p-compare .onb-col{min-width:0}
+#top.p-compare .onb-slot[data-mode=app] img:not(#_):not(#__){outline:0;box-shadow:none}
+#top.p-compare .onb-re:not(#_){white-space:nowrap;padding:0 18px 0 14px}#top.p-compare .onb-re svg{display:block;flex:none;width:18px;height:18px}
+
+/* restructure 2026-12: line under the lead that points to the host case */
+#top .case-hero .part-of{margin-top:16px;max-width:880px;font-size:17px;line-height:26px;color:var(--ink-2)}
+#top .case-hero .part-of a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+
+/* a1: mobile hero order as in signals: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){#top.p-compare .case-hero{display:flex;flex-direction:column}#top.p-compare .case-hero>.cv{order:2}#top.p-compare .case-hero>.hres{order:3}#top.p-compare .case-hero>.meta{order:4}}
+
+/* r2: compact mobile preview so the first number stays on the first screen (390x844) */
+@media(max-width:599px){#top.p-compare .case-hero>.cv:not(#_):not(#__){aspect-ratio:auto;height:200px;margin-top:var(--sp-3)}#top.p-compare .case-hero>.hres:not(#_):not(#__){margin-top:var(--sp-3)}}
+
+/* r2: mobile cover shown at <=1/3 of the source width so it stays sharp on DPR 3 */
+@media(max-width:599px){#top.p-compare .case-hero .cv-compare .cv-main:not(#_):not(#__){width:100%;left:4%;top:24%}#top.p-compare .case-hero .cv-compare img.cv-sat.s1:not(#_):not(#__):not(#___){width:130px;right:5%;left:auto;top:8%}}
+
+/* r3: at <=380px the first number goes before the preview (360x740 first screen) */
+@media(max-width:380px){#top.p-compare .case-hero>.hres{order:2}#top.p-compare .case-hero>.cv{order:3}}

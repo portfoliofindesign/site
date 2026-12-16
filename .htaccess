@@ -1,0 +1,16 @@
+Options -MultiViews
+DirectoryIndex index.html
+AddType video/mp4 .mp4
+AddType video/webm .webm
+AddType image/webp .webp
+AddType font/woff2 .woff2
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/(?!hp-)([^?\s]+)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

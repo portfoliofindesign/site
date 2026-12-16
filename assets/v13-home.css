@@ -1,0 +1,1397 @@
+/* v13-home.css — home only (index.html), loaded after site.css. Variant A «Тихий терминал».
+   CASES      section.cases > h2.cases-h + div.co#co-<company> (one group per company; r9 order: «Финам» first, then the
+              startups Floya · ArmBrok · Самолет Плюс · Geo-s — text-only heads, no logos, one wide card each)
+              .co-h  = company head: h3.co-name · p.co-meta (type · years · N cases) · p.co-d (one line about the product)
+              .co-cases = card grid, 2 columns. If a group has an odd number of cards, the FIRST card turns wide
+              (text left, cover right). So 1 → one wide card, 2 → a pair, 3 → wide + pair, 4 → 2×2, 5 → wide + 2×2.
+              a.case > .case-t (p.lbl, h4.t-card, p.case-sub, p.case-kpi?) + .cv. DOM order does not matter: CSS puts the
+              cover on top in normal cards and on the right in the wide one.
+   LIVE COVER .cv-main.lc[data-lc=ms] > img.lc-f × 2–3: real frames that crossfade with a slow push-in, only while the cover is
+              on screen and the tab is visible (v13-home.js). Frames 2+ use data-src and load when the card comes near.
+              Static (first frame) under prefers-reduced-motion. Animated webp: data-anim (site.js), ≤ 3 on home.
+   ABOUT      ul.exp li = years · company + role + text · a.exp-go (link to the company's group). Ready for more employers.
+   Colours: only tokens (var(--acc), var(--ink*), var(--line*)) — no hard-coded accent. */
+
+/* ---------- section + company group ---------- */
+.p-index .cases{padding-top:clamp(64px,1.905vw + 52.6px,80px)}
+.cases-h{margin-bottom:20px;max-width:none}
+.co+.co{margin-top:clamp(72px,2.857vw + 54.9px,96px)}
+.co-h{display:grid;grid-template-columns:282px minmax(0,1fr);column-gap:24px;row-gap:8px;border-top:1px solid var(--line);padding-top:20px;margin-bottom:clamp(28px,.952vw + 22.3px,36px)}
+.co-name{grid-column:1;grid-row:1;font-size:clamp(22px,.714vw + 17.71px,28px);line-height:1.2;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.co-meta{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:4px 0}
+.co-meta span+span::before{content:"·";margin:0 8px;color:var(--ink-4)}
+.co-d{grid-column:2;grid-row:1/span 2;align-self:start;max-width:690px;font-size:clamp(16px,.238vw + 14.57px,18px);line-height:1.56;color:var(--ink-2);padding-top:2px}
+
+/* ---------- card grid ---------- */
+.co-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,.952vw + 42.3px,56px) 24px}
+.co-cases>.case{display:flex;flex-direction:column;margin:0}
+.co-cases>.case+.case{margin-top:0}
+.co-cases .cv{order:-1;margin:0 0 20px;aspect-ratio:16/10;border-radius:var(--r-m)}
+.co-cases .case-t .lbl{display:block}
+.co-cases .t-card{margin-top:10px;max-width:none;text-wrap:balance}
+.co-cases .case-sub{margin-top:6px;font-size:16px;line-height:1.56;max-width:620px;text-wrap:pretty}
+.co-cases .case-kpi{text-align:left;margin-top:20px}
+.co-cases .case-kpi .t-small{display:block;margin-top:2px}
+/* odd count → first card is wide */
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:24px;align-items:stretch}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{order:0;grid-column:2;grid-row:1;margin:0;aspect-ratio:9/5;border-radius:var(--r-l)}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t{grid-column:1;grid-row:1;display:flex;flex-direction:column;padding-top:4px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .t-card{margin-top:14px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-sub{margin-top:10px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi{margin-top:auto;padding-top:24px;border-top:0}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi .n-m{font-size:clamp(28px,1.19vw + 20.9px,38px);letter-spacing:-.02em}
+/* hovers are instant: the cover does not drift on hover; the cursor pill (site.js) is the only hover cue */
+.co a.case .cv-main,.co a.case .cv-sat,.co a.case .cv-code{transition:none}
+@media (hover:hover){.co a.case:hover .cv-main,.co a.case:hover .cv-sat,.co a.case:hover .cv-code{translate:none}}
+
+/* ---------- live frames ---------- */
+.lc{position:absolute;overflow:hidden;background:var(--s2)}
+.lc .lc-f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;border-radius:0;box-shadow:none;
+  transform-origin:30% 30%;transition:opacity 900ms var(--e-io),scale 0s linear 900ms}
+.lc:not(.run) .lc-f:first-child,.lc .lc-f.on{opacity:1}
+.lc .lc-f.on{scale:1.04;transition:opacity 900ms var(--e-io),scale var(--lc-z,7s) linear}
+.lc.still .lc-f.on{scale:1;transition:none}
+.cv-sat.lc{background:transparent}
+
+/* ---------- cover compositions on home (16:10 cards, 9:5 wide) — scoped to .co, case pages keep site.css ---------- */
+.co .cv-signals .cv-main{width:86%;left:4%;top:12%}
+.co .cv-signals .s2{width:24%;right:3%;left:auto;top:34%}
+/* options: the crop shows the chart half of the order window (x 37.7–94.9 %, full window height) */
+.co .cv-options .cv-main{width:174.8%;left:-65.9%;top:-35.06%}
+.co .cv-options .s1{width:36%;left:50%;top:14%;aspect-ratio:482/322}
+.co .cv-options .s1 .lc-f{object-fit:contain}
+.co .cv-scripts .cv-main{width:58%;right:4%;left:auto;top:13%;aspect-ratio:1080/920}
+.co .cv-scripts .cv-main .lc-f{object-position:100% 0}
+.co .cv-scripts .cv-code{left:5%;top:30%;width:44%}
+.co .cv-scripts .s2{width:17%;right:2%;top:6%}
+.co .cv-compare .cv-main{width:76%;left:4%;top:15%;aspect-ratio:1512/900}
+.co .cv-compare .s1{width:20%;right:5%;left:auto;top:8%}
+
+@media(max-width:1023px){
+  .co-h{grid-template-columns:minmax(0,1fr)}
+  .co-d{grid-column:1;grid-row:auto;padding-top:8px}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide){grid-template-columns:minmax(0,1fr)}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{grid-column:1;grid-row:1;margin-bottom:20px;aspect-ratio:16/9}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t{grid-row:2}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi{padding-top:16px}
+}
+@media(max-width:767px){.co-cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){
+  .co-cases .cv,.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{aspect-ratio:7/5;margin-bottom:16px;border-radius:var(--r-m)}
+  .co-cases .case-sub{font-size:15px}
+  .co .cv .s2{display:none}
+  .co .cv-compare .cv-main{width:118%;left:4%;right:auto;top:20%}
+  .co .cv-compare .s1{width:29%;right:4%;left:auto;top:7%}
+  .co .cv-signals .cv-main{width:122%;left:-2%;right:auto;top:15%}
+  .co .cv-options .cv-main{width:222.5%;left:-111%;top:-44.7%}
+  .co .cv-options .s1{width:56%;left:30%;top:12%}
+  .co .cv-scripts .cv-main{width:80%;right:3%;left:auto;top:12%}
+  .co .cv-scripts .cv-code{width:62%;left:4%;top:36%;font-size:10px;line-height:15px;padding:8px 12px}
+  .co .cv-scripts .cv-code .ln{min-height:15px}.co .cv-scripts .cv-code .h{font-size:10px;margin-bottom:4px}
+}
+
+/* ---------- hero + about: tighter ---------- */
+.p-index .tick{margin-top:36px}
+.p-index .cta{margin-top:28px}
+.p-index .about{margin-top:clamp(80px,3.81vw + 57.1px,112px);padding-top:clamp(40px,1.905vw + 28.6px,56px)}
+.p-index .rail+.rail{margin-top:clamp(48px,1.905vw + 36.6px,64px)}
+.p-index .princ{margin-top:36px}
+.exp li{grid-template-columns:160px minmax(0,1fr) auto;align-items:baseline}
+.exp .who{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.exp .exp-role{color:var(--ink-3);font-size:15px}
+.exp li .t-small{margin-top:6px;max-width:720px}
+.exp-go{font-size:15px;line-height:20px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
+@media (hover:hover){.exp-go:hover{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}}
+.p-index .contacts .muted{padding-block:8px}
+@media(max-width:599px){
+  .exp li{grid-template-columns:minmax(0,1fr) auto}
+  .exp li>.mono{grid-column:1/-1}
+  .exp li>div{grid-column:1/-1}
+  .exp-go{grid-column:1}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .lc .lc-f{transition:none!important;scale:none!important}
+}
+@media(max-width:599px){.co .cv-signals .s2{display:block;width:34%;right:4%;left:auto;top:34%}}
+
+.i{width:16px;height:16px;flex:none;display:block}
+.i-12{width:12px;height:12px}
+.h-mark{width:16px;height:16px;flex:none;display:block;color:var(--ink)}
+.h-tile{width:28px;height:28px;border-radius:8px;flex:none;display:inline-grid;place-items:center;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink)}
+.h-tile .h-mark{width:18px;height:18px}
+
+/* header: name | clock · city · time */
+.hdr-id{display:flex;align-items:center;gap:12px}
+.h-loc{display:inline-flex;align-items:center;gap:6px;padding-left:12px;border-left:1px solid var(--line-2);font:400 13px/16px var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.h-loc .i{color:var(--ink-3)}
+.h-loc .sep{color:var(--ink-4)}
+.h-time{color:var(--ink-2)}
+.h-tz{color:var(--ink-4)}
+.h-loc-m{display:none}
+
+/* hero */
+.p-index .intro{padding-top:128px}
+.h-id{display:flex;align-items:center;gap:16px}
+.h-id .ava{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px oklch(1 0 0 / .1)}
+html[data-theme="light"] .h-id .ava{box-shadow:0 0 0 1px oklch(0 0 0 / .1)}
+.h-id-t{display:flex;flex-direction:column;gap:4px;max-width:none}
+.h-role{font-size:15px;line-height:20px;font-weight:500;color:var(--ink)}
+.h-id-t .lbl{color:var(--ink-3)}
+.h-h1{margin-top:28px;font-size:clamp(32px,2.619vw + 16.29px,54px);line-height:1.08;font-weight:500;letter-spacing:-.032em;color:var(--ink);max-width:1040px;text-wrap:balance}
+.h-h1 .g{color:var(--ink-3)}
+.h-lead{margin-top:20px;font-size:clamp(16px,.357vw + 13.86px,19px);line-height:1.58;color:var(--ink-2);max-width:800px;text-wrap:pretty}
+.h-cta{display:flex;align-items:center;gap:32px;margin-top:36px}
+.h-cta .btn{padding:0 20px 0 24px}
+.h-links{display:flex;gap:24px}
+.h-link{display:inline-flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:500;color:var(--ink-2);text-decoration:none}
+.h-link .i-12{color:var(--ink-4)}
+@media (hover:hover){.h-link:hover,.h-link:hover .i-12{color:var(--ink)}}
+
+/* hand-off: case list starts inside the first screen */
+.p-index .cases{padding-top:64px}
+.cases-h .n{color:var(--ink-4)}
+.co-name{display:flex;align-items:center;gap:12px}
+.exp li .who{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.h-tile-s{width:22px;height:22px;border-radius:6px}.h-tile-s .h-mark{width:14px;height:14px}
+
+/* card 01 result: two-point slope (start ink-3, end accent) + number + honest caption */
+.co-cases .h-res{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+.h-slope{grid-row:1;width:40px;height:20px;overflow:visible}
+.h-slope .ln{stroke:var(--ink-4);stroke-width:1.5;stroke-linecap:round;fill:none}
+.h-slope .p0{fill:var(--ink-3)}
+.h-slope .p1{fill:var(--acc)}
+.h-res .n-m{grid-row:1;grid-column:2;color:var(--ink-3)}
+.h-res .n-m b{font-weight:inherit;color:var(--ink)}
+.co-cases .h-res .t-small{grid-column:2;margin-top:2px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .h-slope{width:56px;height:28px}
+
+@media(max-width:599px){
+  .hdr-id .h-loc{display:none}
+  .h-loc-m{display:inline}
+  .p-index .intro{padding-top:80px}
+  .h-id{gap:14px}.h-id .ava{width:48px;height:48px;border-radius:12px}
+  .h-h1{margin-top:24px;font-size:30px;line-height:1.13;letter-spacing:-.03em}
+  .h-lead{margin-top:14px;line-height:1.55}
+  .h-cta{flex-direction:column;align-items:stretch;gap:14px;margin-top:24px}
+  .h-cta .btn{width:100%;flex:none}
+  .h-links{justify-content:center}
+  .p-index .cases{padding-top:40px}
+  .co-name .h-tile{width:24px;height:24px;border-radius:7px}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .h-slope{width:40px;height:20px}
+}
+/* light theme: the header glass over the hero was tuned for the dark glow; on the plain light hero it reads as a grey slab */
+html[data-theme="light"] .p-index .hdr.top .hdr-links{background:color-mix(in srgb,var(--s1) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme="light"] .p-index .hdr.top .hdr-links a{color:var(--ink-2)}
+@media (hover:hover){html[data-theme="light"] .p-index .hdr.top .hdr-links a:hover{color:var(--ink)}}
+html[data-theme="light"] .p-index .hdr.top .hdr-r button{background:color-mix(in srgb,var(--s1) 70%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+@media (hover:hover){html[data-theme="light"] .p-index .hdr.top .hdr-r button:hover{background:var(--s2)}}
+
+/* ---------- v13a borrowed details (HERO_REFS): Опыт rows, arrow nudge, mono counts, nav thumb, copy email ---------- */
+.rail .lbl .n{color:var(--ink-4)}
+/* Опыт = Belov-style row: mark + company + role · period right (mono) / one plain sentence / details / link to cases */
+.exp li.h-exp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding-block:20px}
+.h-exp .who{grid-column:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:18px;line-height:24px;font-weight:500}
+.h-exp .who .h-mark{width:16px;height:16px}
+.h-exp .exp-role{font-weight:400;color:var(--ink-3)}
+.h-per{grid-column:2;grid-row:1;align-self:center;font:400 14px/20px var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.h-exp-d{grid-column:1/-1;color:var(--ink-2);font-size:16px;line-height:1.56}
+.h-exp .t-small{grid-column:1/-1;max-width:760px}
+.h-exp .exp-go{grid-column:1/-1;justify-self:start;margin-top:6px}
+
+/* ↗ on external links: instant accent colour, 2 px nudge up-right in 120 ms */
+.contacts .arr{display:inline-flex;color:var(--ink-3);transition:transform 120ms var(--e-out)}
+.contacts .arr .i{width:28px;height:28px}
+.contacts a:focus-visible .arr{color:var(--acc);transform:translate(2px,-2px)}@media (hover:hover){.contacts a:hover .arr,.h-mail .arr:hover{color:var(--acc);transform:translate(2px,-2px)}}
+.h-link[target] .i-12{transition:transform 120ms var(--e-out)}
+@media (hover:hover){.h-link[target]:hover .i-12{color:var(--acc);transform:translate(1px,-1px)}}
+
+/* email: the address copies on click, the ↗ is a separate mailto link */
+.h-mail{display:flex;align-items:center;gap:16px}
+.h-copy{flex:1;min-width:0;text-align:left;background:none;border:0;padding:16px 0;cursor:copy;font-size:clamp(20px,1.667vw + 10px,36px);line-height:1.22;font-weight:500;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.h-copy-hint{font:400 13px/16px var(--f-mono);color:var(--ink-4);white-space:nowrap;opacity:0}
+.h-copy:focus-visible+.h-copy-hint{opacity:1}@media (hover:hover){.h-copy:hover+.h-copy-hint{opacity:1}}
+.h-mail .arr{text-decoration:none;padding:8px 0 8px 8px}
+.h-toast{position:fixed;z-index:60;left:50%;bottom:24px;translate:-50% 12px;opacity:0;pointer-events:none;max-width:none;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--pill-bg);color:var(--pill-ink);font-size:14px;line-height:20px;font-weight:500;box-shadow:var(--sh-pill);transition:opacity 160ms var(--e-out),translate 160ms var(--e-out)}
+.h-toast.on{opacity:1;translate:-50% 0}
+@media(max-width:599px){.h-copy-hint{display:none}.contacts .arr .i{width:22px;height:22px}}
+
+/* nav pill: a quiet thumb slides under the hovered item (surface step, not accent) */
+.hdr-links{position:relative;isolation:isolate}
+.h-thumb{position:absolute;z-index:-1;top:50%;left:0;height:32px;width:0;margin-top:-16px;border-radius:var(--r-pill);background:rgba(255,255,255,.09);opacity:0;pointer-events:none;
+  transition:transform 220ms var(--e-out),width 220ms var(--e-out),opacity 160ms}
+html[data-theme="light"] .h-thumb{background:rgba(17,17,20,.07)}
+.h-thumb.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.h-thumb{transition:opacity 0s}.contacts .arr,.h-link[target] .i-12,.h-toast{transition:none}}
+
+/* ---------- 1. home column: 880 (refs: belov 576, hanumatori 720, alexantonyuk 890; ours carries covers) ---------- */
+.p-index{--hw:880px}
+.p-index .wrap{max-width:calc(var(--hw) + 2*var(--m))}
+.p-index .hdr{padding-inline:max(var(--m),calc((100% - var(--hw))/2))}
+.p-index .hdr-links{gap:20px}
+.p-index .hdr.top .hdr-links{padding:8px 16px}
+
+/* company head + cards at 880 */
+.co-h{grid-template-columns:240px minmax(0,1fr)}
+.co-cases{gap:48px 24px}
+/* first (wide) card: cover on top, text below in two columns */
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide){display:flex;flex-direction:column}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{order:-1;aspect-ratio:9/5;margin:0 0 24px;border-radius:var(--r-l)}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;padding-top:0;align-items:start}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t>.lbl{grid-column:1;grid-row:1}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .t-card{grid-column:1;grid-row:2;margin-top:12px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-sub{grid-column:2;grid-row:1/span 2;margin-top:0;align-self:start}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi{grid-column:2;grid-row:3;margin-top:20px;padding-top:0}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .tools{grid-column:1;grid-row:3;align-self:end}
+.co-cases .t-card{font-size:clamp(20px,.476vw + 17.14px,24px)}
+.co-cases .case-sub{font-size:15px;line-height:1.55}
+
+/* about at 880: label column 160, principles stacked */
+.p-index .rail{grid-template-columns:160px minmax(0,1fr)}
+.p-index .princ{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px}
+.p-index .princ li{display:grid;grid-template-columns:48px minmax(0,1fr);padding-block:16px}
+.p-index .princ li .lbl{margin:4px 0 0}
+
+/* ---------- 2. hero: bigger avatar (112, refs 150/155/88), dot-grid halo, viewfinder corners ---------- */
+.p-index .intro{padding-top:120px}
+.h-frame{position:relative}
+.h-id{gap:20px;position:relative;isolation:isolate}
+.h-id::before{content:"";position:absolute;z-index:-1;left:-144px;top:-72px;width:400px;height:256px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/14px 14px;
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+html[data-theme="light"] .h-id::before{background-image:radial-gradient(circle,rgba(17,17,20,.16) 1px,transparent 1.5px)}
+.h-id .ava{width:112px;height:112px;border-radius:24px;rotate:-3deg;box-shadow:0 0 0 1px oklch(1 0 0 / .1);
+  transition:rotate 200ms var(--e-out),translate 200ms var(--e-out),scale 200ms var(--e-out),box-shadow 200ms var(--e-out)}
+.h-id .ava-ph{display:flex;align-items:center;justify-content:center;background:var(--s1);color:var(--ink-3);border:1px dashed color-mix(in srgb,var(--ink-3) 35%,transparent)}
+.h-id .ava-ph svg{width:44%;height:44%;opacity:.8}
+@media (hover:hover){.h-id .ava:hover{transform:none;rotate:0deg;translate:0 -4px;scale:1.035;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 4px 10px rgba(0,0,0,.35),0 16px 32px -12px rgba(0,0,0,.6)}}
+.h-id-t{gap:6px}
+.h-role{font-size:16px;line-height:22px}
+.h-h1{margin-top:32px;font-size:clamp(30px,1.667vw + 20px,44px);line-height:1.1;letter-spacing:-.03em;max-width:none}
+.h-lead{margin-top:18px;font-size:clamp(16px,.238vw + 14.57px,18px);max-width:720px}
+/* r3: fact chips removed — lead → buttons gets the air the chip row had */
+.h-cta{margin-top:40px}
+
+/* viewfinder corners (hanumatori): 10 px L-marks around the hero block, like a chart selection */
+.h-cn{position:absolute;width:10px;height:10px;border:0 solid color-mix(in srgb,var(--ink-3) 70%,transparent);pointer-events:none}
+.h-cn.c-tl{left:-28px;top:-28px;border-width:1px 0 0 1px}
+.h-cn.c-tr{right:-28px;top:-28px;border-width:1px 1px 0 0}
+.h-cn.c-bl{left:-28px;bottom:-28px;border-width:0 0 1px 1px}
+.h-cn.c-br{right:-28px;bottom:-28px;border-width:0 1px 1px 0}
+/* the frame: wrap inner box = content column */
+.h-frame .h-cn.c-tl,.h-frame .h-cn.c-bl{left:calc(var(--m) - 28px)}
+.h-frame .h-cn.c-tr,.h-frame .h-cn.c-br{right:calc(var(--m) - 28px)}
+
+/* price axis at the right edge of the hero (mono labels + ticks), fades out with the chart */
+.h-axis{position:absolute;z-index:0;top:88px;right:24px;height:560px;width:64px;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.h-axis span{position:absolute;right:0;display:flex;align-items:center;gap:6px;translate:0 -50%;font:400 11px/14px var(--f-mono);color:var(--ink-4)}
+.h-axis span::after{content:"";width:6px;height:1px;background:var(--line-2)}
+/* cursor crosshair (desktop, fine pointer, hero only) */
+.h-xh{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 160ms}
+.h-xh.on{opacity:1}
+.h-xh-v,.h-xh-h{position:absolute;background:repeating-linear-gradient(var(--d1,90deg),rgba(255,255,255,.22) 0 4px,transparent 4px 8px)}
+.h-xh-v{top:0;bottom:0;left:0;width:1px;--d1:180deg}
+.h-xh-h{left:0;right:0;top:0;height:1px}
+html[data-theme="light"] .h-xh-v,html[data-theme="light"] .h-xh-h{background:repeating-linear-gradient(var(--d1,90deg),rgba(17,17,20,.24) 0 4px,transparent 4px 8px)}
+.h-xh-tag{position:absolute;right:16px;top:0;translate:0 -50%;padding:2px 6px;border-radius:4px;background:var(--s3);font:400 11px/14px var(--f-mono);color:var(--ink-2)}
+.intro .wrap{position:relative;z-index:1}
+
+/* ---------- 3. tool marks on case cards (data-tools="figma claude chatgpt") ---------- */
+.tools{display:flex;gap:10px;margin-top:16px;align-items:center}
+.tools li{display:none;position:relative;color:var(--ink-2)}
+.tools svg{width:18px;height:18px;display:block}
+.tools[data-tools~="figma"] .t-figma,.tools[data-tools~="claude"] .t-claude,.tools[data-tools~="chatgpt"] .t-chatgpt{display:block}
+.tools li::after{content:attr(title);position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;padding:3px 8px;border-radius:6px;background:var(--pill-bg);color:var(--pill-ink);
+  font:400 12px/16px var(--f-mono);white-space:nowrap;opacity:0;pointer-events:none}
+@media (hover:hover){.tools li:hover::after{opacity:1}}
+
+/* ---------- 4. motion: orchestrated load (≤400 ms each, ease-out), card hover, reveal ---------- */
+html.js .r2,html.js .r2-lines .ln,html.js .h-cn{opacity:0;animation:r2-safe 1ms 2.5s forwards}
+@keyframes r2-safe{to{opacity:1;transform:none;translate:none}}
+/* the H1 is split into lines only after the web font loads: keep the whole heading hidden until then, so the fallback font never flashes */
+html.js:not(.r2-go) .r2-lines{opacity:0;animation:r2-safe 1ms 2.5s forwards}
+html.js .r2{transform:translateY(10px)}
+html.js .hdr .r2{transform:translateY(-6px)}
+html.js .r2-ava{transform:scale(.96)}
+html.js .r2-lines .ln{display:inline-block;transform:translateY(14px)}
+html.js .h-cn.c-tl{translate:-8px -8px}html.js .h-cn.c-tr{translate:8px -8px}html.js .h-cn.c-bl{translate:-8px 8px}html.js .h-cn.c-br{translate:8px 8px}
+html.r2-go .r2,html.r2-go .r2-lines .ln,html.r2-go .h-cn[class]{opacity:1;transform:none;translate:none;animation:none;
+  transition:opacity 400ms var(--e-out),transform 400ms var(--e-out),translate 400ms var(--e-out);transition-delay:var(--d,0ms)}
+html.r2-done .r2-lines .ln{display:inline}
+/* scroll reveal timings on home (v13-home.js §1 adds .m2) */
+html.js body.p-index .m2{transform:translateY(16px)}
+html.js body.p-index .m2.in{transition:opacity 400ms var(--e-out),transform 400ms var(--e-out);transition-delay:var(--d,0ms)}
+/* card hover: moved to the r3 block at the end (fine pointer only) */
+
+@media(max-width:1279px){.h-axis{display:none}}
+@media(max-width:1023px){.co-h{grid-template-columns:minmax(0,1fr)}.p-index .rail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){
+  .p-index .intro{padding-top:80px}
+  .h-id{gap:16px}.h-id .ava{width:88px;height:88px;border-radius:20px}
+  .h-id::before{left:-106px;top:-52px;width:300px;height:192px}
+  .h-loc-m{display:block}.h-loc-sep{display:none}
+  .h-cta{flex-direction:row;gap:8px;margin-top:24px}
+  .h-cta .btn{flex:1;width:auto;padding:0 12px}
+  .h-links{flex:1;display:flex}
+  .h-links .h-link:not([hidden]){flex:1;justify-content:center;height:48px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink)}
+  .h-h1{margin-top:24px;font-size:30px;line-height:1.13}
+  .h-cn{width:8px;height:8px}
+  .h-cn.c-tl,.h-cn.c-tr{top:-16px}.h-cn.c-bl,.h-cn.c-br{bottom:-16px}
+  .h-frame .h-cn.c-tl,.h-frame .h-cn.c-bl{left:8px}.h-frame .h-cn.c-tr,.h-frame .h-cn.c-br{right:8px}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{aspect-ratio:16/10;border-radius:var(--r-m);margin-bottom:20px}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t{display:flex;flex-direction:column}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-sub{margin-top:6px}
+  .p-index .princ li{grid-template-columns:36px minmax(0,1fr)}
+}
+@media(hover:none),(pointer:coarse){.h-xh{display:none}}
+@media(prefers-reduced-motion:reduce){
+  html.js .r2,html.js .r2-lines,html.js .r2-lines .ln,html.js .h-cn{opacity:1!important;transform:none!important;translate:none!important;animation:none!important;transition:none!important}
+  .h-xh{display:none}
+  .h-id .ava,.co a.case .cv-main,.co a.case .cv-sat,.co a.case .cv-code{transition:none}
+  @media (hover:hover){.h-id .ava:hover{translate:none;scale:none}
+  .co a.case:hover .cv-main,.co a.case:hover .cv-sat,.co a.case:hover .cv-code{scale:none;translate:none}}
+}
+@media(max-width:599px){.h-cta .h-long{display:none}}
+/* tablet: the header has no room for the clock; it moves to the hero eyebrow as on mobile */
+@media(max-width:1023px){.hdr-id .h-loc{display:none}.h-loc-m{display:inline}.hdr-links a{white-space:nowrap}}
+/* the about hairline follows the 880 column, not the padded box */
+.p-index .about{border-top:0;background:linear-gradient(var(--line),var(--line)) var(--m) 0/calc(100% - 2*var(--m)) 1px no-repeat}
+.tools li::after{left:-4px;translate:none;visibility:hidden}
+@media (hover:hover){.tools li:hover::after{visibility:visible}}
+@media(max-width:599px){.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .tools{align-self:flex-start;order:9}}
+@media(max-width:599px){.h-loc-m{display:block}}
+
+/* ---------- 1. rhythm ---------- */
+.p-index .intro{padding-top:144px}
+.h-h1{margin-top:40px}
+.h-lead{margin-top:20px}
+.h-cta{margin-top:40px}
+.p-index .cases{padding-top:128px}
+.cases-h{margin-bottom:24px}
+.co-h{padding-top:24px;margin-bottom:48px;row-gap:10px}
+.co-cases{gap:72px 24px}
+.co-cases .cv{margin-bottom:32px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{margin-bottom:32px}
+.co-cases .t-card{margin-top:12px}
+.co-cases .case-sub{margin-top:10px}
+.co-cases .case-kpi{margin-top:24px}
+.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi{margin-top:24px}
+.tools{margin-top:20px}
+.p-index .about{margin-top:160px;padding-top:64px}
+.p-index .rail+.rail{margin-top:112px}
+.p-index .princ{margin-top:40px}
+.p-index .princ li{padding-block:20px}
+.exp li.h-exp{padding-block:28px;gap:10px 24px}
+.h-exp .exp-go{margin-top:10px}
+.contacts a,.contacts .muted{padding-block:20px}
+.h-copy{padding:20px 0}
+.p-index .ftr{margin-top:160px;padding-block:40px 56px}
+@media(max-width:599px){
+  .p-index .intro{padding-top:96px}
+  .h-h1{margin-top:28px}
+  .h-lead{margin-top:16px}
+  .h-cta{margin-top:32px}
+  .p-index .cases{padding-top:80px}
+  .co-h{margin-bottom:32px}
+  .co-cases{gap:56px}
+  .co-cases .cv,.co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .cv{margin-bottom:24px}
+  .p-index .about{margin-top:96px;padding-top:40px}
+  .p-index .rail+.rail{margin-top:72px}
+  .exp li.h-exp{padding-block:24px}
+  .contacts a,.contacts .muted{padding-block:16px}.h-copy{padding:16px 0}
+  .p-index .ftr{margin-top:96px;padding-block:32px 48px}
+}
+
+/* coloured marks: real Finam gradient mark (img/hero/finam-logo-color.svg) in the company tile and Опыт */
+.h-mark-c{object-fit:contain}
+.h-tile .h-mark-c{width:20px;height:20px}
+.h-app{width:16px;height:16px;flex:none;display:block;border-radius:4px}
+.h-tile-app{background:none;box-shadow:none;overflow:hidden}
+.h-tile-app .h-app{width:100%;height:100%;border-radius:inherit}
+.tools .t-chatgpt{color:var(--ink)}
+
+/* ---------- 2–3. hover motion: fine pointer + motion allowed only ---------- */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .co a.case .cv{transition:translate 360ms var(--e-out)}
+  .co a.case .cv-main{transition:scale 360ms var(--e-out),translate 360ms var(--e-out)}
+  .co a.case .cv-sat,.co a.case .cv-code{transition:translate 360ms var(--e-out),rotate 360ms var(--e-out)}
+  .co a.case .cv-sat.s1{rotate:2.5deg}
+  .co a.case .cv-sat.s2{rotate:-2.5deg}
+  .co a.case .cv-code{rotate:-1.5deg}
+  .co a.case:hover .cv{translate:0 -6px}
+  .co a.case:hover .cv-main{scale:1.02;translate:0 -4px}
+  .co a.case:hover .cv-sat,.co a.case:hover .cv-code{rotate:0deg}
+  .co a.case:hover .cv-sat.s1{translate:8px -6px}
+  .co a.case:hover .cv-sat.s2,.co a.case:hover .cv-code{translate:-4px 6px}
+  .tools li{transition:translate 140ms var(--e-out)}
+  .tools li:hover{translate:0 -3px}
+  .contacts li>a,.h-copy{transition:translate 240ms var(--e-out)}
+  .contacts li>a:hover,.h-copy:hover{translate:6px 0}
+}
+
+/* a11y contrast (r3) */
+/* decoration (aria-hidden or punctuation): keep the old faint grey */
+.co-meta span+span::before,.h-loc .sep,.h-axis span{color:var(--ink-deco)}
+/* dark hero: header line and id label sit on the WebGL glow (bg pixels up to #2A4A80), so they step up one ink */
+html:not([data-theme="light"]) .p-index .h-loc,html:not([data-theme="light"]) .p-index .h-loc .i,html:not([data-theme="light"]) .p-index .h-tz,
+html:not([data-theme="light"]) .p-index .h-id-t .lbl{color:var(--ink-2)}
+html:not([data-theme="light"]) .p-index .h-loc-m time{color:var(--ink)}
+html:not([data-theme="light"]) .p-index .hdr.top .lang span{color:var(--ink-2)}
+html:not([data-theme="light"]) .p-index .hdr.top .lang[data-on="ru"] span:first-child,html:not([data-theme="light"]) .p-index .hdr.top .lang[data-on="en"] span:last-child{color:var(--ink)}
+html:not([data-theme="light"]) .p-index .hdr.top .hdr-r button{background:rgba(6,12,28,.5)}
+@media (hover:hover){html:not([data-theme="light"]) .p-index .hdr.top .hdr-r button:hover{background:rgba(6,12,28,.65)}}
+/* ≤1023 the id label sits right on the brightest part of the glow: ink-2 measures 3.8:1 there, so it takes --ink (still quieter: 12 px mono) */
+@media(max-width:1023px){html:not([data-theme="light"]) .p-index .h-id-t .lbl{color:var(--ink)}}
+
+/* =====================================================================================================
+   r7 — 8 cases (2026-12-05). Order: 01 ds · 02 chat · 03 signals · 04 options · 05 scripts · 06 compare · 07 formulas · 08 freemove.
+   Layout: 01 and 08 are wide (a.case.wide = the same layout the odd-count rule gives the first card), 02–07 = three pairs.
+   Covers of the new cases: base scenes in v13-r7.css; the home compositions below. The ds cover is live: every 3.4 s the
+   light and dark copy of each token card trade places (v13-home.js §8), only on screen, never under reduced motion.
+   ===================================================================================================== */
+.co-cases .h-res.nos{grid-template-columns:minmax(0,1fr)}
+.co-cases .h-res.nos>*{grid-column:1;grid-row:auto}
+/* compare: compare-only frames (chart in % + app panel + the first web story) */
+.co .cv-compare .cv-main{aspect-ratio:auto}
+.co .cv-compare .s2{width:15%;left:2%;right:auto;top:52%;border-radius:clamp(6px,.8vw,10px);box-shadow:var(--sh-float)}
+/* ds (wide, 9:5) */
+.co .cv-ds .dsh{left:7%;right:7%;top:54%}
+.co .cv-ds .dsh-p .dl,.co .cv-ds .dsh-p .lt{transition:translate 360ms var(--e-out);transition-delay:calc(var(--i,0)*60ms)}
+.co .cv-ds.flip .dsh-p .dl{translate:-35.1% 29.7%;z-index:2}
+.co .cv-ds.flip .dsh-p .lt{translate:35.1% -29.7%;z-index:0}
+/* formulas (2-up card, 16:10) */
+.co .cv-formulas .cv-main{width:76%;left:4%;top:14%}
+.co .cv-formulas .s1{width:17%;right:4%;top:7%}
+.co .cv-formulas .s2{width:42%;right:3%;top:74%}
+/* freemove (wide, 9:5) */
+.co .cv-freemove .cv-main{width:56%;left:6%;top:11%}
+.co .cv-freemove .s1{width:14%;right:9%;top:6%}
+.co .cv-freemove .s2{width:30%;right:3%;top:62%}
+@media(max-width:599px){
+  .co .cv-ds .dsh{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:4%;left:5%;right:5%;top:56%}
+  .co .cv-ds .dsh-p:nth-child(2),.co .cv-ds .dsh-p:nth-child(3){display:block}
+  .co .cv-ds .dsh-p b{display:none}
+  .co .cv-ds .dsh-k{font-size:11px;line-height:16px}
+  .co .cv-formulas .cv-main,.co .cv-freemove .cv-main{width:118%;left:4%;right:auto;top:20%}
+  .co .cv-formulas .s1,.co .cv-freemove .s1{width:29%;right:4%;left:auto;top:7%}
+}
+@media(prefers-reduced-motion:reduce){.co .cv-ds .dsh-p img{transition:none!important}.co .cv-ds.flip .dsh-p img{translate:none}}
+
+/* ---------- r14 (better-ui): no latched hover on touch; image ring pure white/black 10% ---------- */
+@media (hover:none){
+  .h-id .ava:hover{rotate:-3deg;translate:none;scale:none;box-shadow:0 0 0 1px oklch(1 0 0 / .1)}
+  html[data-theme="light"] .h-id .ava:hover{box-shadow:0 0 0 1px oklch(0 0 0 / .1)}
+  html:not([data-theme="light"]) .p-index .hdr.top .hdr-r button:hover{background:rgba(6,12,28,.5)}
+  html[data-theme="light"] .p-index .hdr.top .hdr-r button:hover{background:color-mix(in srgb,var(--s1) 70%,transparent)}
+  .exp-go:hover{text-decoration:none}
+}
+
+/* r15g: Finam case previews on home — one large readable crop peeking past the bottom edge (like the next-case card) */
+.co-cases .cv:has(.cv-peek) .cv-scene{position:absolute;inset:0}
+.co-cases .cv .cv-peek{position:absolute;left:8%;top:10%;width:84%;height:auto;max-width:none;border-radius:8px 8px 0 0;box-shadow:var(--sh-screen);outline:1px solid oklch(1 0 0/.1);outline-offset:-1px}
+html[data-theme=light] .co-cases .cv .cv-peek{outline-color:oklch(0 0 0/.1)}
+.co-cases>.case.wide .cv .cv-peek,.co-cases>.case:first-child:nth-last-child(odd) .cv .cv-peek{left:50%;width:62%;translate:-50% 0}
+/* r15g-2: every peek fills to the bottom edge and runs past it by the same 10% */
+.co-cases .cv .cv-peek{height:100%;object-fit:cover;object-position:left top}
+.co-cases>.case.wide .cv .cv-peek,.co-cases>.case:first-child:nth-last-child(odd) .cv .cv-peek{left:8%;width:84%;translate:none}
+
+/* r15h: ds home cover — the real icon-onbrand token card of Finam, Premium, Lime and J2T (dark/light) as one peek; ≤599 a two-up crop via <picture> */
+.co-cases .cv-ds picture{display:contents}
+.co-cases .cv-ds:has(.cv-peek) :is(.dsh,.dsh-k){display:none}
+@media (max-width:599px){.co-cases .cv-freemove .cv-peek{object-position:right top}}
+.co-cases .cv-formulas .cv-peek,.co-cases .cv-mymental .cv-peek{object-position:center top}
+
+/* company head: meta always sits right under the name, whatever the description height */
+.co-h{grid-template-rows:auto 1fr}
+.co-meta{align-self:start}
+/* DS cover: tiles sit straight on the card, no inner plate */
+.co-cases>.case .cv.cv-ds img.cv-peek,.co-cases>.case:is(.wide,:first-child:nth-last-child(odd)) .cv.cv-ds img.cv-peek{outline:none;box-shadow:none;border-radius:0;left:50%;top:50%;width:auto;height:auto;max-width:84%;max-height:84%;object-fit:contain;translate:-50% -50%}
+html[data-theme=light] .co-cases .cv.cv-ds img.cv-peek{filter:drop-shadow(0 0 1px rgba(0,0,0,.28)) drop-shadow(0 6px 16px rgba(0,0,0,.08))}
+
+
+/* ===== handoff 2026-12 (friend's pass on the old site), home page only; text sizes kept as they were ===== */
+html:has(body.p-index){scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html:has(body.p-index){scroll-behavior:auto}}
+.p-index .lbl,.p-index .h-loc,.p-index .h-id-t .lbl,.p-index .h-copy-hint,.p-index .tools li::after{font-family:var(--f-sans)}
+/* header: in flow until 100 px, slides in when fixed; menu plate keeps one padding so items don't jump on X */
+.p-index .hdr-links,.p-index .hdr.top .hdr-links{padding:8px 16px;margin-right:0;border-radius:var(--r-s)}
+/* sky: taller, five-step soft fade into the page */
+.p-index .sky{height:960px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.92) 22%,rgba(0,0,0,.58) 46%,rgba(0,0,0,.22) 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.92) 22%,rgba(0,0,0,.58) 46%,rgba(0,0,0,.22) 72%,transparent 100%)}
+.p-index .cv-pill-i{display:inline-flex;align-items:center;gap:6px}
+.p-index :is(.ava,.h-mark,.h-app,.meme img,.hp-poster){cursor:inherit!important}
+/* Telegram arrow 16 px, smooth colour */
+.h-link{transition:color 180ms var(--e-out)}
+.h-link .i{color:var(--ink-4);transition:transform 120ms var(--e-out),color 180ms var(--e-out)}
+@media (hover:hover){.h-link:hover,.h-link:hover .i{color:var(--ink)}
+.h-link[target]:hover .i{color:var(--acc);transform:translate(1px,-1px)}}
+/* footer contacts: whole row hover, arrow eases */
+.contacts .arr{transition:transform 120ms var(--e-out),color 180ms var(--e-out)}
+@media (hover:hover){.contacts li:hover .arr{color:var(--acc);transform:translate(2px,-2px)}}
+.h-copy-hint{transition:opacity 160ms var(--e-out)}
+@media (hover:hover){.h-mail:hover .h-copy-hint{opacity:1}}
+@media (hover:hover) and (pointer:fine){.h-mail:hover .h-copy{translate:6px 0}}
+@media(prefers-reduced-motion:reduce){.contacts .arr,.h-link .i,.h-copy-hint{transition:none}}
+/* menu hover: 2 px line under the item instead of a plate */
+.h-thumb{z-index:1;top:auto;bottom:0;height:2px;margin-top:0;border-radius:2px 2px 0 0;background:#fff;transition:transform 220ms var(--e-out),width 220ms var(--e-out),opacity 160ms}
+html[data-theme="light"] .h-thumb{background:var(--ink)}
+/* avatar: lift without a shadow */
+@media (hover:hover) and (pointer:fine){.p-index .h-id .ava:hover{transform:none;rotate:0deg;translate:0 -4px;scale:1.035;box-shadow:none}}
+/* price axis on the whole page + crosshair over the whole viewport */
+.p-index main{position:relative}
+.h-axis{top:88px;bottom:88px;height:auto;overflow:hidden;
+  -webkit-mask:linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 80px),transparent);
+  mask:linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 80px),transparent)}
+.h-xh{position:fixed}
+.intro .wrap,.p-index .cases,.p-index .about,.p-index .rail,.p-index .ftr{position:relative;z-index:1}
+/* [temporarily disabled: custom cursor]
+.fg-cur{position:fixed;z-index:9999;top:0;left:0;width:28px;height:28px;pointer-events:none;opacity:0;transform-origin:4px 3px;will-change:transform,opacity;transition:opacity 140ms var(--e-out)}
+.fg-cur.on{opacity:1}
+.fg-cur.hi{transform-origin:10px 3px}
+.fg-cur svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;transition:opacity 180ms var(--e-out),transform 220ms var(--e-out),filter 180ms var(--e-out)}
+.fg-cur .fg-arr{opacity:1;transform:scale(1) rotate(0deg);filter:blur(0px)}
+.fg-cur .fg-hand{opacity:0;transform:scale(.62) rotate(12deg);filter:blur(2px)}
+.fg-cur.hi .fg-arr{opacity:0;transform:scale(.55) rotate(-14deg);filter:blur(2px)}
+.fg-cur.hi .fg-hand{opacity:1;transform:scale(1) rotate(0deg);filter:blur(0px)}
+.fg-cur path{fill:#F4F4F5;stroke:rgba(10,10,11,.36);stroke-width:1.2;stroke-linejoin:round}
+html[data-theme="light"] .fg-cur path{fill:#111114;stroke:rgba(255,255,255,.5)}
+@media (hover:hover) and (pointer:fine){
+  html.fg-cur-on,html.fg-cur-on *{cursor:none!important}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+  .fg-cur{display:none!important}
+  body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3 22.5 12.5l-7.8 2.5-3.1 7.9z' fill='%23F4F4F5' stroke='rgba(10,10,11,0.36)' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+  html[data-theme="light"] body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M4 3 22.5 12.5l-7.8 2.5-3.1 7.9z' fill='%23111114' stroke='rgba(255,255,255,0.5)' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3,auto}
+  a,button,.btn,.hdr-r button,.hdr-back,summary,[role=tab],[data-proto-open],.h-copy{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M10 3a1.5 1.5 0 0 0-1.5 1.5V14l-2-1.8a1.4 1.4 0 0 0-2 2l4.2 5c.8 1 2 1.6 3.3 1.6h4.2a4.3 4.3 0 0 0 4.3-4.3v-4a1.5 1.5 0 0 0-3 0v-1a1.5 1.5 0 0 0-3 0v-1a1.5 1.5 0 0 0-3 0V4.5A1.5 1.5 0 0 0 10 3z' fill='%23F4F4F5' stroke='rgba(10,10,11,0.36)' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 10 3,pointer}
+}
+*/
+
+/* ===== restructure 2026-12 · hero CTA icons: 24-grid Lucide arrows at 16 px, Telegram plane before the link text ===== */
+.h-cta .i-cta{width:16px;height:16px}
+.h-cta .btn.pri{gap:8px}
+.h-cta .btn.pri .i-cta{transition:transform 160ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){.h-cta .btn.pri:hover .i-cta{transform:translateY(2px)}}
+.h-link.h-tg{gap:8px}
+.h-tg .i-tg{width:18px;height:18px;color:var(--ink-3);transition:color 180ms var(--e-out)}
+@media (hover:hover){.h-link.h-tg:hover .i-tg{color:var(--acc);transform:none}}
+.h-tg .i-cta{margin-left:-2px}
+@media(prefers-reduced-motion:reduce){.h-cta .btn.pri .i-cta,.h-tg .i-tg{transition:none}}
+
+/* ===== restructure 2026-12 · «Ещё работы» (#more): quiet rows without covers, same 282 | text grid as the company heads ===== */
+.co-more .co-h{margin-bottom:16px}
+.co-more .co-name{display:block}
+.mw{list-style:none;margin:0;padding:0}
+.mw>li{margin:0;padding:0}
+.mw>li::before{content:none}
+.mw>li+li{border-top:1px solid var(--line)}
+.mw a{display:grid;grid-template-columns:282px minmax(0,1fr) auto;column-gap:24px;align-items:baseline;padding:24px 0;color:inherit;text-decoration:none}
+.mw-k{font-size:15px;line-height:24px;color:var(--ink-3)}
+.mw-b{display:flex;flex-direction:column;gap:4px;max-width:690px}
+.mw-t{font-size:18px;line-height:26px;font-weight:500;color:var(--ink);text-wrap:balance}
+.mw-d{font-size:16px;line-height:24px;color:var(--ink-2);text-wrap:pretty}
+.mw-go{display:inline-flex;align-items:center;gap:6px;font-size:15px;line-height:24px;font-weight:500;color:var(--ink-2);white-space:nowrap;transition:color 180ms var(--e-out)}
+.mw-go .i{color:var(--ink-4);transition:transform 120ms var(--e-out),color 180ms var(--e-out)}
+@media (hover:hover) and (pointer:fine){
+  .mw a:hover .mw-t,.mw a:hover .mw-go{color:var(--ink)}
+  .mw a:hover .mw-go .i{color:var(--acc);transform:translate(1px,-1px)}
+  .mw a:hover .mw-t{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px;text-decoration-thickness:1px}
+}
+.mw a:focus-visible{outline-offset:4px}
+@media(max-width:899px){
+  .mw a{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .mw-k{grid-column:1/-1}
+  .mw-b{grid-column:1}
+  .mw-go{grid-column:2;grid-row:2;align-self:start}
+}
+@media(max-width:599px){
+  .mw a{grid-template-columns:minmax(0,1fr);padding:20px 0}
+  .mw-go{grid-column:1;grid-row:auto;margin-top:6px}
+  .mw-t{font-size:17px;line-height:24px}
+  .mw-d{font-size:15px;line-height:22px}
+}
+@media(prefers-reduced-motion:reduce){.mw-go,.mw-go .i{transition:none}}
+
+/* email: copy icon instead of the «нажмите, чтобы скопировать» hint; on copy the icon turns into a drawn check (owner 2026-12-07) */
+.h-copy-i{position:relative;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-s);background:none;color:var(--ink-3);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.h-copy-i svg{grid-area:1/1;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.h-copy-i .ci-ok{color:var(--acc);stroke-width:2.25;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.h-copy-i:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.h-copy-i:hover,.h-mail:has(.h-copy:hover) .h-copy-i{color:var(--ink)}}
+.h-copy-i.done .ci-copy{opacity:0;scale:.8}
+.h-copy-i.done .ci-ok{opacity:1;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){
+  .h-copy-i{transition:color 180ms var(--e-out),scale 120ms var(--e-out)}
+  .h-copy-i:active{scale:.94}
+  .h-copy-i .ci-copy{transition:opacity 160ms var(--e-out),scale 160ms var(--e-out)}
+  .h-copy-i .ci-ok{transition:opacity 120ms var(--e-out),stroke-dashoffset 320ms cubic-bezier(.23,1,.32,1) 60ms}
+  .h-copy-i:not(.done) .ci-ok{transition:opacity 160ms var(--e-out),stroke-dashoffset 0s 160ms}}
+@media(max-width:599px){.h-copy-i svg{width:22px;height:22px}}
+/* copy icon sits in the arrow's place: arrow by default, copy icon on row hover/focus, check after copying; touch shows the copy icon (owner 2026-12-07) */
+.h-mail{position:relative}
+.h-copy-i{position:absolute;right:-8px;top:50%;translate:0 -50%;opacity:0;pointer-events:none}
+.h-mail .arr{transition:opacity 160ms var(--e-out),transform 120ms var(--e-out),color 180ms var(--e-out)}
+.h-copy-i:focus-visible,.h-mail:has(.h-copy:focus-visible) .h-copy-i,.h-copy-i.done{opacity:1;pointer-events:auto}@media (hover:hover){.h-mail:hover .h-copy-i{opacity:1;pointer-events:auto}}
+.h-mail:has(.h-copy-i:focus-visible,.h-copy:focus-visible) .arr,.h-mail:has(.h-copy-i.done) .arr{opacity:0;pointer-events:none}@media (hover:hover){.h-mail:hover .arr{opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:no-preference){.h-copy-i{transition:opacity 160ms var(--e-out),color 180ms var(--e-out),scale 120ms var(--e-out)}}
+@media (hover:none){.h-copy-i{opacity:1;pointer-events:auto}.h-mail .arr{opacity:0;pointer-events:none}}
+.cv-operator{--tint:#3D6BFF}
+
+/* ===== cv-signals: animated home cover of «Торговые сигналы» (owner 2026-12-08) =====
+   Light FinamTrade chart drawn by assets/cv-signals.js into div.cv-peek.cvs: SMA line draws, buy/sell signals pop in on their candles.
+   Sits in the same peek box as the other covers (inset/radius/shadow from .co-cases .cv .cv-peek). */
+.co-cases .cv .cv-peek.cvs{overflow:hidden;background:#fff;color-scheme:light}
+.cvs svg{display:block;position:absolute;left:0;top:0}
+.cvs-grid rect{fill:rgba(192,192,204,.28)}
+.cvs-vol rect{fill:rgba(97,122,255,.16)}
+.cvs-bars .u{fill:#1EA977}.cvs-bars .d{fill:#FA5255}.cvs-bars .z{fill:#888896}
+.cvs-sma{fill:none;stroke:#4D93F9;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:0}
+.cvs-s.u{fill:#1EA977;stroke:#1EA977}.cvs-s.d{fill:#FA5255;stroke:#FA5255}
+.cvs-a path{stroke:none}
+.cvs-dt{fill:#4D93F9;stroke:none;opacity:.6}
+.cvs-r{fill:none;stroke-width:1.5;opacity:0}
+.cvs-a,.cvs-dt,.cvs-r{transform-box:fill-box;transform-origin:50% 50%}
+/* before the first run (motion allowed, not yet in view): empty chart, so the loop never starts by hiding signals */
+.cvs svg.pre:not(.run) :is(.cvs-ln,.cvs-sg){opacity:0}
+.cvs svg.run .cvs-sma{animation:cvs-draw 4600ms linear 350ms both}
+.cvs svg.run .cvs-s.u .cvs-a{animation:cvs-pop-u 480ms cubic-bezier(.23,1,.32,1) var(--d) both}
+.cvs svg.run .cvs-s.d .cvs-a{animation:cvs-pop-d 480ms cubic-bezier(.23,1,.32,1) var(--d) both}
+.cvs svg.run .cvs-dt{animation:cvs-dot 320ms cubic-bezier(.23,1,.32,1) calc(var(--d) + 140ms) both}
+.cvs svg.run .cvs-r{animation:cvs-ring 1000ms cubic-bezier(.2,.7,.3,1) var(--d) both}
+.cvs svg.out :is(.cvs-ln,.cvs-sg){opacity:0;transition:opacity 450ms cubic-bezier(.4,0,.2,1)}
+@keyframes cvs-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cvs-pop-u{from{opacity:0;transform:translateY(7px) scale(.55)}to{opacity:1;transform:none}}
+@keyframes cvs-pop-d{from{opacity:0;transform:translateY(-7px) scale(.55)}to{opacity:1;transform:none}}
+@keyframes cvs-dot{from{opacity:0;transform:scale(.3)}to{opacity:.6;transform:none}}
+@keyframes cvs-ring{0%{opacity:0;transform:scale(.35)}8%{opacity:.4}100%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.cvs svg :is(.cvs-sma,.cvs-a,.cvs-dt,.cvs-r){animation:none!important}.cvs svg :is(.cvs-ln,.cvs-sg){opacity:1!important}}
+
+/* ===== home covers: options (.cvo) and scripts (.cvk), owner 2026-12-08 =====
+   «не надо показывать нагруженные и сложные части интерфейса в превью» → only the P/L chart / only three lines of code and the result.
+   Both sit in the same .cv-peek plate as the other Finam cards. Default state = final frame (no JS, reduced motion);
+   the loop runs only while .cv has .cv-run (set by assets/cv-options.js / cv-scripts.js when the card is in view). */
+/* options: P/L chart of the default strategy from hp-options (buy 140C, sell 2×150C, buy 145C · GOOGL 138,93 · BE 144,29) */
+.co-cases .cv .cvo{background:#1a212e;overflow:hidden}
+.cvo-svg{position:absolute;left:0;top:0;width:100%;height:90%;overflow:visible}   /* 90% = the part of the peek above the card edge */
+.cvo-be{transform-box:fill-box;transform-origin:50% 50%}
+.co-cases .cv .cvk{background:#fff;overflow:hidden;color:#1a1a1f}
+.cvk-ed{position:absolute;left:0;right:0;top:0;padding:16px 20px 12px;font:400 15px/24px var(--f-mono);letter-spacing:0;white-space:pre}
+.cvk-r{display:flex;align-items:center;height:24px}
+.cvk-r b{flex:none;width:2ch;margin-right:12px;font-weight:400;color:#a4a4b2}
+.cvk-r .t{display:inline-block;overflow:hidden;vertical-align:top}
+.cvk-r .car{flex:none;width:2px;height:18px;margin-left:1px;background:#e08f05;opacity:0}
+.cvk .k-fn{color:#897140}.cvk .k-kw{color:#ba23e0}.cvk .k-va{color:#001080}.cvk .k-st{color:#a31515}.cvk .k-nu{color:#098658}
+.cvk-ch{position:absolute;left:0;right:0;top:104px;bottom:10%;border-top:1px solid #ebebf2}
+.cvk-lb{position:absolute;left:20px;top:10px;margin:0;display:flex;align-items:center;gap:8px;font:500 15px/20px var(--f-sans);color:#1a1a1f}
+.cvk-lb i{width:12px;height:2px;border-radius:1px;background:#2a79e3}
+.cvk-c,.cvk-l{position:absolute;left:16px;right:16px;top:44px;bottom:14px;width:calc(100% - 32px);height:calc(100% - 58px);overflow:visible}
+@media (max-width:599px){
+  .cvk-ed{padding:12px 12px 10px;font-size:13px;line-height:20px}   /* line 1 (30ch) must fit a 294px peek */
+  .cvk-r{height:20px}.cvk-r b{width:1ch;margin-right:10px}.cvk-r .car{height:16px}
+  .cvk-ch{top:84px}
+  .cvk-lb{left:14px;top:8px}
+  .cvk-c,.cvk-l{left:10px;right:10px;top:38px;bottom:10px;width:calc(100% - 20px);height:calc(100% - 48px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* scripts · 9 s: three lines are typed (caret in the line being typed), then the indicator line draws over the candles */
+  .cv-run .cvk .t{animation:9s infinite both}
+  .cv-run .cvk .r1 .t{animation-name:cvk-t1}
+  .cv-run .cvk .r2 .t{animation-name:cvk-t2}
+  .cv-run .cvk .r3 .t{animation-name:cvk-t3}
+  .cv-run .cvk .car{animation:9s steps(1,end) infinite both}
+  .cv-run .cvk .r1 .car{animation-name:cvk-c1}
+  .cv-run .cvk .r2 .car{animation-name:cvk-c2}
+  .cv-run .cvk .r3 .car{animation-name:cvk-c3,cvk-blink;animation-duration:9s,1s;animation-delay:0s,-.1s}
+  .cv-run .cvk .cvk-l{animation:cvk-line 9s infinite both}
+  .cv-run .cvk .cvk-lb{animation:cvk-lb 9s cubic-bezier(.23,1,.32,1) infinite both}
+}
+@keyframes cvk-t1{0%,3.33%{width:0;opacity:1;animation-timing-function:steps(30,end)}16.67%{width:30ch}88.9%{width:30ch;opacity:1}93.3%,100%{width:30ch;opacity:0}}
+@keyframes cvk-t2{0%,18.9%{width:0;opacity:1;animation-timing-function:steps(25,end)}30%{width:25ch}88.9%{width:25ch;opacity:1}93.3%,100%{width:25ch;opacity:0}}
+@keyframes cvk-t3{0%,32.2%{width:0;opacity:1;animation-timing-function:steps(15,end)}38.9%{width:15ch}88.9%{width:15ch;opacity:1}93.3%,100%{width:15ch;opacity:0}}
+@keyframes cvk-c1{0%{opacity:1}17.8%,100%{opacity:0}}
+@keyframes cvk-c2{0%{opacity:0}17.8%{opacity:1}31.1%,100%{opacity:0}}
+@keyframes cvk-c3{0%{visibility:hidden}31.1%{visibility:visible}88.9%,100%{visibility:hidden}}
+@keyframes cvk-blink{0%{opacity:1}60%,100%{opacity:0}}
+@keyframes cvk-line{0%,42.2%{clip-path:inset(0 100% 0 0);opacity:1;animation-timing-function:cubic-bezier(.45,0,.25,1)}58.9%{clip-path:inset(0 0 0 0)}88.9%{opacity:1}93.3%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes cvk-lb{0%,42.2%{opacity:0}48%,88.9%{opacity:1}93.3%,100%{opacity:0}}
+
+.cvo-sum{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:2}
+.cvo-c{margin:0;display:flex;align-items:baseline;gap:8px;padding:4px 10px;border-radius:8px;background:rgba(26,33,46,.88);box-shadow:inset 0 0 0 1px rgba(85,101,124,.4);font:400 15px/20px var(--f-sans);color:#8596af;white-space:nowrap}
+.cvo-c b{font-weight:500;font-variant-numeric:tabular-nums;color:#dbe5f0}
+.cvo-c.c-up b{color:#1ea977}.cvo-c.c-dn b{color:#e84144}
+.cvo-bd{position:absolute;left:0;top:0;z-index:3;padding:2px 8px;border-radius:6px;background:#e84144;color:#fff;font:600 15px/20px var(--f-sans);font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;pointer-events:none;transition:background-color 160ms cubic-bezier(.23,1,.32,1)}
+.cvo-bd.up{background:#1d9169}
+.cvo-cur{opacity:0}
+.cvo-ring{fill:none;opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.cvo :is(.cvo-fdn,.cvo-fup){transition:fill 240ms cubic-bezier(.23,1,.32,1)}
+.cvo.z-dn .cvo-fdn{fill:rgba(232,65,68,.24)}.cvo.z-up .cvo-fup{fill:rgba(30,140,102,.28)}
+@media (max-width:599px){
+  .cvo-sum{left:8px;top:8px;gap:4px}
+  .cvo-c{padding:2px 8px;gap:6px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cv-run .cvo :is(.cvo-ln,.cvo-fdn,.cvo-fup,.cvo-be,.cvo-bel,.cvo-now,.cvo-ring,.cvo-cur,.cvo-c,.cvo-bd){animation:10s cubic-bezier(.23,1,.32,1) infinite both}
+  .cv-run .cvo .cvo-ln{stroke-dasharray:1 1;animation-name:cvo-draw}
+  .cv-run .cvo .cvo-fdn{animation-name:cvo-fdn}
+  .cv-run .cvo .cvo-fup{animation-name:cvo-fup}
+  .cv-run .cvo .cvo-be{animation-name:cvo-be}
+  .cv-run .cvo .cvo-bel{animation-name:cvo-bel}
+  .cv-run .cvo .cvo-now{animation-name:cvo-now}
+  .cv-run .cvo .cvo-ring.r1{animation-name:cvo-r1}
+  .cv-run .cvo .cvo-ring.r2{animation-name:cvo-r2}
+  .cv-run .cvo .cvo-cur{animation-name:cvo-cur,cvo-curop;animation-timing-function:linear,cubic-bezier(.23,1,.32,1)}
+  .cv-run .cvo .cvo-bd{animation-name:cvo-curop}
+  .cv-run .cvo .c-dn{animation-name:cvo-cdn}
+  .cv-run .cvo .c-be{animation-name:cvo-cbe}
+  .cv-run .cvo .c-up{animation-name:cvo-cup}
+}
+@keyframes cvo-draw{0%{stroke-dashoffset:1;opacity:1}4.00%{stroke-dashoffset:1;animation-timing-function:ease-out}26.00%{stroke-dashoffset:0}90.00%{opacity:1}95.00%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes cvo-fdn{0%,10.00%{opacity:0}17.00%,90.00%{opacity:1}95.00%,100%{opacity:0}}
+@keyframes cvo-bel{0%,11.00%{opacity:0}16.00%,90.00%{opacity:1}95.00%,100%{opacity:0}}
+@keyframes cvo-fup{0%,22.00%{opacity:0}30.00%,90.00%{opacity:1}95.00%,100%{opacity:0}}
+@keyframes cvo-now{0%,28.00%{opacity:0}35.00%,90.00%{opacity:1}95.00%,100%{opacity:0}}
+@keyframes cvo-be{0%,11.93%{transform:scale(0);opacity:1;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}15.43%,90.00%{transform:scale(1);opacity:1}95.00%,100%{transform:scale(1);opacity:0}}
+@keyframes cvo-r1{0%,11.93%{transform:scale(1);opacity:0}12.13%{transform:scale(1);opacity:.7;animation-timing-function:cubic-bezier(.23,1,.32,1)}20.93%,100%{transform:scale(3.4);opacity:0}}
+@keyframes cvo-r2{0%,50.82%{transform:scale(1);opacity:0}51.02%{transform:scale(1);opacity:.7;animation-timing-function:cubic-bezier(.23,1,.32,1)}59.82%,100%{transform:scale(3.4);opacity:0}}
+@keyframes cvo-cur{0%,37.00%{transform:translateX(12px);animation-timing-function:cubic-bezier(.45,0,.55,1)}62.00%,100%{transform:translateX(588px)}}
+@keyframes cvo-curop{0%,34.00%{opacity:0}37.00%,66.00%{opacity:1}70.00%,100%{opacity:0}}
+@keyframes cvo-cdn{0%,37.50%{opacity:0;transform:translateY(4px)}41.00%,90.00%{opacity:1;transform:none}95.00%,100%{opacity:0;transform:none}}
+@keyframes cvo-cbe{0%,50.82%{opacity:0;transform:translateY(4px)}54.32%,90.00%{opacity:1;transform:none}95.00%,100%{opacity:0;transform:none}}
+@keyframes cvo-cup{0%,54.71%{opacity:0;transform:translateY(4px)}58.21%,90.00%{opacity:1;transform:none}95.00%,100%{opacity:0;transform:none}}
+
+/* ===== home cover: ds (.cvd), owner 2026-12-08 «анимированное превью … чтобы можно было понять масштаб»;
+   v4 after «не нравится свечение, не по центру, непонятно что это за блоки»: no glow, centred, labelled layers =====
+   Three thin isometric plates = the three token layers of the case, each labelled (≥15px, leader line to the plate):
+   Примитивы — a row of palette swatches; Семантика — three role chips (bg / text / accent) + 11 bands on its right face,
+   one per product (mode accents from ds.html); Компоненты — a field, a button and a switch in the active accent.
+   Pre-projected SVG (sx=(x−y)·0.866, sy=(x+y)·0.5−z), 1px strokes, no shadows, no gradients. assets/cv-ds.js: on entry
+   the plates rise bottom→top, then the 11 products step (data-i on .cvd) and the plates flip Light/Dark (.is-dk) on
+   some of them. Only opacity/transform/stroke-dashoffset animate, ease-in-out. No JS / reduced motion = static frame
+   (Finam accent, Light). Labels hide when the card is narrower than 400px (390 layout) — the stack stays centred. */
+.co-cases .cv.cv-ds:has(.cvd){background:var(--s1)}
+.co-cases>.case .cv .cv-peek.cvd:not(#_){left:0;top:0;width:100%;height:100%;translate:none;border-radius:0;box-shadow:none;outline:none;background:none;overflow:hidden;container-type:size}
+.cvd{--cvd-prem:#fafafc;--st:var(--line-2);--dst:var(--line-2);
+  --lt1:#2c2c32;--lt2:#34343b;--lt3:#3d3d45;--llf:#222227;--lrt:#1a1a1e;
+  --dt1:#1b1b1f;--dt2:#222226;--dt3:#2a2a2f;--dlf:var(--s1);--drt:var(--bg);
+  --rbg:#ebebf2;--rtx:#1a1a1f;--inp:#fff}
+html[data-theme=light] .cvd{--cvd-prem:#27272f;--st:var(--line);--dst:#4a4a52;
+  --lt1:var(--s2);--lt2:var(--s1);--lt3:var(--s3);--llf:var(--line-2);--lrt:var(--line);
+  --dt1:#2c2c32;--dt2:#34343b;--dt3:#3d3d45;--dlf:#1f1f23;--drt:#17171a}
+.cvd-fig{position:absolute;left:50%;top:50%;height:84%;translate:-50% -50%;display:flex;align-items:stretch;gap:0}
+.cvd-svg{display:block;height:100%;width:auto;overflow:visible}
+.cvd-lb{position:relative;display:block;width:96px;margin-right:6px;flex:none}
+.cvd-lb>span{position:absolute;right:0;translate:0 -50%;font:400 15px/20px var(--f-sans);color:var(--ink-2);white-space:nowrap}
+.cvd-ld line{stroke:var(--ink-4);stroke-opacity:.6;stroke-width:1;vector-effect:non-scaling-stroke}
+@container (max-width:399px){.cvd-lb,.cvd-ld{display:none}.cvd-fig{height:82%;translate:calc(-50% - 2.5%) -50%}}
+.cvd-svg polygon{vector-effect:non-scaling-stroke}
+.cvd-pl :is(.tp,.lf,.rt){stroke:var(--st);stroke-width:1;stroke-linejoin:round}
+.cvd-lt .lf{fill:var(--llf)}.cvd-lt .rt{fill:var(--lrt)}.cvd-dk .lf{fill:var(--dlf)}.cvd-dk .rt{fill:var(--drt)}
+.pl-b .cvd-lt .tp{fill:var(--lt1)}.pl-m .cvd-lt .tp{fill:var(--lt2)}.pl-t .cvd-lt .tp{fill:var(--lt3)}
+.pl-b .cvd-dk .tp{fill:var(--dt1)}.pl-m .cvd-dk .tp{fill:var(--dt2)}.pl-t .cvd-dk .tp{fill:var(--dt3)}
+.cvd-dk{opacity:0}
+.cvd-dk :is(.tp,.lf,.rt){stroke:var(--dst)}
+.cvd .r-bg{fill:var(--rbg)}.cvd .r-tx{fill:var(--rtx);stroke:var(--ink-deco);stroke-width:1}
+.cvd .inp{fill:var(--inp);stroke:var(--st);stroke-width:1}
+.cvd .knob{fill:#fff}
+.cvd.is-dk{--rbg:#27272f;--rtx:#ebebf2;--inp:#1f1f23}
+.cvd .r-bg,.cvd .r-tx,.cvd .inp{transition:opacity 0s}
+.cvd-bd .bd{opacity:.14;stroke:none}
+.cvd :is(.r-ac,.cvd-cmp>g){opacity:0}
+/* active product: data-i set by cv-ds.js; none = Finam */
+.cvd:not([data-i]) .q0,.cvd[data-i="1"] .q1,.cvd[data-i="2"] .q2,.cvd[data-i="3"] .q3,.cvd[data-i="4"] .q4,.cvd[data-i="5"] .q5,
+.cvd[data-i="6"] .q6,.cvd[data-i="7"] .q7,.cvd[data-i="8"] .q8,.cvd[data-i="9"] .q9,.cvd[data-i="10"] .q10{opacity:1}
+.cvd.is-dk .cvd-dk{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .cvd.pre:not(.in) :is(.cvd-pl,.cvd-ld,.cvd-lb){opacity:0}
+  .cvd.pre:not(.in) .cvd-pl{transform:translateY(14px)}
+  .cvd.in .cvd-pl{animation:cvd-rise 800ms cubic-bezier(.45,0,.55,1) calc(var(--i)*150ms) both}
+  .cvd.in :is(.cvd-ld,.cvd-lb){animation:cvd-fade 500ms cubic-bezier(.45,0,.55,1) 900ms both}
+  .cvd :is(.cvd-bd .bd,.r-ac,.cvd-cmp>g){transition:opacity 220ms cubic-bezier(.45,0,.55,1)}
+  .cvd .cvd-dk{transition:opacity 360ms cubic-bezier(.45,0,.55,1) calc(var(--i)*120ms)}
+}
+@keyframes cvd-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cvd-fade{from{opacity:0}to{opacity:1}}
+
+/* H. Home, mobile: short copy (desktop unchanged) + header — keep this section LAST-INDEPENDENT; do not overwrite */
+#top.p-index .m-sh:not(#_):not(#__){display:none}
+@media(max-width:599px){
+  #top.p-index .m-lg:not(#_):not(#__){display:none}
+  #top.p-index .m-sh:not(#_):not(#__){display:revert}
+  #top.p-index .mw-d:not(#_):not(#__),#top.p-index .h-exp .t-small:not(#_):not(#__){display:none}
+  #top.p-index .hdr .hdr-r:not(#_){margin-left:auto}
+  #top.p-index .h-loc-m:not(#_):not(#__),#top.p-index .h-loc:not(#_):not(#__){display:none}
+}
+
+/* I. checklist polish (home) — 2026-12-08, review C §1–4 (owner-approved). Append-only; sections above untouched.
+   Whole px: clamp() sizes wrapped in round() (≥600, phones keep their own fixed sizes), unitless line-heights → round(<factor>em, 2px).
+   Off-scale gaps 2/6/10/14 → 4/8/8/16. «Обо мне» → «Опыт»: the ~130px empty band (112 margin + 20 last-row padding) → 80. */
+@media(min-width:600px){
+  #top.p-index .h-h1:not(#_){font-size:round(clamp(30px,1.667vw + 20px,44px),1px)}
+  #top.p-index .co-cases .t-card:not(#_){font-size:round(clamp(20px,.476vw + 17.14px,24px),1px)}
+  #top.p-index .co-name:not(#_){font-size:round(clamp(22px,.714vw + 17.71px,28px),1px)}
+  #top.p-index .co-d:not(#_){font-size:round(clamp(16px,.238vw + 14.57px,18px),1px)}
+  #top.p-index .h-lead:not(#_){font-size:round(clamp(16px,.238vw + 14.57px,18px),1px)}
+  #top.p-index .about-claim:not(#_){font-size:round(clamp(26px,1.19vw + 18.86px,36px),1px)}
+  #top.p-index .n-m:not(#_){font-size:round(clamp(20px,.476vw + 17.14px,24px),1px)}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi .n-m:not(#_){font-size:round(clamp(28px,1.19vw + 20.9px,38px),1px)}
+  #top.p-index .h-copy:not(#_){font-size:round(clamp(20px,1.667vw + 10px,36px),2px)}
+  #top.p-index .contacts a:not(#_){font-size:round(clamp(24px,1.429vw + 15.43px,36px),1px)}
+}
+#top.p-index .h-h1:not(#_){line-height:round(1.1em,4px)}
+#top.p-index .co-cases .t-card:not(#_){line-height:round(1.22em,2px)}
+#top.p-index .co-name:not(#_){line-height:round(1.2em,4px)}
+:where(#top.p-index) p,:where(#top.p-index) li{font-size:round(clamp(16px,.238vw + 14.57px,18px),1px);line-height:round(1.65em,2px)}  /* base p,li of site.css, same specificity */
+#top.p-index :is(.co-d,.case-sub,.h-exp-d,.h-lead):not(#_){line-height:round(1.56em,2px)}
+#top.p-index :is(.about-claim,.h-copy,.contacts a):not(#_){line-height:round(1.22em,4px)}
+#top.p-index .n-m:not(#_){line-height:round(1.25em,2px)}
+@media(max-width:599px){#top.p-index .h-h1:not(#_){line-height:round(1.13em,2px)}}
+/* gaps */
+#top.p-index .tools{gap:8px}
+#top.p-index .co-cases .h-res{column-gap:16px}
+#top.p-index .co-cases .case-kpi .t-small:not(#_),#top.p-index .co-cases .h-res .t-small:not(#_){margin-top:4px}
+#top.p-index .co-d:not(#_){padding-top:4px}
+#top.p-index .co-h:not(#_){row-gap:8px}
+#top.p-index .exp li.h-exp:not(#_){row-gap:8px}
+#top.p-index .exp li .who:not(#_){column-gap:8px}
+#top.p-index .h-exp .exp-go:not(#_),#top.p-index .co-cases .case-sub:not(#_),#top.p-index .exp li .t-small:not(#_){margin-top:8px}
+#top.p-index .mw-go,#top.p-index .h-id-t{gap:8px}
+/* «Обо мне» → «Опыт»: no empty band; the hairline on top of «Опыт» stays as the only divider */
+#top.p-index .princ li:last-child:not(#_){padding-bottom:0}
+#top.p-index .about>.rail+.rail:has(.exp):not(#_){margin-top:80px}
+@media(max-width:599px){#top.p-index .about>.rail+.rail:has(.exp):not(#_){margin-top:56px}}
+@media(max-width:599px){#top.p-index .mw a:not(#_){row-gap:8px}#top.p-index .mw-go:not(#_){margin-top:8px}}
+
+/* prelaunch fixes (agent E): 44px hit areas at 390 for the name, «Перейти» links and «Наверх»; padding plus an equal negative margin keeps the layout */
+.p-index .hdr-name,.p-index .ftr .ftr-up,.p-index .exp-go{display:inline-block;padding-block:12px;margin-block:-12px}
+#top.p-index .h-exp .exp-go:not(#_):not(#__){margin-top:-4px;margin-bottom:-12px}
+
+#top.p-index .h-id::before{content:none}
+#top.p-index .h-id:not(#_){gap:24px}
+#top.p-index .h-id .ava:not(#_){width:112px;height:112px}
+#top.p-index .h-id-t:not(#_){gap:4px}
+@media(min-width:600px){
+  #top.p-index .h-h1:not(#_){font-size:round(clamp(30px,1.667vw + 24px,48px),1px);line-height:round(1.125em,2px)}
+  #top.p-index .h-cta .btn.pri:not(#_){min-width:206px;padding:0 32px;justify-content:center}
+}
+#top.p-index .h-cta .btn.pri:not(#_){gap:0}
+@media(min-width:1024px){#top.p-index .cases:not(#_){padding-top:96px}}
+
+#top.p-index .co-h:not(#_){display:flex;flex-direction:column;align-items:flex-start;row-gap:0;gap:12px}
+#top.p-index .co-h .co-d:not(#_){padding-top:0;max-width:742px}
+@media(min-width:600px){
+  #top.p-index .co-name:not(#_){font-size:round(clamp(28px,1.5vw + 22.4px,44px),1px);line-height:round(1.27em,4px);letter-spacing:-.01em}
+}
+/* r16b: no «Кейсы / 9» label and no hairline above the first company; the h2 stays for screen readers */
+#top.p-index .cases-h:not(#_):not(#__){position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#top.p-index .co:first-of-type .co-h:not(#_){border-top:0}
+@media(min-width:1024px){#top.p-index .cases:not(#_):not(#__){padding-top:80px}}
+/* r16c: hero H1 → lead on the template scale (heading → text 24; phones 16). Was 20 / 18 / 14 from older layers */
+#top.p-index .h-lead:not(#_){margin-top:24px}
+@media(max-width:599px){#top.p-index .h-lead:not(#_){margin-top:16px}}
+/* r16d: company logos a bit larger next to the 44px names (28 → 36, radius 8 → 10; Finam mark 20 → 26). Phones keep 24 */
+@media(min-width:600px){
+  #top.p-index .co-name .h-tile:not(#_){width:32px;height:32px;border-radius:9px}
+  #top.p-index .co-name .h-tile .h-mark-c:not(#_){width:22px;height:22px}
+}
+@media(min-width:1024px){
+  #top.p-index .co-name .h-tile:not(#_){width:36px;height:36px;border-radius:10px}
+  #top.p-index .co-name .h-tile .h-mark-c:not(#_){width:26px;height:26px}
+}
+/* r16e: name | city divider — translucent white over the hero glow instead of solid grey (#34343A); light theme mirrors it */
+#top.p-index .hdr .h-loc:not(#_){border-left-color:rgba(255,255,255,.24)}
+html[data-theme="light"] #top.p-index .hdr .h-loc:not(#_){border-left-color:rgba(10,10,11,.2)}
+/* r16f: logo → company name gap on the template scale next to the 36px tile (12 → 16); narrower screens keep 12 */
+@media(min-width:1024px){#top.p-index .co-name:not(#_){gap:16px}}
+
+/* r16g — design review fixes (2026-12-12) */
+/* a11y helper for the home page (new-tab hints) */
+.p-index .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* About / Experience / Contacts labels are h2 now: keep the label look, drop the h2 defaults */
+#top.p-index h2.lbl:not(#_){margin-top:0;text-wrap:wrap}
+/* hero → first company: same at every width (no hairline any more, so no top padding on the first head) */
+#top.p-index .co:first-of-type .co-h:not(#_):not(#__){padding-top:0}
+@media(min-width:600px){#top.p-index .cases:not(#_):not(#__):not(#___){padding-top:96px}}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___){padding-top:80px}}
+/* company head: name + meta read as one unit, description as the next (8 / 16), single-line name gets a tight line box */
+#top.p-index .co-h:not(#_):not(#__){gap:16px}
+#top.p-index .co-h .co-meta:not(#_){margin-top:-8px}
+@media(min-width:600px){#top.p-index .co-name:not(#_):not(#__){line-height:round(1.1em,4px)}}
+/* phones: company name a level above the 20px card titles; avatar back to the phone size */
+@media(max-width:599px){
+  #top.p-index .co-name:not(#_):not(#__){font-size:26px;line-height:32px}
+  #top.p-index .h-id:not(#_):not(#__){gap:16px}
+  #top.p-index .h-id .ava:not(#_):not(#__){width:88px;height:88px}
+}
+/* lead measure in em so it stays ≤ ~75 chars when the font drops to 16px */
+#top.p-index .h-lead:not(#_):not(#__){max-width:40em}
+/* wide cards collapse together with the grid (≤767), not only on phones */
+@media(max-width:767px){
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t{display:flex;flex-direction:column}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi{margin-top:24px}
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .tools{align-self:flex-start;order:9}
+}
+/* spacing on the scale: group → group in whole 8s, KPI → tools 16 */
+#top.p-index .co+.co:not(#_){margin-top:round(clamp(72px,2.857vw + 54.9px,96px),8px)}
+#top.p-index .co-cases .tools:not(#_){margin-top:16px}
+/* phones: the Telegram pill presses like the primary button */
+@media(max-width:599px){
+  .p-index .h-links .h-link{transition:transform 160ms var(--e-out)}
+  .p-index .h-links .h-link:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){.p-index .h-links .h-link:active{transform:none;opacity:.8}}
+
+/* r17 — previews after the owner's research (2026-12-12): titles in plain words; small cards = cover → label → title → metric
+   (description and tool icons stay inside the case); the metric is the loudest thing in every card — same size as in the wide card */
+@media(min-width:600px){
+  #top.p-index .co-cases>.case .case-kpi .n-m:not(#_):not(#__){font-size:round(clamp(28px,1.19vw + 20.9px,38px),1px);letter-spacing:-.02em}
+}
+@media(max-width:599px){
+  #top.p-index .co-cases>.case .case-kpi .n-m:not(#_):not(#__){font-size:30px;line-height:36px;letter-spacing:-.02em}
+}
+#top.p-index .co-cases .case-kpi .t-small:not(#_):not(#__){margin-top:4px;color:var(--ink-2)}
+#top.p-index .co-cases>.case:not(.wide):not(:first-child:nth-last-child(odd)) .case-kpi:not(#_){margin-top:16px}
+
+/* r17b — metric size after "гигантизм" feedback: small 28 (title 24 → 1.17×), wide 32, phones 24 (title 20); white, proportional lining figures */
+#top.p-index .co-cases .case-kpi .n-m:not(#_):not(#__){font-weight:500;color:var(--ink);font-variant-numeric:lining-nums proportional-nums;white-space:nowrap}
+@media(min-width:1024px){
+  #top.p-index .co-cases>.case .case-kpi .n-m:not(#_):not(#__){font-size:28px;line-height:34px;letter-spacing:-.015em}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi .n-m:not(#_):not(#__){font-size:32px;line-height:38px;letter-spacing:-.02em}
+}
+@media(min-width:600px) and (max-width:1023px){
+  #top.p-index .co-cases>.case .case-kpi .n-m:not(#_):not(#__){font-size:round(clamp(24px,.943vw + 18.34px,28px),1px);line-height:round(1.2em,2px);letter-spacing:-.015em}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi .n-m:not(#_):not(#__){font-size:round(clamp(28px,.943vw + 22.34px,32px),1px);line-height:round(1.2em,2px)}
+}
+@media(max-width:599px){
+  #top.p-index .co-cases>.case .case-kpi .n-m:not(#_):not(#__){font-size:24px;line-height:30px;letter-spacing:-.01em}
+}
+
+/* r17c — card metric in the accent colour (owner: too much white); one coloured element per card */
+#top.p-index .co-cases .case-kpi .n-m:not(#_):not(#__):not(#___),#top.p-index .co-cases .case-kpi .n-m b:not(#_){color:var(--acc)}
+
+/* r17d — hero → «Финам»: the section break must be the largest gap on the page (was ~103px visual, groups are ~156) → ~160 / 128 / 104 */
+@media(min-width:1024px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____){padding-top:152px}}
+@media(min-width:600px) and (max-width:1023px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____){padding-top:120px}}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____){padding-top:96px}}
+
+@media(min-width:600px){#top.p-index .co-name:not(#_):not(#__):not(#___){line-height:round(1.27em,4px)}}
+#top.p-index .co-h .co-meta:not(#_):not(#__){margin-top:-4px}
+#top.p-index .co-cases .case-kpi .t-small:not(#_):not(#__):not(#___){color:var(--ink-3)}
+
+/* r17f — proximity + rag (2026-12-12)
+   1) group description → first card 48 in every group (startups had 32 = the card's own cover→label gap, so the description stuck to the card)
+   2) wide card: label→title stays 12 — the right-column description used to stretch grid rows 1–2 (17–32px); extra height now goes to a 1fr row
+   3) no ragged combs: short descriptions + pretty wrapping, balanced titles */
+#top.p-index .co-h:not(#_):not(#__):not(#___){margin-bottom:0}
+#top.p-index .co>.co-h+*:not(#_){margin-top:48px}
+@media(max-width:599px){#top.p-index .co>.co-h+*:not(#_){margin-top:32px}}
+@media(min-width:768px){
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t:not(#_){grid-template-rows:auto auto 1fr auto}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-sub:not(#_){grid-row:1/span 3}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi:not(#_){grid-row:4}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .tools:not(#_){grid-row:4}
+}
+#top.p-index .co-cases .case-sub:not(#_),#top.p-index .co-d:not(#_),#top.p-index .h-lead:not(#_){text-wrap:pretty}
+#top.p-index .co-cases .t-card:not(#_){text-wrap:balance}
+/* r17g — wide card text goes single-column below 1024 (the 330px right column combed the description into 3–4 ragged lines) */
+@media(max-width:1023px){
+  .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-t:not(#_):not(#__){display:flex;flex-direction:column}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-sub:not(#_){margin-top:12px;max-width:40em}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .case-kpi:not(#_):not(#__){margin-top:16px;padding-top:0}
+  #top.p-index .co-cases>.case:is(:first-child:nth-last-child(odd),.wide) .tools:not(#_):not(#__){align-self:flex-start;order:9;margin-top:16px}
+}
+
+/* r18 — header: portfolio name only (EG logo removed) */
+#top.p-index .hdr-brand:not(#_){display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-height:44px;flex:none}
+#top.p-index .hdr-brand .hdr-name:not(#_){color:inherit}
+@media(hover:hover) and (pointer:fine){#top.p-index .hdr-brand:hover .hdr-name{color:var(--ink-2)}}
+#top.p-index .hdr-brand .hdr-name:not(#_):not(#__){padding-block:0;margin-block:0;display:inline;white-space:nowrap;padding-left:0;border-left:0;line-height:20px}
+
+/* r19 — sphere tabs after the hero buttons (2026-12-12, council: IA + UI + motion + copy)
+   underline tabs, 18px icons, no counts; filtering by html[data-sph] (set in <head>, so no flash); no-JS shows everything */
+html:not(.js) .sph{display:none}
+#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____){padding-top:48px}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____){padding-top:32px}}
+.sph{position:relative;display:flex;gap:28px;margin:0 0 48px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sph::-webkit-scrollbar{display:none}
+@media(max-width:1023px){.sph{margin-bottom:40px}}
+@media(max-width:599px){.sph{gap:24px;margin:0 -20px 32px;padding:0 20px;scroll-padding-inline:20px}}
+.sph-t{all:unset;box-sizing:border-box;position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;font:500 15px/20px var(--f-sans);color:var(--ink-3);white-space:nowrap;cursor:pointer;border-radius:6px;transition:color 120ms var(--e-out)}
+.sph-i{width:18px;height:18px;flex:none;color:var(--ink-4);transition:color 120ms var(--e-out)}
+.sph-t[aria-selected="true"],.sph-t[aria-selected="true"] .sph-i{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.sph-t:hover,.sph-t:hover .sph-i{color:var(--ink)}}
+.sph-t:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sph-bar{position:absolute;left:0;bottom:4px;width:100px;height:2px;border-radius:1px;background:var(--acc);transform-origin:0 0;transform:translateX(var(--bx,0)) scaleX(var(--bw,0));pointer-events:none}
+.sph.ready .sph-bar{transition:transform 240ms var(--e-io)}
+html:not(.js) .sph-bar{display:none}
+@media(prefers-reduced-motion:reduce){.sph.ready .sph-bar{transition:none}}
+/* fallback before JS measures: bar under the selected tab via ::after */
+.sph:not(.ready) .sph-t[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:1px;background:var(--acc)}
+
+/* filtering */
+html[data-sph="fintech"] #co-set>.co:not([data-sphere="fintech"]),
+html[data-sph="ai"] #co-set>.co:not([data-sphere="ai"]),
+html[data-sph="market"] #co-set>.co:not([data-sphere="market"]),
+html[data-sph="realty"] #co-set>.co:not([data-sphere="realty"]){display:none}
+html:not(.js) #co-set>.co{display:block!important}
+#co-set{overflow-anchor:none}
+/* the first visible group starts flush (no hairline, no top margin/padding) */
+html[data-sph="ai"] #top.p-index #co-mymental:not(#_):not(#__),html[data-sph="market"] #top.p-index #co-floya:not(#_):not(#__),html[data-sph="realty"] #top.p-index #co-samolet:not(#_):not(#__){margin-top:0}
+html[data-sph="ai"] #top.p-index #co-mymental .co-h:not(#_):not(#__):not(#___),html[data-sph="market"] #top.p-index #co-floya .co-h:not(#_):not(#__):not(#___),html[data-sph="realty"] #top.p-index #co-samolet .co-h:not(#_):not(#__):not(#___){border-top:0;padding-top:0}
+/* «Ещё работы» after the set keeps the group rhythm */
+#top.p-index #co-set+.co:not(#_){margin-top:round(clamp(72px,2.857vw + 54.9px,96px),8px)}
+/* focus ring room inside the scroll row (desktop) */
+@media(min-width:600px){.sph{padding:0 4px;margin-inline:-4px}}
+
+/* r19b — «Все» → «Ещё работы» tab (the list moved into #co-set); floating tab pill at the bottom while the bar is scrolled away */
+html[data-sph="more"] #co-set>.co:not([data-sphere="more"]){display:none}
+html[data-sph="more"] #top.p-index #more:not(#_):not(#__){margin-top:0}
+html[data-sph="more"] #top.p-index #more .co-h:not(#_):not(#__):not(#___){border-top:0;padding-top:0}
+.sph-fl{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:4px;max-width:calc(100vw - 24px);padding:4px;border-radius:var(--r-pill);background:rgba(6,12,28,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.28);overflow-x:auto;scrollbar-width:none;
+  transform:translate(-50%,calc(100% + 24px));opacity:0;visibility:hidden;transition:transform 240ms var(--e-out),opacity 200ms var(--e-out),visibility 0s 240ms}
+.sph-fl::-webkit-scrollbar{display:none}
+.sph-fl.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform 240ms var(--e-out),opacity 200ms var(--e-out),visibility 0s}
+html.hp-lock .sph-fl{display:none}
+.sph-fb{all:unset;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border-radius:var(--r-pill);font:500 14px/20px var(--f-sans);color:var(--ink-3);white-space:nowrap;cursor:pointer;transition:color 120ms var(--e-out),background-color 120ms var(--e-out)}
+.sph-fb .sph-i{width:18px;height:18px;color:currentColor}
+.sph-fb[aria-pressed="true"]{color:var(--ink);background:rgba(255,255,255,.12)}
+@media(hover:hover) and (pointer:fine){.sph-fb:hover{color:var(--ink)}}
+.sph-fb:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.sph-fb:active{transform:scale(.97)}
+html[data-theme="light"] .sph-fl{background:color-mix(in srgb,var(--s1) 82%,transparent);box-shadow:0 8px 24px rgba(10,10,11,.12),inset 0 0 0 1px var(--line)}
+html[data-theme="light"] .sph-fb[aria-pressed="true"]{background:rgba(10,10,11,.07)}
+@media(max-width:599px){.sph-fb{padding:0 12px 0 10px;gap:6px}}
+@media(prefers-reduced-motion:reduce){.sph-fl,.sph-fl.on{transition:opacity 160ms linear,visibility 0s}.sph-fl{transform:translate(-50%,0)}}
+
+/* r19c — tabs must be noticed: inline row = the same object as the floating pill (track + sliding chip, accent icon on the active tab);
+   proximity: the row belongs to the cases → buttons→row 96/72/56 > row→first group 40/32/24 */
+#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){padding-top:88px}
+@media(max-width:1023px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){padding-top:64px}}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______){padding-top:48px}}
+.sph:not(#_){display:flex;width:max-content;max-width:100%;gap:4px;padding:4px;margin:0 0 40px;border-radius:var(--r-pill);background:rgba(255,255,255,.06)}
+@media(max-width:1023px){.sph:not(#_){margin-bottom:32px}}
+@media(max-width:599px){.sph:not(#_){margin:0 0 24px;max-width:calc(100vw - 40px)}}
+.sph-t:not(#_){height:40px;padding:0 16px 0 12px;border-radius:var(--r-pill);color:var(--ink-2);z-index:1}
+.sph-t .sph-i:not(#_){color:var(--ink-3)}
+.sph-t[aria-selected="true"]:not(#_){color:var(--ink)}
+.sph-t[aria-selected="true"] .sph-i:not(#_){color:var(--acc)}
+@media(hover:hover) and (pointer:fine){.sph-t:not([aria-selected="true"]):hover{color:var(--ink)}.sph-t:not([aria-selected="true"]):hover .sph-i{color:var(--ink-2)}}
+.sph-t:focus-visible:not(#_){outline-offset:-2px}
+.sph-t:active:not(#_){transform:scale(.97)}
+.sph-bar:not(#_){top:4px;bottom:4px;left:0;height:auto;width:var(--bwp,0);border-radius:var(--r-pill);background:rgba(255,255,255,.12);transform:translateX(var(--bx,0));z-index:0}
+.sph.ready .sph-bar:not(#_){transition:transform 240ms var(--e-io),width 240ms var(--e-io)}
+.sph:not(.ready) .sph-t[aria-selected="true"]::after{content:none}
+.sph:not(.ready) .sph-t[aria-selected="true"]{background:rgba(255,255,255,.12)}
+html[data-theme="light"] .sph:not(#_){background:rgba(10,10,11,.05)}
+html[data-theme="light"] .sph-bar:not(#_){background:var(--s1,#fff);box-shadow:0 1px 2px rgba(10,10,11,.08),0 0 0 1px rgba(10,10,11,.06)}
+/* floating pill — same chip language; phones: inactive = icon only, active = icon + label, so all five fit */
+.sph-fb:not(#_){color:var(--ink-2)}
+.sph-fb .sph-i:not(#_){color:var(--ink-3)}
+.sph-fb[aria-pressed="true"] .sph-i:not(#_){color:var(--acc)}
+@media(max-width:599px){
+  .sph-fb:not([aria-pressed="true"]):not(#_){width:40px;padding:0;justify-content:center}
+  .sph-fb:not([aria-pressed="true"]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* page end clearance so the pill never hides the last cards */
+#top.p-index #co-set:not(#_){padding-bottom:8px}
+
+/* r19d — one hero action (Telegram, primary) + the tab row as the way into the cases: no second pill row competing with the tabs.
+   Floating pill = exact copy of the inline row (same track colour, chip, 15px, 40px items); only blur + shadow added to read over cards */
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__){gap:10px;min-width:0;padding:0 28px 0 24px}
+#top.p-index .h-tg-pri .i-tg{width:18px;height:18px;flex:none}
+@media(max-width:599px){#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__){width:100%;justify-content:center}}
+.sph-fl:not(#_){gap:4px;padding:4px;background:rgba(24,24,27,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sph-fb:not(#_){height:40px;padding:0 16px 0 12px;gap:8px;font:500 15px/20px var(--f-sans)}
+.sph-fb[aria-pressed="true"]:not(#_){background:rgba(255,255,255,.12)}
+html[data-theme="light"] .sph-fl:not(#_){background:rgba(232,232,234,.9);box-shadow:0 10px 30px rgba(10,10,11,.14)}
+html[data-theme="light"] .sph-fb[aria-pressed="true"]:not(#_){background:var(--s1,#fff);box-shadow:0 1px 2px rgba(10,10,11,.08),0 0 0 1px rgba(10,10,11,.06)}
+
+/* r19e — tab row stretched to the content grid (≥1024: five equal tabs across the column); narrower screens keep the scrolling row */
+@media(min-width:1024px){
+  .sph:not(#_):not(#__){width:100%;max-width:none}
+  .sph-t:not(#_):not(#__){flex:1 1 0;justify-content:center;padding:0 12px}
+}
+
+/* r19f — hero actions: Telegram (primary pill) + Резюме (quiet link with file icon on desktop; equal outlined pill on phones) */
+#top.p-index .h-cta:not(#_){display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px}
+#top.p-index .h-cv .i-cv{width:18px;height:18px;flex:none;color:var(--ink-3);transition:color 120ms var(--e-out)}
+#top.p-index .h-cv:not(#_){gap:8px;min-height:44px}
+@media(hover:hover) and (pointer:fine){#top.p-index .h-cv:hover .i-cv{color:var(--ink)}}
+@media(max-width:599px){
+  #top.p-index .h-cta:not(#_){flex-wrap:nowrap;gap:12px}
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___){width:auto;flex:1;padding:0 16px}
+  #top.p-index .h-cv .i-cv{color:currentColor}
+}
+
+/* r19g — Telegram CTA in the accent: deeper blue fill so white text passes AA (#2F6FEB ≈ 4.6:1; light theme --acc #0B5CC4 ≈ 6.2:1) */
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__){background:#2F6FEB;color:#fff;box-shadow:none}
+#top.p-index .h-cta .btn.pri.h-tg-pri .i-tg{color:#fff}
+@media(hover:hover) and (pointer:fine){#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):hover{background:#3A7BF5}}
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):active{background:#2862D6}
+html[data-theme="light"] #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__){background:#0B5CC4}
+@media(hover:hover) and (pointer:fine){html[data-theme="light"] #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):hover{background:#0A52B0}}
+
+/* r19h — owner picked variant 1: Telegram CTA as a white outline pill (no fill, white icon) */
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___){background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.28);box-shadow:none;transition:background-color 120ms var(--e-out),border-color 120ms var(--e-out),transform 160ms var(--e-out)}
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___) .i-tg{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.44)}}
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):active{background:rgba(255,255,255,.10)}
+html[data-theme="light"] #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___){border-color:rgba(10,10,11,.28)}
+@media(hover:hover) and (pointer:fine){html[data-theme="light"] #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):hover{background:rgba(10,10,11,.04);border-color:rgba(10,10,11,.44)}}
+html[data-theme="light"] #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):active{background:rgba(10,10,11,.08)}
+
+/* r19i — no hairline under the last experience entry (Geo-s) */
+#top.p-index .exp li:last-child:not(#_){border-bottom:0}
+
+/* r19j — experience years in the text face (like the group meta «Брокер · 2022–2026»), not mono */
+#top.p-index .h-per:not(#_){font:400 15px/22px var(--f-sans);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;color:var(--ink-3)}
+
+/* r19k — parallel verb pair «Написать (в Telegram)» · «Открыть резюме»; phones: buttons size to their labels so both fit */
+@media(max-width:599px){
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):not(#____){flex:1 1 auto;padding:0 16px}
+  #top.p-index .h-links:not(#_):not(#__){flex:1 1 auto;display:flex}
+  #top.p-index .h-links .h-link.h-cv:not(#_):not(#__){flex:1 1 auto;padding:0 16px;white-space:nowrap}
+}
+@media(max-width:359px){#top.p-index .h-cv .i-cv:not(#_){display:none}}
+
+/* r19l — hero lead in exactly two lines on desktop; br only ≥1200 */
+#top.p-index .h-lead .br-d{display:none}
+@media(min-width:1024px){
+  #top.p-index .h-lead .br-d:not(#_){display:inline}
+  #top.p-index .h-lead:not(#_):not(#__):not(#___){max-width:none;text-wrap:wrap}
+}
+/* r19m — phones: both hero buttons the same width */
+@media(max-width:599px){
+  #top.p-index .h-cta:not(#_){flex-wrap:nowrap}
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):not(#____),
+  #top.p-index .h-links:not(#_):not(#__):not(#___){flex:1 1 0;min-width:0}
+  #top.p-index .h-links .h-link.h-cv:not(#_):not(#__):not(#___){flex:1 1 0;width:100%;justify-content:center;padding:0 12px}
+}
+@media(max-width:389px){#top.p-index .h-cv .i-cv:not(#_):not(#__){display:none}}
+@media(max-width:359px){
+  #top.p-index .h-cta:not(#_):not(#__){flex-direction:column;align-items:stretch}
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):not(#____),#top.p-index .h-links:not(#_):not(#__):not(#___){flex:none;width:100%}
+}
+@media(max-width:599px){#top.p-index .h-cta:not(#_):not(#__):not(#___){width:100%;flex:none;align-self:stretch}}
+@media(min-width:360px) and (max-width:599px){
+  #top.p-index .h-cta:not(#_):not(#__):not(#___):not(#____){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  #top.p-index .h-cta>*:not(#_):not(#__):not(#___):not(#____){width:auto;margin:0}
+  #top.p-index .h-links:not(#_):not(#__):not(#___):not(#____){display:flex}
+}
+
+/* r19n — phones: resume button reads «Резюме»; the long label stays for screen readers */
+#top.p-index .h-cv .cv-s{display:none}
+@media(max-width:599px){
+  #top.p-index .h-cv .cv-s:not(#_){display:inline}
+  #top.p-index .h-cv .cv-l:not(#_){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #top.p-index .h-cv .i-cv:not(#_):not(#__):not(#___){display:block}
+}
+
+/* r19o — light theme gets the hero sky too (shader has a light palette: blue candles/glow on #F4F4F5) */
+html[data-theme="light"] #top.p-index .sky canvas:not(#_){display:block}
+html[data-theme="light"] #top.p-index .sky canvas.on:not(#_){opacity:.9}
+
+/* r19p — active tab icon in ink, not accent (owner) */
+.sph-t[aria-selected="true"] .sph-i:not(#_):not(#__),.sph-fb[aria-pressed="true"] .sph-i:not(#_):not(#__){color:var(--ink)}
+
+/* r19q — more air between hero buttons and the tabs (owner): 120 / 96 / 72 */
+#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){padding-top:120px}
+@media(max-width:1023px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){padding-top:96px}}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______){padding-top:72px}}
+
+/* r19r — Telegram CTA hover: the paper plane «sends» (flies out top-right, returns from bottom-left); press scales down */
+@keyframes tg-send{0%{transform:none;opacity:1}40%{transform:translate(14px,-12px) rotate(-8deg) scale(.8);opacity:0}41%{transform:translate(-12px,10px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):not(#____){overflow:hidden;transition:background-color 160ms var(--e-out),border-color 160ms var(--e-out),transform 160ms var(--e-out)}
+#top.p-index .h-cta .btn.pri.h-tg-pri .i-tg{transform-origin:50% 50%}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):hover .i-tg,
+  #top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):focus-visible .i-tg{animation:tg-send 560ms cubic-bezier(.23,1,.32,1) both}
+}
+#top.p-index .h-cta .btn.pri.h-tg-pri:not(#_):not(#__):not(#___):not(#____):active{transform:scale(.97)}
+
+/* r19s — «Открыть резюме» hover: the sheet lifts and tilts like being pulled out, a hairline underline draws in under the label */
+@keyframes cv-pull{0%{transform:none}45%{transform:translateY(-3px) rotate(-10deg)}75%{transform:translateY(-1px) rotate(4deg)}100%{transform:translateY(-1px) rotate(0)}}
+#top.p-index .h-cv .i-cv{transform-origin:50% 90%}
+#top.p-index .h-cv .cv-l{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size 260ms cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){
+  #top.p-index .h-cv:not(#_):hover{color:var(--ink)}
+  #top.p-index .h-cv:not(#_):hover .cv-l,#top.p-index .h-cv:not(#_):focus-visible .cv-l{background-size:100% 1px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #top.p-index .h-cv:not(#_):hover .i-cv,#top.p-index .h-cv:not(#_):focus-visible .i-cv{animation:cv-pull 520ms cubic-bezier(.23,1,.32,1) both}
+}
+#top.p-index .h-cv:not(#_):active{transform:scale(.97);transition:transform 120ms var(--e-out)}
+
+/* r19u — review fixes: Finam experience details as 3 short points (was one 95-char-line block); year on the company line */
+#top.p-index .exp li .exp-dl:not(#_){display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none;max-width:62ch;grid-column:1/-1}
+#top.p-index .exp-dl li:not(#_){display:block;padding:0;border:0;grid-template-columns:none}
+#top.p-index .exp-dl b{font-weight:500;color:var(--ink-2)}
+#top.p-index .h-per:not(#_):not(#__){align-self:start;padding-top:1px}
+#top.p-index .exp-dl li:not(#_):not(#__){font-size:15px;line-height:22px;color:var(--ink-3)}
+
+/* r20e — RU/EN pill: one 6px gap between the codes (was 4 on desktop, 0 on phone), equal 12px inside on both sides */
+.hdr .lang:not(#_):not(#__){display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.hdr .lang span:not(#_):not(#__){padding:0}
+.hdr .lang:not(#_):not(#__){flex:none;width:auto}
+
+/* audit 2026-12-13: next-sphere link after the cases (site.js .sph-next) + edge fade on the scrollable tab row on phones */
+.sph-next{margin-top:56px}
+.sph-nb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font:500 16px/22px var(--f-sans);color:var(--ink);cursor:pointer;transition:background-color 160ms var(--e-out)}
+.sph-nb .sph-i{width:20px;height:20px;color:var(--ink)}
+.sph-nb .sph-ar{transition:transform 160ms var(--e-out)}
+@media (hover:hover){.sph-nb:hover .sph-ar{transform:translateX(3px)}}
+.sph-nb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width:599px){.sph-next{margin-top:40px}.sph-nb{width:100%;justify-content:center}}
+@media (max-width:767px){.sph{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.sph.at-end{-webkit-mask-image:none;mask-image:none}}
+
+/* ===== audit 2026-12-13 (agent «home») =====
+   A. first screen: hero → tabs gap ~halved (owner r19q 120/96/72 → 64/56/40; tabs → first group stays 40/32/24), portrait 8px closer to the H1, hero top −16.
+      Finam head = logo + «Брокер · 2022–2026 · 5 кейсов» (the paragraph repeated the hero lead and the Experience block). */
+#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________){padding-top:64px}
+@media(max-width:1023px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________){padding-top:56px}}
+@media(max-width:599px){#top.p-index .cases:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______):not(#________){padding-top:40px}}
+@media(min-width:1024px){
+  #top.p-index .intro:not(#_):not(#__){padding-top:128px}
+  #top.p-index .h-h1:not(#_):not(#__):not(#___){margin-top:32px}
+}
+
+/* B. covers .cv.ac — real screens, one main object (.ac-m) + one or two supporting states (.ac-s). Static frame tells the task;
+      hover (fine pointer) only nudges; .lc frames crossfade via v13-home.js §2 (first frame static under reduced motion). */
+.co-cases .cv.ac img{height:auto;max-width:none}
+.co-cases .cv.ac .ac-m,.co-cases .cv.ac .ac-s{position:absolute;display:block;border-radius:10px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -12px rgba(0,0,0,.55);background:#fff}
+.co-cases .cv.ac .ac-s{z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 22px 48px -10px rgba(0,0,0,.6)}
+html[data-theme=light] .co-cases .cv.ac :is(.ac-m,.ac-s){box-shadow:0 0 0 1px rgba(17,17,20,.08),0 16px 36px -14px rgba(17,17,20,.28)}
+.co-cases .cv.ac .lc{overflow:hidden}
+.co-cases .cv.ac .lc .lc-f{object-position:50% 0}
+@media (hover:hover) and (pointer:fine){
+  .co-cases .cv.ac :is(.ac-m,.ac-s){transition:translate 360ms var(--e-out)}
+  .co a.case:hover .cv.ac .ac-m{translate:0 -4px}
+  .co a.case:hover .cv.ac .ac-s{translate:-4px -8px}
+}
+@media(prefers-reduced-motion:reduce){.co-cases .cv.ac :is(.ac-m,.ac-s){transition:none!important;translate:none!important}}
+
+/* signals (wide 9:5): terminal with the auto-pick result cards (frame 2: the picked SMA applied) + the indicator settings panel */
+.co-cases .cv-signals.ac .ac-sgt{right:4%;top:9%;width:74%;aspect-ratio:1400/828}
+.co-cases .cv-signals.ac .ac-sgp{left:4%;top:20%;width:27%}
+/* mobile chart: big portrait screen cropped by the cover edge + the landscape state */
+.co-cases .cv-profile.ac .ac-pfm{left:6%;top:9%;width:42%;border-radius:16px 16px 0 0}
+.co-cases .cv-profile.ac .ac-pfs{right:4%;top:34%;width:54%;border-radius:10px}
+/* chat: the dialogue with a quoted reply is the object; the rating card next to it, larger than in the app */
+.co-cases .cv-chat.ac .ac-chm{left:8%;top:9%;width:46%;border-radius:16px 16px 0 0}
+.co-cases .cv-chat.ac .ac-chr{right:4%;top:56%;width:44%;border-radius:14px}
+/* floya (wide 9:5): bouquet card (photo, type, price) · checkout · catalog */
+.co-cases .cv-floya.ac .ac-flm{left:6%;top:8%;width:31%;border-radius:18px 18px 0 0}
+.co-cases .cv-floya.ac .ac-flc{left:44%;top:17%;width:24%;border-radius:16px 16px 0 0}
+.co-cases .cv-floya.ac .ac-flk{right:6%;top:9%;width:21%;border-radius:16px 16px 0 0}
+@media(max-width:599px){
+  .co-cases .cv-signals.ac .ac-sgt{right:-6%;top:8%;width:150%}
+  .co-cases .cv-signals.ac .ac-sgp{left:4%;top:16%;width:36%}
+  .co-cases .cv-profile.ac .ac-pfm{left:6%;top:8%;width:48%}
+  .co-cases .cv-profile.ac .ac-pfs{right:3%;top:36%;width:56%}
+  .co-cases .cv-chat.ac .ac-chm{left:6%;top:8%;width:50%}
+  .co-cases .cv-chat.ac .ac-chr{right:3%;top:50%;width:46%}
+  .co-cases .cv-floya.ac .ac-flm{left:5%;top:6%;width:40%}
+  .co-cases .cv-floya.ac .ac-flc{left:53%;top:16%;width:40%}
+  .co-cases .cv-floya.ac .ac-flk{display:none}
+}
+
+/* UIKit.Base: one order form repainted with real UIKit.Base tokens (hp-ds.html data) — Finam, Premium, Lime, J2T × dark/light.
+   v13-home.js §8 steps data-v while the cover is on screen; static (no JS / reduced motion) = Finam in the site theme */
+.co-cases .cv-ds.ac{background:var(--s1)}
+.acd{position:absolute;inset:0;container-type:size;font-family:var(--f-sans)}
+.acd-f{position:absolute;left:8%;top:9%;width:50%;box-sizing:border-box;padding:4.4cqw 4.4cqw 4.4cqw;border-radius:3.6cqw;background:var(--t-bg);color:var(--t-tx);
+  box-shadow:0 0 0 1px var(--t-bd),0 18px 40px -14px rgba(0,0,0,.5);transition:background-color 320ms var(--e-io),color 320ms var(--e-io),box-shadow 320ms var(--e-io)}
+.acd-f *{transition:inherit;transition-property:background-color,color,border-color,box-shadow,opacity}
+.acd-h{display:flex;align-items:center;gap:2.4cqw;height:6cqw;font-size:4.2cqw;line-height:1}
+.co-cases .acd .acd-h b{font-weight:600;color:var(--t-tx)}
+.acd-lg{position:static!important;width:6cqw!important;height:6cqw!important;border-radius:1.6cqw;display:none}
+.acd-tabs{display:flex;gap:1.4cqw;margin-top:3.6cqw;padding:1cqw;border-radius:2.4cqw;background:var(--t-tab)}
+.acd-tabs span{flex:1;text-align:center;padding:1.6cqw 0;border-radius:1.6cqw;font-size:3.2cqw;line-height:1.2;font-weight:500;color:var(--t-tabtx)}
+.acd-tabs .on{background:var(--t-pri);color:var(--t-pritx)}
+.acd-lb{display:block;margin-top:3.6cqw;font-size:2.9cqw;line-height:1.3;color:var(--t-lb)}
+.acd-in{display:flex;align-items:center;margin-top:1.2cqw;height:8.4cqw;padding:0 2.8cqw;border-radius:2cqw;background:var(--t-in);box-shadow:inset 0 0 0 .3cqw var(--t-inbd);font-size:3.4cqw;font-weight:500}
+.acd-in i{width:.4cqw;height:4cqw;margin-left:.6cqw;background:var(--t-inbd)}
+.acd-sw{display:flex;align-items:center;justify-content:space-between;margin-top:3.6cqw;font-size:3.2cqw}
+.acd-sw i{position:relative;width:8.4cqw;height:4.8cqw;border-radius:9cqw;background:var(--t-ctl)}
+.acd-sw i::after{content:"";position:absolute;right:.6cqw;top:.6cqw;width:3.6cqw;height:3.6cqw;border-radius:50%;background:var(--t-thumb)}
+.acd-bt{display:block;margin-top:4cqw;padding:2.6cqw 0;border-radius:2cqw;text-align:center;font-size:3.4cqw;font-weight:600;background:var(--t-pri);color:var(--t-pritx)}
+.acd-r{position:absolute;left:64%;right:6%;top:10%;display:flex;flex-direction:column;gap:1.6cqw}
+.acd-b{display:flex;align-items:center;gap:2.4cqw;padding:1.4cqw;border-radius:2.8cqw;font-size:3.4cqw;line-height:1.2;font-weight:500;color:var(--ink-3);transition:background-color 240ms var(--e-io),color 240ms var(--e-io)}
+.acd-b img{position:static!important;width:7cqw!important;height:7cqw!important;border-radius:1.8cqw}
+.acd-th{display:inline-flex;align-self:flex-start;gap:1cqw;margin:1.6cqw 0 0 1.4cqw;padding:1cqw;border-radius:9cqw;background:var(--s3)}
+.acd-th i{width:5cqw;height:5cqw;border-radius:50%;transition:background-color 240ms var(--e-io)}
+.acd-th .d{background:radial-gradient(circle at 65% 35%,transparent 38%,var(--ink-3) 40%)}
+.acd-th .l{background:var(--ink-3);scale:.6}
+.acd[data-v$="D"] .acd-th .d,.acd[data-v$="L"] .acd-th .l{background-color:var(--s1);outline:.3cqw solid var(--ink-2)}
+.acd[data-v^="fin"] .acd-b[data-b="fin"],.acd[data-v^="prem"] .acd-b[data-b="prem"],.acd[data-v^="lime"] .acd-b[data-b="lime"],.acd[data-v^="j2t"] .acd-b[data-b="j2t"]{background:var(--s3);color:var(--ink)}
+.acd[data-v="finD"] .acd-lg[data-lg="finD"],.acd[data-v="finL"] .acd-lg[data-lg="finL"],.acd[data-v="premD"] .acd-lg[data-lg="premD"],.acd[data-v="premL"] .acd-lg[data-lg="premL"],
+.acd[data-v="limeD"] .acd-lg[data-lg="limeD"],.acd[data-v="limeL"] .acd-lg[data-lg="limeL"],.acd[data-v="j2tD"] .acd-lg[data-lg="j2tD"],.acd[data-v="j2tL"] .acd-lg[data-lg="j2tL"]{display:block}
+/* token values: bg/base/default, text/base/default, border/base/default, tabBtn bg/label, button primary bg/label, input bg/border-active, input label, control/bg-active, switch thumb */
+.acd[data-v="finD"]{--t-bg:#27272f;--t-tx:#ebebf2;--t-bd:#373740;--t-tab:#4f4f5929;--t-tabtx:#a4a4b2;--t-pri:#ffba30;--t-pritx:#000;--t-in:#4f4f5929;--t-inbd:#e08f05;--t-lb:#a4a4b2;--t-ctl:#f9a605;--t-thumb:#fff}
+.acd[data-v="finL"]{--t-bg:#fff;--t-tx:#1a1a1f;--t-bd:#ebebf2;--t-tab:#c0c0cc29;--t-tabtx:#6f6f7c;--t-pri:#ffc759;--t-pritx:#000;--t-in:#c0c0cc29;--t-inbd:#ffba30;--t-lb:#6f6f7c;--t-ctl:#ffba30;--t-thumb:#fff}
+.acd[data-v="premD"]{--t-bg:#27272f;--t-tx:#ebebf2;--t-bd:#373740;--t-tab:#4f4f5929;--t-tabtx:#a4a4b2;--t-pri:#fafafc;--t-pritx:#1a1a1f;--t-in:#4f4f5929;--t-inbd:#fafafc;--t-lb:#a4a4b2;--t-ctl:#fafafc;--t-thumb:#1a1a1f}
+.acd[data-v="premL"]{--t-bg:#fff;--t-tx:#27272f;--t-bd:#ebebf2;--t-tab:#c0c0cc29;--t-tabtx:#6f6f7c;--t-pri:#27272f;--t-pritx:#fafafc;--t-in:#c0c0cc29;--t-inbd:#27272f;--t-lb:#6f6f7c;--t-ctl:#151519;--t-thumb:#fff}
+.acd[data-v="limeD"]{--t-bg:#1a212e;--t-tx:#dbe5f0;--t-bd:#273244;--t-tab:#55657c29;--t-tabtx:#8596af;--t-pri:#3f9126;--t-pritx:#fff;--t-in:#55657c29;--t-inbd:#357b24;--t-lb:#8596af;--t-ctl:#3f9126;--t-thumb:#fff}
+.acd[data-v="limeL"]{--t-bg:#fff;--t-tx:#0e131b;--t-bd:#dbe5f0;--t-tab:#9daec529;--t-tabtx:#55657c;--t-pri:#5ea843;--t-pritx:#fff;--t-in:#9daec529;--t-inbd:#5ea843;--t-lb:#55657c;--t-ctl:#5ea843;--t-thumb:#fff}
+.acd[data-v="j2tD"]{--t-bg:#1a212e;--t-tx:#dbe5f0;--t-bd:#273244;--t-tab:#55657c29;--t-tabtx:#8596af;--t-pri:#198cff;--t-pritx:#fff;--t-in:#55657c29;--t-inbd:#1e82f3;--t-lb:#8596af;--t-ctl:#198cff;--t-thumb:#fff}
+.acd[data-v="j2tL"]{--t-bg:#fff;--t-tx:#0e131b;--t-bd:#dbe5f0;--t-tab:#9daec529;--t-tabtx:#55657c;--t-pri:#3898ff;--t-pritx:#fff;--t-in:#9daec529;--t-inbd:#3898ff;--t-lb:#55657c;--t-ctl:#3898ff;--t-thumb:#fff}
+@media(prefers-reduced-motion:reduce){.acd-f,.acd-f *,.acd-b,.acd-th i{transition:none!important}}
+
+/* scripts: the drawn line is the result — thicker, candles quieter, value tag at the line end on the right */
+.co-cases .cvk .cvk-c{opacity:.5}
+.co-cases .cvk .cvk-l path{stroke-width:3}
+.cvk-tag{position:absolute;right:16px;top:calc(44px + (100% - 58px)*.153);translate:0 -50%;padding:2px 6px;border-radius:4px;background:#2a79e3;color:#fff;font:500 12px/16px var(--f-mono)}
+@media(max-width:599px){.cvk-tag{right:10px;top:calc(38px + (100% - 48px)*.153)}}
+@media (prefers-reduced-motion:no-preference){.cv-run .cvk .cvk-tag{animation:cvk-lb 9s cubic-bezier(.23,1,.32,1) infinite both}}
+
+/* C. price axis + crosshair stay in the hero: the axis ends above the sphere tabs (height set by v13-home.js §7),
+      the crosshair fades out as the pointer nears the tabs (--xo from JS) */
+/* whole page: full in the hero, a 320px fade to 55% below it (muted, still a chart scale), soft ends */
+#top.p-index .h-axis:not(#_){-webkit-mask:linear-gradient(to bottom,transparent,#000 40px,#000 calc(var(--hh,560px) - 120px),rgba(0,0,0,.55) calc(var(--hh,560px) + 200px),rgba(0,0,0,.55) calc(100% - 120px),transparent);mask:linear-gradient(to bottom,transparent,#000 40px,#000 calc(var(--hh,560px) - 120px),rgba(0,0,0,.55) calc(var(--hh,560px) + 200px),rgba(0,0,0,.55) calc(100% - 120px),transparent)}
+#top.p-index .h-xh.on:not(#_){opacity:var(--xo,1);transition:none}
+/* touch / reduced motion: the static «Открыть кейс» chip goes bottom-right on the new covers — bottom-left holds the main object
+   (settings panel, chart screen, dialogue, form button, bouquet photo) */
+.co-cases .cv.ac .cv-pill.static{left:auto;right:16px}
+/* D. contrast: the unselected RU/EN code in the light theme was #6A6A73 on the #EDEDF0 pill (≈4.6:1, borderline) → ink-3 (≈6.5:1) */
+html[data-theme=light] .p-index .hdr .lang span{color:var(--ink-3)}
+html[data-theme=light] .p-index .hdr .lang[data-on="ru"] span:first-child,html[data-theme=light] .p-index .hdr .lang[data-on="en"] span:last-child{color:var(--ink)}
+
+/* ===== review round 1 (2026-12-13) ===== */
+/* ArmBrok (wide 9:5): the order screen with the funds check is the object, portfolio next to it, the splash with the logo on the right
+   (the static chip bottom-right no longer lands on the logo; on phones the splash is dropped) */
+.co-cases .cv-armbrok.ac .ac-abm{left:6%;top:9%;width:33%;border-radius:18px 18px 0 0}
+.co-cases .cv-armbrok.ac .ac-abp{left:44%;top:17%;width:24%;border-radius:16px 16px 0 0}
+.co-cases .cv-armbrok.ac .ac-abs{right:6%;top:9%;width:21%;border-radius:16px 16px 0 0}
+@media(max-width:599px){
+  .co-cases .cv-armbrok.ac .ac-abm{left:5%;top:8%;width:44%}
+  .co-cases .cv-armbrok.ac .ac-abp{left:53%;top:16%;width:40%}
+  .co-cases .cv-armbrok.ac .ac-abs{display:none}
+  /* UIKit.Base: brand list + theme toggle end above the bottom-right chip (≈48px) */
+  .acd-r{top:6%;gap:.8cqw}
+  .acd-b{padding:1cqw 1.4cqw}
+  .acd-th{margin-top:1cqw}
+  .co-cases .cv-chat.ac .ac-chr{top:44%}
+}
+/* static chip bottom-right on every home cover: bottom-left held the price on Samolet and the side phone text on MyMental */
+.co-cases .cv .cv-pill.static{left:auto;right:16px}
+/* review r2: Floya bouquet card crop ends below the price row (fl-main 750×1190); sizes keep the whole row inside the box at 9:5, 16:9 and 7:5 */
+
+/* ===== round 3 (2026-12-13) ===== */
+/* «Ещё работы»: descriptions visible on phones too (were hidden by section H) */
+@media(max-width:599px){#top.p-index .mw .mw-d:not(#_):not(#__):not(#___){display:block}}
+/* «Обо мне» 01: links to the published episodes */
+#top.p-index .princ a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+@media (hover:hover){#top.p-index .princ a:hover{text-decoration-color:var(--acc)}}
+/* chat cover on phones: the static chip goes to the free top-right corner (bottom-right held the rating card) */
+@media(max-width:599px){.co-cases .cv-chat.ac .cv-pill.static{top:16px;bottom:auto}}
+@media(max-width:599px){#top.p-index .hdr.tg .hdr-brand .hdr-name:not(#_):not(#__):not(#___):not(#____):not(#_____){display:none}}
+
+/* scripts cover in the dark theme: the terminal's dark code editor, same layout and animation (owner 2026-12-14) */
+html:not([data-theme=light]) .co-cases .cv .cvk{background:#1c1c21;color:#e6e6eb}
+html:not([data-theme=light]) .cvk-r b{color:#5f5f6b}
+html:not([data-theme=light]) .cvk .k-fn{color:#dcdcaa}html:not([data-theme=light]) .cvk .k-kw{color:#c586c0}html:not([data-theme=light]) .cvk .k-va{color:#9cdcfe}html:not([data-theme=light]) .cvk .k-st{color:#ce9178}html:not([data-theme=light]) .cvk .k-nu{color:#b5cea8}
+html:not([data-theme=light]) .cvk-ch{border-top-color:#2c2c33}
+html:not([data-theme=light]) .cvk-lb{color:#e6e6eb}
+html:not([data-theme=light]) .cvk-c>g:first-child{fill:#2a2a31}
+.about-claim .g{color:var(--ink-3)}   /* two-tone like the hero h1: muted lead-in, the point in ink */

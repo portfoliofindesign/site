@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/fav/me-32.png" type="image/png" sizes="32x32"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UIKit.Base — продукт, тема и платформа на токенах</title>
+<style>
+@font-face{font-family:'Inter319';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Inter319-Regular.woff2') format('woff2')}
+@font-face{font-family:'Inter319';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Inter319-Medium.woff2') format('woff2')}
+@font-face{font-family:'Inter319';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Inter319-SemiBold.woff2') format('woff2')}
+@font-face{font-family:Onest;src:url(fonts/Onest-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/Onest-lat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:JBM;src:url(fonts/JetBrainsMono-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+
+/* ============ studio chrome: neutral dark, only the device re-skins ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111113;color:#BDBDC4;font:400 15px/20px Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.studio{position:relative;height:100%;min-height:640px;display:flex;flex-direction:column;gap:16px;padding:16px}
+/* the host may ignore {hpds:h}: below 640 the page itself scrolls, nothing is clipped */
+@media (min-width:600px) and (max-height:639px){html,body{overflow-y:auto}}
+
+/* ---------- control bar: one calm row ---------- */
+.tool{position:relative;z-index:35;display:flex;align-items:center;gap:16px;height:36px;flex:none}
+.ddw{position:relative;flex:none}
+.dd{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:10px;background:#1B1B1F;color:#fff;white-space:nowrap}
+.dd svg{flex:none;color:#8A8A93}
+@media (prefers-reduced-motion:no-preference){.dd svg{transition:transform 160ms}}
+.dd[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (hover:hover){.dd:hover{background:#232328}}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.pop{position:absolute;left:0;top:calc(100% + 8px);width:400px;padding:8px;border-radius:16px;background:#1B1B1F;box-shadow:0 0 0 1px #2A2A30,0 16px 40px rgba(0,0,0,.5);display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pop[hidden]{display:none}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#D6D6DC;text-align:left;white-space:nowrap}
+.opt small{font-size:15px;color:#8A8A93;margin-left:auto}
+@media (hover:hover){.opt:hover{background:#26262B;color:#fff}}
+.opt[aria-selected="true"]{background:#fff;color:#0A0A0B}
+.opt[aria-selected="true"] small{color:#55555C}
+.scrim{display:none}
+.seg{position:relative;flex:none;display:inline-flex;padding:2px;border-radius:10px;background:#1B1B1F;border:0;min-width:0}
+.seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg label{position:relative;z-index:1;display:block}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg input:disabled{cursor:not-allowed}
+.seg span{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;color:#BDBDC4;white-space:nowrap;pointer-events:none}
+.seg svg{display:none;flex:none}
+.seg input:checked+span{color:#fff}
+.seg input:disabled+span{opacity:.35}
+.seg input:focus-visible+span{outline:2px solid #4C9BFF;outline-offset:1px}
+@media (hover:hover){.seg input:not(:checked):not(:disabled):hover+span{color:#fff}}
+.ind{position:absolute;z-index:0;left:0;top:2px;height:32px;border-radius:8px;background:#2A2A30;transition:transform 220ms cubic-bezier(.2,.8,.2,1),width 220ms cubic-bezier(.2,.8,.2,1)}
+.dd:focus-visible,.opt:focus-visible,.tabs2 button:focus-visible,.st:focus-visible,.cell:focus-visible,.grab:focus-visible,.cls:focus-visible,.sel select:focus-visible{outline:2px solid #4C9BFF;outline-offset:2px}
+/* Platform readout: values from plat.json; in the bar only when it fits whole (never truncated); otherwise the inspector shows the same line for ~4 s after a platform switch */
+.ro{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;color:#8A8A93;font-variant-numeric:tabular-nums}
+.ro.off{display:none}
+.rol{color:#8A8A93;font-variant-numeric:tabular-nums}
+.rol span{white-space:nowrap}
+.rol b{font-weight:400;color:#6E6E77}
+.rol b.on{color:#fff}
+.rol i{font-style:normal;color:#45454C;margin:0 8px}
+.ro b{font-weight:400;color:#6E6E77}
+.ro b.on{color:#fff}
+.ro i{font-style:normal;color:#45454C;margin:0 8px}
+@media (min-width:1100px){.ro{margin-left:auto}}
+
+/* ---------- stage: device on the left, inspector on the right ---------- */
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 361px;gap:16px}
+@media (min-width:1100px){.stage{grid-template-columns:minmax(0,1fr) 396px}}
+.canvas{position:relative;min-width:0;min-height:0;border-radius:16px;background:#18181B;display:flex;align-items:center;justify-content:center;gap:24px;overflow:hidden}
+.mob .canvas{background:none}
+.fit{position:relative;flex:none}
+.dev{transform-origin:0 0}
+.pc{display:none}
+
+/* ---------- inspector: fixed height, no inner scroll ---------- */
+.ins{position:relative;min-height:0;border-radius:16px;background:#18181B;display:flex;flex-direction:column;overflow:hidden}
+.shh{display:none}
+.shb{flex:1;min-height:0;display:flex;flex-direction:column}
+/* inspector views are tabs, not a second segmented control: text tabs on one baseline, 24px apart, a 2px underline marks the active one */
+.tabs2{flex:none;display:flex;gap:24px;margin:16px 16px 0;padding:0;box-shadow:inset 0 -1px 0 #26262B}
+.tabs2 button{position:relative;flex:none;height:40px;padding:0;border:0;border-radius:4px;background:none;color:#8A8A93;white-space:nowrap}
+@media (hover:hover){.tabs2 button:hover{color:#fff}}
+.tabs2 button[aria-selected="true"]{color:#fff}
+.tabs2 button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:#fff}
+.ivw{position:relative;flex:1;min-height:0}
+.iv{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.ihd{display:flex;flex-direction:column;gap:4px}
+/* tight spacing, only for the few elements that would not fit otherwise */
+.iv.dense{gap:8px}.iv.dense .props{gap:8px}.iv.dense .cx{margin-top:0;padding-top:8px}
+.iv.ghost{pointer-events:none}
+.eh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.el{font-size:17px;line-height:24px;color:#fff;font-weight:500}
+.etg{color:#6E6E77;white-space:nowrap}
+.etg.x{color:#C9A15A}
+.how{color:#8A8A93}
+.dl{color:#BDBDC4;font-variant-numeric:tabular-nums}
+.props{display:flex;flex-direction:column;gap:16px}
+.pr{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 8px;align-items:center}
+.sw{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);background:repeating-conic-gradient(#3a3a3f 0 25%,#222 0 50%) 0 0/8px 8px;position:relative;overflow:hidden;display:block;flex:none}
+.sw b{position:absolute;inset:0;transition:background-color 150ms}
+.sw.rad{background:none;box-shadow:none}.sw.rad b{border:2px solid #BDBDC4;border-right:0;border-bottom:0;inset:4px 0 0 4px}
+.sw.sp{background:none;box-shadow:none}.sw.sp b{inset:8px 2px auto;height:4px;border-left:2px solid #BDBDC4;border-right:2px solid #BDBDC4;background:linear-gradient(#BDBDC4,#BDBDC4) center/100% 1px no-repeat}
+.pr .k{color:#BDBDC4;display:flex;gap:8px;align-items:baseline;min-width:0}
+.pr .v{font:15px/20px JBM,ui-monospace,monospace;color:#fff;border-radius:2px;padding:0}
+.was{color:#8AB8FF;white-space:nowrap}
+.ch{grid-column:1/4;display:flex;flex-direction:column;padding-left:28px;position:relative}
+.ch::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:#2A2A30;border-radius:1px}
+/* a chain line: name (wraps inside its cell) and the tier tag on the name's first line */
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline;border-radius:2px;padding:0;margin:0}
+.lnn{min-width:0;overflow-wrap:anywhere}
+/* first line is the component token: the header already says «компонент», so the name gets the full width */
+.ln.full .lnn{grid-column:1/-1}
+.lnn .was{margin-left:8px;white-space:normal}
+.ln .nm{font:15px/20px JBM,ui-monospace,monospace;color:#BDBDC4;overflow-wrap:anywhere}
+.ln .nm.c0{color:#fff}
+.ln .was{font:15px/20px JBM,ui-monospace,monospace}
+.ln.chg .nm{color:#8AB8FF}
+.ln .tg{color:#6E6E77;white-space:nowrap;text-align:right}
+.fx{animation:fx 900ms ease-out}
+/* the flash spreads outside the line with a shadow, so the line itself keeps the content edges */
+@keyframes fx{0%,30%{background:rgba(76,155,255,.34);box-shadow:0 0 0 4px rgba(76,155,255,.34)}100%{background:transparent;box-shadow:0 0 0 4px transparent}}
+/* one contrast block */
+.cx{display:flex;flex-direction:column;gap:4px;padding-top:16px;margin-top:8px;box-shadow:inset 0 1px 0 #222226}
+.sh{color:#8A8A93}
+.cxg{display:grid;grid-template-columns:auto auto 1fr auto;gap:4px 12px;align-items:baseline}
+.cxg .m{color:#8A8A93}
+.cxg b{font-weight:400;color:#fff;font-variant-numeric:tabular-nums}
+.cxg .nd{color:#8A8A93}
+.ok{color:#2FBF71}.no{color:#F0524A}
+.nb{color:#D6D6DC;margin-top:4px}
+/* states strip under the contrast on «Токены»: background in each state; shown only when it fits */
+.sst{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.ssr{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
+.stc{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 8px;align-items:center;min-height:44px;padding:0;border:0;border-radius:4px;background:none;color:#BDBDC4;text-align:left}
+@media (hover:hover){.stc:hover{color:#fff}}
+.stc[aria-pressed="true"]{color:#fff}
+.stc .sw{grid-row:1/3}
+.stc span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stc .sv{font:15px/20px JBM,ui-monospace,monospace;color:#fff}
+.stc:focus-visible{outline:2px solid #4C9BFF;outline-offset:2px}
+/* states */
+.sts{display:flex;flex-direction:column;gap:4px}
+.st{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:44px;padding:4px 8px;border:0;border-radius:10px;background:none;color:#BDBDC4;text-align:left}
+@media (hover:hover){.st:hover{background:#1F1F23}}
+.st[aria-pressed="true"]{background:#26262B;color:#fff;box-shadow:inset 0 0 0 1px #3A3A41}
+.st .sv{font:15px/20px JBM,ui-monospace,monospace;color:#fff}
+.st .stk{grid-column:2/4;font:15px/20px JBM,ui-monospace,monospace;color:#8A8A93;overflow-wrap:anywhere}
+.st i{font-style:normal;color:#8AB8FF}
+/* compare */
+.cmpbar{display:flex;align-items:center;gap:8px}
+.sel{position:relative}
+.sel select{appearance:none;height:32px;padding:0 32px 0 12px;border:0;border-radius:8px;background:#111113;color:#fff;cursor:pointer}
+.sel::after{content:"";position:absolute;right:12px;top:11px;width:6px;height:6px;border-right:1.5px solid #BDBDC4;border-bottom:1.5px solid #BDBDC4;transform:rotate(45deg);pointer-events:none}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv figure{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pv .box{height:64px;border-radius:12px;overflow:hidden;position:relative}
+.pv .box>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.pv figcaption{color:#BDBDC4;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv figcaption i{width:10px;height:10px;border-radius:50%;flex:none}
+.cmpt{display:flex;flex-direction:column;gap:8px}
+.cp .k{color:#8A8A93}
+.cl{display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1fr);gap:0 8px;align-items:baseline}
+.cl .tg{color:#6E6E77;overflow:hidden;text-overflow:ellipsis}
+.cl .nm{font:15px/20px JBM,ui-monospace,monospace;color:#BDBDC4;overflow-wrap:anywhere;display:flex;gap:6px;align-items:center;min-width:0;border-radius:4px}
+.cl .nm.sp2{grid-column:1/3}
+.cl .nm .sw{width:14px;height:14px;border-radius:4px}
+.cl.df .nm{color:#fff;background:rgba(76,155,255,.16);padding:0 4px;margin:0 -4px}
+.same{color:#8A8A93}
+.verdict{color:#fff}
+.cln{font-family:'Inter319',system-ui,sans-serif;font-feature-settings:"tnum" 1,"lnum" 1;color:var(--text-base-default);pointer-events:none}
+/* 21 modes */
+.grid{display:flex;flex-direction:column}
+.gh,.gr{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px;gap:4px;align-items:center}
+.gh{color:#6E6E77;padding-bottom:2px}
+.gr .pn{color:#BDBDC4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gr.cur .pn{color:#fff}
+.cell{display:flex;align-items:center;gap:6px;height:36px;padding:0 4px;border:0;border-radius:8px;background:none;text-align:left;color:#BDBDC4;font-size:15px;line-height:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (hover:hover){.cell:hover{background:#222226}}
+.cell.cur{background:#26262B;box-shadow:inset 0 0 0 1px #4C9BFF;color:#fff}
+.cell .tl{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font:500 13px/1 'Inter319',system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.cell .tl i{display:block;width:14px;height:4px;border-radius:2px}
+.cell .nums{display:flex;flex-direction:column}
+.cell.na{color:#55555C;justify-content:center;cursor:default}
+.tot b{font-weight:400;color:#fff}
+
+/* ---------- the outline: one overlay that glides ---------- */
+.hl{position:fixed;left:0;top:0;pointer-events:none;border-radius:8px;box-shadow:0 0 0 2px #4C9BFF;opacity:0;z-index:20;transition:opacity 120ms}
+.hl.mv{transition:transform 180ms cubic-bezier(.2,.8,.2,1),width 180ms cubic-bezier(.2,.8,.2,1),height 180ms cubic-bezier(.2,.8,.2,1),opacity 120ms}
+.hl.on{opacity:1}
+.hl.pv{box-shadow:none;outline:2px dashed #4C9BFF}
+.hl span{position:absolute;left:0;top:0;transform:translate(var(--lx,0),var(--ly,0));background:#4C9BFF;color:#fff;font:500 15px/20px Onest,system-ui,sans-serif;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.hl span{transition:opacity 120ms}
+.hl.dim span{opacity:.6}
+.hl.mv span{transition:transform 180ms cubic-bezier(.2,.8,.2,1),opacity 120ms}
+
+/* ============ devices ============ */
+.web .fit{width:100%;height:100%;padding:8px}
+.web .dev{width:100%;height:100%;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#0A0A0B;box-shadow:0 0 0 1px #2A2A30,0 24px 48px rgba(0,0,0,.4)}
+.wbar{flex:none;height:32px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#202024}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#3A3A40}
+.wbar span{margin:0 auto;padding:0 12px;height:20px;border-radius:6px;background:#111113;color:#8A8A93;font-size:13px;line-height:20px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:translateX(-24px)}
+.mob .wbar{display:none}
+/* mobile: a phone at 1:1 (375 pt screen); its height is cropped to the stage */
+.mob .dev{width:387px;height:824px;padding:6px;border-radius:54px;background:#0A0A0B;box-shadow:0 0 0 1.5px #3A3A40,inset 0 0 0 1px #1E1E22,0 32px 64px rgba(0,0,0,.5);display:flex}
+.scr{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg-base-secondary);color:var(--text-base-default)}
+.mob .scr{border-radius:48px}
+.sbar{display:none}
+.mob .sbar{display:flex;flex:none;align-items:center;justify-content:space-between;height:50px;padding:10px 30px 0 38px;background:var(--bg-base-default);color:var(--text-base-default);font:600 17px/22px 'Inter319',system-ui,sans-serif;letter-spacing:-.02em;position:relative}
+.sbar .isl{position:absolute;left:50%;top:9px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000}
+.sbar .ic{display:flex;align-items:center;gap:6px}
+.sbar svg{display:block}
+.home{display:none}
+.mob .home{display:block;position:absolute;left:50%;bottom:8px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--text-base-default);opacity:.9;z-index:3;pointer-events:none}
+/* Platform card (popup, Mobile, ≥1100): what the Platform collection changes; values from plat.json */
+@media (min-width:1100px){
+  .mob .pc{display:flex;flex:0 1 400px;min-width:0;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:#18181B}
+}
+.pc h3{font-size:17px;line-height:24px;font-weight:500;color:#fff}
+.pc p{color:#8A8A93}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;align-items:center;gap:12px 8px}
+.pt .hd{color:#8A8A93;text-align:center;padding:4px 0;border-radius:8px}
+.pt .hd.on{color:#fff;background:#232328}
+.pt .nm{display:flex;flex-direction:column;min-width:0}
+.pt .nm code{font:15px/20px JBM,ui-monospace,monospace;color:#8A8A93;overflow-wrap:anywhere}
+.pt .smp{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border-radius:8px;transition:opacity 220ms}
+.pt .smp.off{opacity:.42}
+.pt .smp code{font:15px/20px JBM,ui-monospace,monospace;color:#fff}
+.pt .bx{width:56px;height:32px}
+.pt .trk{position:relative;border-radius:1000px}
+.pt .trk i{position:absolute;border-radius:50%}
+.pt .dv{width:64px;height:16px;display:flex;align-items:center}
+.pt .dv i{display:block;width:100%;background:#BDBDC4}
+
+/* ============ the product screen: every colour and radius is a Figma variable ============ */
+.app{--f:'Inter319',system-ui,sans-serif;font-family:var(--f);font-feature-settings:"tnum" 1,"lnum" 1;background:var(--bg-base-secondary);color:var(--text-base-default);flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;container-type:inline-size}
+.app::-webkit-scrollbar{display:none}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:var(--bg-base-default);box-shadow:inset 0 calc(-1 * var(--pl-spacing-divider-height)) 0 var(--border-base-default)}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--bg-brand-default);color:var(--text-onbrand-default);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.pname{font-weight:600;font-size:16px;line-height:24px;letter-spacing:-.01em;white-space:nowrap}
+.pro{font-weight:600;font-size:11px;line-height:14px;padding:3px 8px;border-radius:1000px;background:var(--badge-bg-premium);color:var(--badge-text-premium);letter-spacing:.02em}
+.grow{flex:1}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"chart" "order" "list";gap:12px;padding:12px 12px var(--pad,24px)}
+@container (max-width:559px){.web .cols{grid-template-areas:"order" "chart" "list"}.web .chart svg{height:56px}}
+@container (min-width:680px){.cols{grid-template-columns:320px minmax(0,1fr);grid-template-areas:"order chart" "order list" "order snack";align-items:start}}
+.card{background:var(--bg-base-default);border:1px solid var(--border-base-default);border-radius:12px;min-width:0}
+.mob .card{border-radius:16px}
+.order{grid-area:order;padding:16px;display:flex;flex-direction:column;gap:12px}
+.t1{font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.008em}
+.t2{font-size:12px;line-height:16px;color:var(--text-base-secondary)}
+.num{margin-left:auto;text-align:right}
+.up{color:var(--text-positive-default)}
+.tabs{display:flex;gap:4px}
+.tb{height:28px;padding:6px 8px;border:0;border-radius:var(--radius-tabM);background:var(--tabBtn-bg-primary-default);color:var(--tabBtn-label-default);font-family:var(--f);font-weight:500;font-size:12px;line-height:16px;cursor:pointer;flex:1}
+@media (hover:hover){.tb:hover{background:var(--tabBtn-bg-primary-hover);color:var(--tabBtn-label-hover)}}
+.tb[aria-pressed="true"]{background:var(--tabBtn-bg-primary-pressed);color:var(--tabBtn-label-primary-pressed)}
+.tabs.tf .tb{flex:none;min-width:40px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.inp{position:relative;display:flex;flex-direction:column;justify-content:center;height:48px;padding:6px 12px 6px 16px;border-radius:var(--radius-input);background:var(--input-bg-default);box-shadow:inset 0 0 0 1px transparent;cursor:text}
+@media (hover:hover){.inp:hover{background:var(--input-bg-hover)}}
+.inp:focus-within{background:var(--input-bg-active);box-shadow:inset 0 0 0 1px var(--input-border-active)}
+.inp.err{background:var(--input-bg-error);box-shadow:inset 0 0 0 1px var(--input-border-error)}
+.inp label{font-size:12px;line-height:16px;color:var(--input-label-default);cursor:text}
+.inp input{border:0;background:none;outline:0;font-size:14px;line-height:20px;color:var(--input-text-default);caret-color:var(--input-cursor-blinker);width:100%;padding:0;font-family:var(--f)}
+.inp .sfx{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;line-height:20px;color:var(--input-icon-secondary)}
+.cap{font-size:11px;line-height:16px;color:var(--input-caption-default)}
+.cap.e{color:var(--text-negative-default)}
+.sw2{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;cursor:pointer;user-select:none}
+.sw2 .tr{--th:calc(16px + var(--pl-spacing-switch-ellipse-size));--pd:var(--pl-spacing-switch-padding);position:relative;width:var(--pl-spacing-switch-width);height:calc(var(--th) + 2 * var(--pd));border-radius:1000px;background:var(--control-bg-inactive);flex:none}
+.sw2 .tr::after{content:"";position:absolute;left:var(--pd);top:var(--pd);width:var(--th);height:var(--th);border-radius:50%;background:var(--switch-thumb-bg)}
+.sw2[aria-checked="true"] .tr{background:var(--control-bg-active)}
+.sw2[aria-checked="true"] .tr::after{left:calc(100% - var(--pd) - var(--th))}
+.sum{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--text-base-secondary)}
+.sum b{font-weight:500;color:var(--text-base-default)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:var(--f);font-weight:500;white-space:nowrap}
+.btn.l{height:56px;padding:16px 24px;font-size:17px;line-height:24px;letter-spacing:-.012em;border-radius:var(--radius-buttonL);width:100%}
+.btn.s{height:40px;padding:10px 12px;font-size:14px;line-height:20px;letter-spacing:-.004em;border-radius:var(--radius-buttonS);flex:none}
+.btn.pri{background:var(--button-bg-primary-default);color:var(--button-label-primary)}
+@media (hover:hover){.btn.pri:hover{background:var(--button-bg-primary-hover)}}
+.btn.pri:active{background:var(--button-bg-primary-pressed)}
+.btn.pos{background:var(--button-bg-primary-positive-default);color:var(--button-label-positive)}
+@media (hover:hover){.btn.pos:hover{background:var(--button-bg-primary-positive-hover)}}
+.btn.pos:active{background:var(--button-bg-primary-positive-pressed)}
+.btn.neg{background:var(--button-bg-primary-negative-default);color:var(--button-label-negative)}
+@media (hover:hover){.btn.neg:hover{background:var(--button-bg-primary-negative-hover)}}
+.btn.neg:active{background:var(--button-bg-primary-negative-pressed)}
+.chart{grid-area:chart;padding:16px 16px 8px}
+.chh{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+.big{font-weight:600;font-size:24px;line-height:32px;letter-spacing:-.02em}
+.chart svg{display:block;width:100%;height:96px;overflow:visible}
+.list{grid-area:list;padding:4px 0}
+.lh{padding:8px 16px 4px;font-weight:500;font-size:14px;line-height:20px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:8px 16px;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font-family:var(--f)}
+.row+.row{box-shadow:inset 0 var(--pl-spacing-divider-height) 0 var(--border-base-default)}
+@media (hover:hover){.row:hover{background:var(--bg-base-hover)}}
+.row .t1{font-size:14px;line-height:20px;display:block}
+.row .t2{display:block}
+.av{width:32px;height:32px;border-radius:50%;background:var(--badge-bg-default);color:var(--badge-text-default);display:grid;place-items:center;font-weight:600;font-size:11px;flex:none}
+.tag{display:inline-block;font-weight:500;font-size:12px;line-height:16px;padding:2px 6px;border-radius:var(--radius-badgeM);margin-top:2px}
+.tag.p{background:var(--tag-bg-positive-low);color:var(--tag-text-positive)}
+.tag.n{background:var(--tag-bg-negative-low);color:var(--tag-text-negative)}
+.snack{grid-area:snack;align-self:start;justify-self:start;max-width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 6px 6px 14px;border-radius:var(--pl-radius-l);background:var(--bg-inverse-default);color:var(--text-inverse-default);font-size:14px;line-height:20px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.snack[hidden]{display:none}
+@container (max-width:679px){.snack{position:absolute;left:12px;right:12px;bottom:24px;z-index:4;justify-content:space-between}}
+.snack svg{flex:none}
+.snack .alt{height:32px;padding:0 10px;border:0;background:none;color:var(--text-inverse-default);font-family:var(--f);font-weight:500;font-size:14px;border-radius:var(--radius-buttonS);cursor:pointer;margin-left:auto}
+.snack.go{animation:sn 240ms cubic-bezier(.2,.8,.2,1)}
+@keyframes sn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.app :focus-visible{outline:2px solid #4C9BFF;outline-offset:2px;box-shadow:0 0 0 6px var(--bg-base-default)}
+.inp :focus-visible{outline:0;box-shadow:none}
+.mob .cols{padding:12px 12px var(--pad,40px)}
+
+@media (prefers-reduced-motion:reduce){
+  .fx,.snack.go{animation:none}
+  .ind,.hl,.hl.mv,.hl span,.hl.mv span,.sw b,.pt .smp,.ins,.dd svg{transition:none!important}
+}
+
+/* ============ phone (under 600): no bezel, screen full width at 1:1, inspector is a bottom sheet ============ */
+.nar .studio{min-height:0;padding:12px 12px 0;gap:12px}
+.nar .tool{justify-content:space-between}
+.nar .ddw{flex:1 1 auto;min-width:0}
+.nar .dd{width:100%}
+.nar .dd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.nar .seg span{width:44px;padding:0}
+.nar .seg b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nar .seg svg{display:block}
+.nar .pop{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;z-index:60;border-radius:20px 20px 0 0;padding:16px 16px 24px;gap:6px}
+.nar .opt{min-height:44px}
+.nar .scrim:not([hidden]){display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.5)}
+.nar .tool{flex-wrap:wrap;height:auto;row-gap:8px}
+.nar .ro{flex:1 0 100%;order:9}
+.nar .stage{display:block;position:static}
+.nar .canvas{height:100%;border-radius:16px 16px 0 0;background:none}
+.nar .fit,.nar .web .fit{width:100%;height:100%;padding:0}
+.nar .dev,.nar .mob .dev{width:100%!important;height:100%!important;transform:none!important;padding:0;border-radius:16px 16px 0 0;box-shadow:0 0 0 1px #2A2A30}
+.nar .mob .scr,.nar .web .dev{border-radius:16px 16px 0 0}
+.nar .mob .sbar{height:40px;padding:4px 20px 0 24px;font-size:15px}
+.nar .sbar .isl{display:none}
+.nar .mob .home{display:none}
+.nar .ins{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:72%;border-radius:20px 20px 0 0;background:#1B1B1F;box-shadow:0 -12px 32px rgba(0,0,0,.5),inset 0 1px 0 #2A2A30;transform:translateY(calc(100% - 64px))}
+@media (prefers-reduced-motion:no-preference){.nar .ins{transition:transform 260ms cubic-bezier(.2,.8,.2,1)}}
+.nar .ins.open{transform:none;overflow-y:auto}
+.nar .shh{display:flex;align-items:center;gap:8px;flex:none;height:64px;padding:0 12px 0 16px}
+.nar .grab{flex:1;min-width:0;height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:0;background:none;text-align:left;color:#fff}
+.nar .grab .gn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.nar .grab .gs{color:#8A8A93}
+.nar .cls{flex:none;height:40px;padding:0 14px;border:0;border-radius:10px;background:#2A2A30;color:#fff}
+.nar .ins:not(.open) .cls{display:none}
+.nar .ins:not(.open) .shb{visibility:hidden}
+.nar .ins.open .grab .gs{display:none}
+.nar .ivw{flex:none}
+.nar .iv{position:relative;inset:auto}
+.nar .iv.ghost{position:absolute;inset:0}
+.nar .tabs2{margin-top:0}
+.nar .eh{display:none}
+</style>
+</head><body>
+<div class="studio" id="root">
+  <div class="tool" id="tool">
+    <div class="ddw">
+      <button class="dd" id="dd" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="pop"><i class="dot" id="ddd"></i><span id="ddn">Finam</span><span class="sr"> — продукт</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="scrim" id="scrim" hidden></div>
+      <div class="pop" id="pop" role="listbox" aria-label="Продукт" hidden></div>
+    </div>
+    <fieldset class="seg" id="thm"><legend>Тема</legend><span class="ind" aria-hidden="true"></span>
+      <label title="Светлая"><input type="radio" name="thm" value="light" checked><span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6"/></svg><b>Светлая</b></span></label>
+      <label title="Тёмная"><input type="radio" name="thm" value="dark"><span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="currentColor"/></svg><b>Тёмная</b></span></label>
+    </fieldset>
+    <fieldset class="seg" id="pl"><legend>Платформа</legend><span class="ind" aria-hidden="true"></span>
+      <label title="Веб"><input type="radio" name="pl" value="0" checked><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.75" y="3" width="14.5" height="9.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 15.25h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b>Веб</b></span></label>
+      <label title="Мобильный"><input type="radio" name="pl" value="1"><span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="4.75" y="1.75" width="8.5" height="14.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 13.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b>Мобильный</b></span></label>
+    </fieldset>
+    <p class="ro" id="ro" aria-live="polite"></p>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="canvas" id="canvas">
+      <section class="pc" id="pc" aria-label="Что меняет коллекция Platform">
+        <h3>Что меняет коллекция Platform</h3>
+        <p>Цвета приходят из&nbsp;Theme и&nbsp;не&nbsp;меняются. Platform переключает размеры: те&nbsp;же компоненты, другие числа.</p>
+        <div class="pt" id="pt"></div>
+      </section>
+      <div class="fit" id="fit"><div class="dev" id="dev">
+      <div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span id="url">UIKit.Base · Finam Light</span></div>
+      <div class="scr" id="scr">
+        <div class="sbar" aria-hidden="true"><span>9:41</span><span class="isl"></span><span class="ic">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 5.9 2.4l1.1-1.1A9.9 9.9 0 0 0 8 1 9.9 9.9 0 0 0 1 3.9L2.1 5A8.3 8.3 0 0 1 8 2.6Zm0 3.2c1.4 0 2.7.6 3.7 1.5l1.1-1.1A6.9 6.9 0 0 0 8 4.2a6.9 6.9 0 0 0-4.8 2L4.3 7.3c1-.9 2.3-1.5 3.7-1.5Zm0 3.2c.6 0 1.2.2 1.6.6L8 11.2 6.4 9.6c.4-.4 1-.6 1.6-.6Z" fill="currentColor"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".4"/></svg>
+        </span></div>
+        <div class="app" id="app">
+          <div class="bar" data-i="bar" tabindex="0" aria-label="Шапка">
+            <div class="mark" aria-hidden="true" id="mk">F</div>
+            <span class="pname" id="pn">Finam</span>
+            <span class="pro" data-i="pro" tabindex="0">PRO</span>
+            <span class="grow"></span>
+            <button class="btn s pri" type="button" data-i="btnS">Пополнить</button>
+          </div>
+          <div class="cols">
+            <section class="card chart" aria-label="График" data-i="chart" tabindex="0">
+              <div class="chh">
+                <div><p class="t2">SBER · Сбербанк</p><p class="big">318,42 ₽</p><p class="t2 up" data-i="up" tabindex="0">+1,24 % за&nbsp;день</p></div>
+                <div class="tabs tf num" id="tf">
+                  <button class="tb" type="button" aria-pressed="false">1Ч</button>
+                  <button class="tb" type="button" aria-pressed="true">1Д</button>
+                  <button class="tb" type="button" aria-pressed="false">1Н</button>
+                </div>
+              </div>
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--data-graph-grow)" stop-opacity=".24"/><stop offset="1" stop-color="var(--data-graph-grow)" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 92 L20 88 L40 95 L60 84 L80 86 L100 74 L120 79 L140 70 L160 72 L180 61 L200 66 L220 58 L240 63 L260 49 L280 53 L300 41 L320 47 L340 36 L360 39 L380 27 L400 30 L400 120 L0 120 Z" fill="url(#gr)"/>
+                <path d="M0 92 L20 88 L40 95 L60 84 L80 86 L100 74 L120 79 L140 70 L160 72 L180 61 L200 66 L220 58 L240 63 L260 49 L280 53 L300 41 L320 47 L340 36 L360 39 L380 27 L400 30" fill="none" stroke="var(--data-graph-grow)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+              </svg>
+            </section>
+            <section class="card order" aria-label="Заявка" data-i="card" tabindex="0">
+              <p class="t1">Заявка</p>
+              <div class="tabs" id="side">
+                <button class="tb" type="button" aria-pressed="true" data-i="tabOn" data-v="buy">Купить</button>
+                <button class="tb" type="button" aria-pressed="false" data-i="tabOff" data-v="sell">Продать</button>
+              </div>
+              <div class="fld"><div class="inp" data-i="inpA"><label for="price">Цена, ₽</label><input id="price" inputmode="decimal" value="318,40" autocomplete="off"></div></div>
+              <div class="fld">
+                <div class="inp" id="qbox" data-i="inp"><label for="qty">Количество, лоты</label><input id="qty" inputmode="numeric" value="10" autocomplete="off"><span class="sfx">× 10</span></div>
+                <p class="cap" id="qcap" data-i="cap" tabindex="0">Доступно 61 200 ₽</p>
+              </div>
+              <div class="sw2" role="switch" aria-checked="true" tabindex="0" data-i="sw" id="sl"><span class="tr"></span>Стоп-лосс −3 %</div>
+              <div class="sum"><span>Сумма</span><b id="tot">31 840 ₽</b></div>
+              <button class="btn l pos" type="button" id="go" data-i="go">Купить 10 лотов</button>
+            </section>
+            <section class="card list" aria-label="Избранное">
+              <p class="lh">Избранное</p>
+              <button class="row" type="button" data-i="row"><span class="av" aria-hidden="true">GZ</span><span><span class="t1">GAZP</span><span class="t2">Газпром</span></span><span class="num"><span class="t1">128,06</span><span class="tag p" data-i="tagP">+0,82 %</span></span></button>
+              <button class="row" type="button" data-i="row"><span class="av" aria-hidden="true">LK</span><span><span class="t1">LKOH</span><span class="t2">Лукойл</span></span><span class="num"><span class="t1">6 912,5</span><span class="tag n" data-i="tagN">−0,47 %</span></span></button>
+              <button class="row" type="button" data-i="row"><span class="av" aria-hidden="true">YD</span><span><span class="t1">YDEX</span><span class="t2">Яндекс</span></span><span class="num"><span class="t1">4 105,0</span><span class="tag p" data-i="tagP">+2,10 %</span></span></button>
+            </section>
+            <div class="snack" role="status" data-i="snack" id="snack" hidden>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--icon-inverse-default)" stroke-width="1.6"/><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="var(--icon-inverse-default)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="snt">Заявка на&nbsp;покупку SBER выставлена</span>
+              <button class="alt" type="button">Отменить</button>
+            </div>
+          </div>
+        </div>
+        <span class="home" aria-hidden="true"></span>
+      </div>
+      </div></div>
+    </div>
+
+    <aside class="ins" id="ins" aria-label="Инспектор токенов">
+      <div class="shh"><button class="grab" id="grab" type="button" aria-expanded="false" aria-controls="shb"><span class="gn" id="gn">Button · Primary · S</span><span class="gs">Показать токены</span></button><button class="cls" id="cls" type="button">Закрыть</button></div>
+      <div class="shb" id="shb">
+        <div class="tabs2" role="tablist" aria-label="Инспектор" id="tabs2">
+          <button type="button" role="tab" data-t="tok" aria-selected="true">Токены</button>
+          <button type="button" role="tab" data-t="st" aria-selected="false" tabindex="-1">Состояния</button>
+          <button type="button" role="tab" data-t="cmp" aria-selected="false" tabindex="-1">Бренды</button>
+          <button type="button" role="tab" data-t="all" aria-selected="false" tabindex="-1">Режимы</button>
+        </div>
+        <div class="ivw" id="ivw"><div class="iv" id="iv" role="tabpanel" aria-live="polite"></div></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>window.DS={"m":["Finam Light","Finam Dark","Limex Light","Limex Dark","Take Profit","Lime Light","Lime Dark","J2T Light","J2T Dark","Premium Light","Premium Dark","J2TX Light","J2TX Dark","J2TGlobal Light","J2TGlobal Dark","Exclusive Light","Exclusive Dark","Ultra Light","Ultra Dark","Prestige Light","Prestige Dark"],"p":[["Finam",0,1],["Limex",2,3],["Take Profit",null,4],["Lime",5,6],["J2T",7,8],["Premium",9,10],["J2TX",11,12],["J2TGlobal",13,14],["Exclusive",15,16],["Ultra",17,18],["Prestige",19,20]],"pl":{"spacing/none":[0,0],"spacing/micro":[2,2],"spacing/2xs":[4,4],"spacing/xs":[8,8],"spacing/s":[12,12],"spacing/m":[16,16],"spacing/l":[20,20],"spacing/xl":[24,24],"spacing/2xl":[32,28],"spacing/3xl":[40,32],"spacing/4xl":[48,40],"spacing/5xl":[56,48],"spacing/6xl":[64,56],"spacing/7xl":[80,64],"spacing/8xl":[96,80],"spacing/divider-height":[1,0.5],"spacing/divider-height-bold":[2,1],"spacing/dividerQuote-padding-left":[0,60],"spacing/checkbox-padding":[["spacing/none",0],["spacing/micro",2]],"spacing/checkbox-label-padding":[["spacing/none",0],["spacing/micro",2]],"spacing/switch-width":[["spacing/3xl",40],["spacing/5xl",48]],"spacing/switchS-width":[28,["spacing/4xl",40]],"spacing/switch-padding":[["spacing/micro",2],["spacing/2xs",4]],"spacing/switch-ellipse-size":[["spacing/none",0],["spacing/micro",2]],"spacing/slider-track-height":[["spacing/micro",2],["spacing/2xs",4]],"spacing/slider-height":[["spacing/2xl",32],["spacing/4xl",40]],"spacing/slider-ellipse-size":[["spacing/m",16],["spacing/l",20]],"radius/none":[0,0],"radius/xs":[4,4],"radius/s":[6,8],"radius/m":[8,10],"radius/l":[12,16],"radius/xl":[16,20],"radius/2xl":[20,24],"radius/3xl":[24,28],"radius/4xl":[32,32],"radius/rounded":[1000,1000],"radius/checkbox":[["radius/xs",4],["radius/rounded",1000]]},"k":{"button/bg/primary/default":"c","button/bg/primary/hover":"c","button/bg/primary/pressed":"c","button/bg/secondary/default":"c","button/bg/secondary/hover":"c","button/bg/secondary/pressed":"c","button/bg/outline/hover":"c","button/bg/ghost/hover":"c","button/label/primary":"c","button/label/secondary":"c","button/label/secondary-hover":"c","button/label/positive":"c","button/border/outline-default":"c","button/bg/primary/positive-default":"c","button/bg/primary/positive-hover":"c","input/bg/default":"c","input/bg/hover":"c","input/bg/active":"c","input/bg/error":"c","input/border/default":"c","input/border/hover":"c","input/border/active":"c","input/border/error":"c","input/icon/default":"c","input/icon/secondary":"c","input/label/default":"c","input/text/default":"c","input/caption/default":"c","input/placeholder/default":"c","input/cursor/blinker":"c","button/label/negative":"c","button/label/ghost":"c","button/label/disabled":"c","button/bg/primary/negative-default":"c","button/bg/primary/negative-hover":"c","button/bg/primary/disabled":"c","tabBtn/bg/primary-default":"c","tabBtn/bg/primary-hover":"c","tabBtn/label/default":"c","tabBtn/label/hover":"c","badge/bg/default":"c","badge/bg/positive-default":"c","badge/bg/negative-default":"c","badge/bg/premium":"c","badge/text/default":"c","badge/text/positive-default":"c","badge/text/negative-default":"c","badge/text/premium":"c","tag/bg/brand-low":"c","tag/bg/positive-low":"c","tag/bg/negative-low":"c","tag/text/positive":"c","tag/text/negative":"c","tag/text/warning":"c","control/bg":"c","control/bg-active":"c","control/border":"c","control/border-active":"c","control/icon-onbrand":"c","switch/thumb/bg":"c","tooltip/bg/default":"c","tooltip/label/default":"c","text/base/default":"s","text/base/secondary":"s","text/base/tertiary":"s","icon/base/default":"s","icon/base/secondary":"s","text/brand/default":"s","text/onbrand/default":"s","text/positive/default":"s","text/negative/default":"s","text/warning/default":"s","icon/brand/default":"s","bg/base/default":"s","bg/base/secondary":"s","bg/base/tertiary":"s","bg/base/hover":"s","bg/base/elevated":"s","bg/brand/default":"s","bg/brand/secondary":"s","bg/positive/default":"s","bg/negative/default":"s","border/base/default":"s","border/base/secondary":"s","border/brand/focus":"s","data/graph/default":"s","data/graph/grow":"s","data/graph/fall":"s","bg/overlay/default":"s","radius/buttonL":"c","radius/buttonM":"c","radius/buttonS":"c","radius/badgeM":"c","radius/modalDialog":"c","radius/popover":"c","radius/input":"c","radius/tabM":"c","radius/toggleButtonM":"c","icon/inverse/default":"s","bg/inverse/default":"s","text/inverse/default":"s","tabBtn/bg/primary-pressed":"c","tabBtn/label/primary-pressed":"c","control/bg-inactive":"c","button/bg/primary/positive-pressed":"c","button/bg/primary/negative-pressed":"c","input/bg/disabled":"c"},"t":{"button/bg/primary/default":["bg/brand/default>Yellow/300>#ffc759","bg/brand/default>Yellow/400>#ffba30","bg/brand/default>Green/400>#0ebe72","bg/brand/default>Green/500>#0bad67","bg/brand/default>Purple/600>#9946fc","bg/brand/default>Lime/400>#5ea843","bg/brand/default>Lime/500>#3f9126","bg/brand/default>Blue/400>#3898ff","bg/brand/default>Blue/500>#198cff","bg/brand/default>Silver/900>#27272f","bg/brand/default>Silver/00>#fafafc","bg/brand/default>Electric/500>#4c57ed","bg/brand/default>Electric/500>#4c57ed","Jade/500>#00cf03","Jade/600>#00b403","bg/brand/default>Ruby/500>#dc3232","bg/brand/default>Ruby/500>#dc3232","bg/brand/default>Iris/600>#6a35e6","bg/brand/default>Iris/600>#6a35e6","bg/brand/default>Pink/500>#b02672","bg/brand/default>Pink/500>#b02672"],"button/bg/primary/hover":["bg/brand/hover>Yellow/400>#ffba30","bg/brand/hover>Yellow/500>#f9a605","bg/brand/hover>Green/500>#0bad67","bg/brand/hover>Green/600>#0aa461","bg/brand/hover>Purple/400>#b578fd","bg/brand/hover>Lime/500>#3f9126","bg/brand/hover>Lime/600>#357b24","bg/brand/hover>Blue/500>#198cff","bg/brand/hover>Blue/600>#1e82f3","bg/brand/hover>Silver/800>#2f2f37","bg/brand/hover>Silver/100>#dfdfe8","bg/brand/hover>Electric/600>#434de6","bg/brand/hover>Electric/600>#434de6","Jade/700>#009803","Jade/700>#009803","bg/brand/hover>Ruby/400>#f33e3e","bg/brand/hover>Ruby/500>#dc3232","bg/brand/hover>Iris/700>#582cc0","bg/brand/hover>Iris/700>#582cc0","bg/brand/hover>Pink/600>#922361","bg/brand/hover>Pink/600>#922361"],"button/bg/primary/pressed":["bg/brand/active>Yellow/500>#f9a605","bg/brand/active>Yellow/600>#e08f05","bg/brand/active>Green/600>#0aa461","bg/brand/active>Green/700>#099558","bg/brand/active>Purple/700>#8122f1","bg/brand/active>Lime/600>#357b24","bg/brand/active>Lime/700>#2f6920","bg/brand/active>Blue/600>#1e82f3","bg/brand/active>Blue/700>#206fd3","bg/brand/active>Silver/700>#373740","bg/brand/active>Silver/200>#c0c0cc","bg/brand/active>Electric/700>#323dcf","bg/brand/active>Electric/700>#323dcf","Jade/800>#007803","Jade/800>#007803","bg/brand/active>Ruby/500>#dc3232","bg/brand/active>Ruby/600>#a82123","bg/brand/active>Iris/800>#472399","bg/brand/active>Iris/800>#472399","bg/brand/active>Pink/700>#6e204e","bg/brand/active>Pink/700>#6e204e"],"button/bg/secondary/default":["opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#9daec53d","opacity/base/24>#6c7d963d","opacity/base/8>White/25>#ffffff14","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#a3a3a33d","opacity/base/24>#7373733d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d"],"button/bg/secondary/hover":["opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952","opacity/base/32>#9daec552","opacity/base/32>#6c7d9652","opacity/base/16>White/100>#ffffff29","opacity/base/32>#9daec552","opacity/base/32>#55657c52","opacity/base/32>#9daec552","opacity/base/32>#55657c52","opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952","opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952","opacity/base/32>#a3a3a352","opacity/base/32>#73737352","opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952","opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952","opacity/base/32>#c0c0cc52","opacity/base/32>#4f4f5952"],"button/bg/secondary/pressed":["opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f","opacity/base/56>#9daec58f","opacity/base/56>#6c7d968f","opacity/base/8>White/25>#ffffff14","opacity/base/56>#9daec58f","opacity/base/56>#55657c8f","opacity/base/56>#9daec58f","opacity/base/56>#55657c8f","opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f","opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f","opacity/base/56>#a3a3a38f","opacity/base/56>#7373738f","opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f","opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f","opacity/base/56>#c0c0cc8f","opacity/base/56>#4f4f598f"],"button/bg/outline/hover":["opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#9daec529","opacity/base/16>#6c7d9629","opacity/base/16>White/100>#ffffff29","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#a3a3a329","opacity/base/16>#73737329","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929"],"button/bg/ghost/hover":["opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914","opacity/base/8>#9daec514","opacity/base/8>#6c7d9614","opacity/base/4>White/00>#ffffff0a","opacity/base/8>#9daec514","opacity/base/8>#55657c14","opacity/base/8>#9daec514","opacity/base/8>#55657c14","opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914","opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914","opacity/base/8>#a3a3a314","opacity/base/8>#73737314","opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914","opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914","opacity/base/8>#c0c0cc14","opacity/base/8>#4f4f5914"],"button/label/primary":["text/onbrand/default>Black/1000>#000000","text/onbrand/default>Black/1000>#000000","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>Silver/00>#fafafc","text/onbrand/default>Silver/950>#1a1a1f","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff"],"button/label/secondary":["text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>White/1000>#ffffff","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>Silver/900>#27272f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/25>#f2f2f7","text/base/default>Gray/1000>#141414","text/base/default>White/1000>#ffffff","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2"],"button/label/secondary-hover":["text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>White/1000>#ffffff","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>Silver/900>#27272f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/25>#f2f2f7","text/base/default>Gray/1000>#141414","text/base/default>White/1000>#ffffff","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2"],"button/label/positive":["text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff","text/onpositive/default>White/1000>#ffffff"],"button/border/outline-default":["border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","opacity/base/8>White/25>#ffffff14","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/700>#373740","border/brand/active>Jade/400>#1bdc1b","border/brand/active>Jade/400>#1bdc1b","border/base/bold>Silver/950>#1a1a1f","border/base/bold>Silver/100>#dfdfe8","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59"],"button/bg/primary/positive-default":["bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Cucumber/500>#009919","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Cucumber/500>#009919","bg/positive/default>Cucumber/400>#2eb844","bg/positive/default>Jade/600>#00b403","bg/positive/default>Jade/500>#00cf03","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169","bg/positive/default>Emerald/400>#1ea977","bg/positive/default>Emerald/500>#1d9169"],"button/bg/primary/positive-hover":["bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Cucumber/400>#2eb844","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Cucumber/600>#016f13","bg/positive/hover>Cucumber/500>#009919","bg/positive/hover>Jade/700>#009803","bg/positive/hover>Jade/600>#00b403","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b","bg/positive/hover>Emerald/500>#1d9169","bg/positive/hover>Emerald/600>#20785b"],"input/bg/default":["opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#9daec529","opacity/base/16>#6c7d9629","opacity/base/8>White/25>#ffffff14","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#a3a3a329","opacity/base/16>#73737329","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929"],"input/bg/hover":["opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#9daec53d","opacity/base/24>#6c7d963d","opacity/base/16>White/100>#ffffff29","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#a3a3a33d","opacity/base/24>#7373733d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d"],"input/bg/active":["opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#9daec500","opacity/base/0>#6c7d9600","opacity/base/0>#ffffff00","opacity/base/0>#9daec500","opacity/base/0>#55657c00","opacity/base/0>#9daec500","opacity/base/0>#55657c00","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#a3a3a300","opacity/base/0>#73737300","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900"],"input/bg/error":["opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/24>#fda4af3d","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429","opacity/negative/16>#fc7a7c29","opacity/negative/16>#e8414429"],"input/border/default":["border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","border/base/select>White/25>#ffffff14","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","border/base/select>BlueGray/150>#b4c3d7","border/base/select>BlueGray/700>#273244","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/700>#373740","border/base/select>Gray/150>#d4d4d4","border/base/select>Gray/700>#404040","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59","border/base/select>Silver/150>#d3d3de","border/base/select>Silver/600>#4f4f59"],"input/border/hover":["border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/500>#6f6f7c","border/base/select-hover>BlueGray/300>#8596af","border/base/select-hover>BlueGray/500>#55657c","border/base/select-hover>White/50>#ffffff1f","border/base/select-hover>BlueGray/300>#8596af","border/base/select-hover>BlueGray/500>#55657c","border/base/select-hover>BlueGray/300>#8596af","border/base/select-hover>BlueGray/500>#55657c","border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/500>#6f6f7c","border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/600>#4f4f59","border/base/select-hover>Gray/300>#a3a3a3","border/base/select-hover>Gray/600>#525252","border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/500>#6f6f7c","border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/500>#6f6f7c","border/base/select-hover>Silver/300>#a4a4b2","border/base/select-hover>Silver/500>#6f6f7c"],"input/border/active":["border/brand/active>Yellow/400>#ffba30","border/brand/active>Yellow/600>#e08f05","border/brand/active>Green/400>#0ebe72","border/brand/active>Green/600>#0aa461","border/brand/active>Purple/600>#9946fc","border/brand/active>Lime/400>#5ea843","border/brand/active>Lime/600>#357b24","border/brand/active>Blue/400>#3898ff","border/brand/active>Blue/600>#1e82f3","border/brand/active>Silver/900>#27272f","border/brand/active>Silver/00>#fafafc","border/brand/active>Electric/400>#6770f0","border/brand/active>Electric/400>#6770f0","border/brand/active>Jade/400>#1bdc1b","border/brand/active>Jade/400>#1bdc1b","border/base/bold>Silver/950>#1a1a1f","border/base/bold>Silver/100>#dfdfe8","border/brand/active>Iris/400>#8c63eb","border/brand/active>Iris/200>#a986f0","border/brand/active>Pink/400>#d22e88","border/brand/active>Pink/600>#922361"],"input/border/error":["border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Orange/800>#c73c00","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144","border/negative/active>Red/400>#fa5255","border/negative/active>Red/500>#e84144"],"input/icon/default":["icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2","icon/base/secondary>BlueGray/500>#55657c","icon/base/secondary>BlueGray/300>#8596af","icon/base/default>White/1000>#ffffff","icon/base/secondary>BlueGray/500>#55657c","icon/base/secondary>BlueGray/300>#8596af","icon/base/secondary>BlueGray/500>#55657c","icon/base/secondary>BlueGray/300>#8596af","icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2","icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2","icon/base/secondary>Gray/500>#737373","icon/base/secondary>Gray/300>#a3a3a3","icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2","icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2","icon/base/secondary>Silver/500>#6f6f7c","icon/base/secondary>Silver/300>#a4a4b2"],"input/icon/secondary":["icon/base/tertiary>Silver/300>#a4a4b2","icon/base/tertiary>Silver/500>#6f6f7c","icon/base/tertiary>BlueGray/300>#8596af","icon/base/tertiary>BlueGray/500>#55657c","icon/base/tertiary>White/600>#ffffff8f","icon/base/tertiary>BlueGray/300>#8596af","icon/base/tertiary>BlueGray/500>#55657c","icon/base/tertiary>BlueGray/300>#8596af","icon/base/tertiary>BlueGray/500>#55657c","icon/base/tertiary>Silver/300>#a4a4b2","icon/base/tertiary>Silver/500>#6f6f7c","icon/base/tertiary>Silver/400>#888896","icon/base/tertiary>Silver/500>#6f6f7c","icon/base/tertiary>Gray/400>#848484","icon/base/tertiary>Gray/500>#737373","icon/base/tertiary>Silver/300>#a4a4b2","icon/base/tertiary>Silver/500>#6f6f7c","icon/base/tertiary>Silver/300>#a4a4b2","icon/base/tertiary>Silver/500>#6f6f7c","icon/base/tertiary>Silver/300>#a4a4b2","icon/base/tertiary>Silver/500>#6f6f7c"],"input/label/default":["text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>White/800>#ffffffb8","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Gray/500>#737373","text/base/secondary>Gray/300>#a3a3a3","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2"],"input/text/default":["text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>White/1000>#ffffff","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>Silver/900>#27272f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/25>#f2f2f7","text/base/default>Gray/1000>#141414","text/base/default>White/1000>#ffffff","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2"],"input/caption/default":["text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/tertiary>White/600>#ffffff8f","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/400>#888896","text/base/tertiary>Silver/400>#888896","text/base/tertiary>Gray/400>#848484","text/base/tertiary>Gray/400>#848484","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c"],"input/placeholder/default":["text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/secondary>White/800>#ffffffb8","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/tertiary>BlueGray/300>#8596af","text/base/tertiary>BlueGray/500>#55657c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/400>#888896","text/base/tertiary>Silver/400>#888896","text/base/tertiary>Gray/400>#848484","text/base/tertiary>Gray/400>#848484","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c","text/base/tertiary>Silver/300>#a4a4b2","text/base/tertiary>Silver/500>#6f6f7c"],"input/cursor/blinker":["text/brand/default>Yellow/600>#e08f05","text/brand/default>Yellow/500>#f9a605","text/brand/default>Green/600>#0aa461","text/brand/default>Green/500>#0bad67","White/1000>#ffffff","text/brand/default>Lime/600>#357b24","text/brand/default>Lime/500>#3f9126","text/brand/default>Blue/600>#1e82f3","text/brand/default>Blue/500>#198cff","text/brand/default>Gold/600>#9d804d","text/brand/default>Gold/200>#d6be95","text/brand/default>Electric/400>#6770f0","text/brand/default>Electric/300>#8289f3","text/positive/default>Jade/500>#00cf03","text/positive/default>Jade/400>#1bdc1b","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/brand/default>Iris/600>#6a35e6","text/brand/default>Iris/150>#b59af3","text/brand/default>Pink/500>#b02672","text/brand/default>Pink/300>#db58a0"],"button/label/negative":["text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff","text/onnegative/default>White/1000>#ffffff"],"button/label/ghost":["text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/default>White/1000>#ffffff","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Gray/500>#737373","text/base/secondary>Gray/300>#a3a3a3","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2"],"button/label/disabled":["text/disabled/default>Silver/200>#c0c0cc","text/disabled/default>Silver/600>#4f4f59","text/disabled/default>BlueGray/200>#9daec5","text/disabled/default>BlueGray/600>#3e4b60","text/disabled/default>White/300>#ffffff52","text/disabled/default>BlueGray/200>#9daec5","text/disabled/default>BlueGray/600>#3e4b60","text/disabled/default>BlueGray/200>#9daec5","text/disabled/default>BlueGray/600>#3e4b60","text/disabled/default>Silver/200>#c0c0cc","text/disabled/default>Silver/600>#4f4f59","text/disabled/default>Silver/300>#a4a4b2","text/disabled/default>Silver/500>#6f6f7c","text/disabled/default>Gray/300>#a3a3a3","text/disabled/default>Gray/500>#737373","text/disabled/default>Silver/200>#c0c0cc","text/disabled/default>Silver/600>#4f4f59","text/disabled/default>Silver/200>#c0c0cc","text/disabled/default>Silver/600>#4f4f59","text/disabled/default>Silver/200>#c0c0cc","text/disabled/default>Silver/600>#4f4f59"],"button/bg/primary/negative-default":["bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Raspberry/500>#f75470","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144","bg/negative/default>Red/400>#fa5255","bg/negative/default>Red/500>#e84144"],"button/bg/primary/negative-hover":["bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Raspberry/400>#fb7185","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d","bg/negative/hover>Red/500>#e84144","bg/negative/hover>Red/600>#bd393d"],"button/bg/primary/disabled":["opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#9daec529","opacity/base/16>#6c7d9629","opacity/brand/32>#9946fc52","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#a3a3a329","opacity/base/16>#73737329","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929"],"tabBtn/bg/primary-default":["opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/0>#9daec500","opacity/base/0>#6c7d9600","opacity/base/8>White/25>#ffffff14","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#9daec529","opacity/base/16>#55657c29","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#a3a3a329","opacity/base/16>#73737329","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929","opacity/base/16>#c0c0cc29","opacity/base/16>#4f4f5929"],"tabBtn/bg/primary-hover":["opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/16>#9daec529","opacity/base/16>#6c7d9629","opacity/base/16>White/100>#ffffff29","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#a3a3a33d","opacity/base/24>#7373733d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d"],"tabBtn/label/default":["text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/tertiary>White/600>#ffffff8f","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>BlueGray/500>#55657c","text/base/secondary>BlueGray/300>#8596af","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/default>Gray/1000>#141414","text/base/default>White/1000>#ffffff","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2","text/base/secondary>Silver/500>#6f6f7c","text/base/secondary>Silver/300>#a4a4b2"],"tabBtn/label/hover":["text/base/hover>Silver/700>#373740","text/base/hover>Silver/200>#c0c0cc","text/base/hover>BlueGray/700>#273244","text/base/hover>BlueGray/200>#9daec5","text/base/hover>White/900>#ffffffd1","text/base/hover>BlueGray/700>#273244","text/base/hover>BlueGray/200>#9daec5","text/base/hover>BlueGray/700>#273244","text/base/hover>BlueGray/200>#9daec5","text/base/hover>Silver/700>#373740","text/base/hover>Silver/200>#c0c0cc","text/base/hover>Silver/600>#4f4f59","text/base/hover>Silver/200>#c0c0cc","text/base/hover>Gray/600>#525252","text/base/hover>Gray/200>#bdbdbd","text/base/hover>Silver/700>#373740","text/base/hover>Silver/200>#c0c0cc","text/base/hover>Silver/700>#373740","text/base/hover>Silver/200>#c0c0cc","text/base/hover>Silver/700>#373740","text/base/hover>Silver/200>#c0c0cc"],"badge/bg/default":["opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#9daec53d","opacity/base/24>#6c7d963d","opacity/base/4>White/00>#ffffff0a","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#9daec53d","opacity/base/24>#55657c3d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#a3a3a33d","opacity/base/24>#7373733d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d","opacity/base/24>#c0c0cc3d","opacity/base/24>#4f4f593d"],"badge/bg/positive-default":["opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/base/4>White/00>#ffffff0a","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#2eb84414","opacity/positive/8>#2eb84414","opacity/positive/8>#1bdc1b14","opacity/positive/8>#00cf0314","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614","opacity/positive/8>#3eb38b14","opacity/positive/8>#1e8c6614"],"badge/bg/negative-default":["opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/base/4>White/00>#ffffff0a","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fa525514","opacity/negative/8>#fa525514","opacity/negative/8>#fa525514","opacity/negative/8>#fa525514","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414","opacity/negative/8>#fc7a7c14","opacity/negative/8>#e8414414"],"badge/bg/premium":["Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc","Purple/25>#eee1ff","Purple/600>#9946fc"],"badge/text/default":["text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>White/1000>#ffffff","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>BlueGray/950>#0e131b","text/base/default>BlueGray/50>#dbe5f0","text/base/default>Silver/900>#27272f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/25>#f2f2f7","text/base/default>Gray/1000>#141414","text/base/default>White/1000>#ffffff","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2","text/base/default>Silver/950>#1a1a1f","text/base/default>Silver/50>#ebebf2"],"badge/text/positive-default":["text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Cucumber/400>#2eb844","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Cucumber/500>#009919","text/positive/default>Cucumber/400>#2eb844","text/positive/default>Jade/500>#00cf03","text/positive/default>Jade/400>#1bdc1b","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977","text/positive/default>Emerald/500>#1d9169","text/positive/default>Emerald/400>#1ea977"],"badge/text/negative-default":["text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Orange/400>#ff773d","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/500>#e84144","text/negative/default>Red/400>#fa5255"],"badge/text/premium":["Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff","Purple/600>#9946fc","Purple/00>#f7f0ff"],"tag/bg/brand-low":["opacity/brand/24>#ffba303d","opacity/brand/24>#f9a6053d","opacity/brand/24>#17d3783d","opacity/brand/24>#0a9e563d","opacity/brand/24>#9946fc3d","opacity/brand/24>#5ea8433d","opacity/brand/24>#3f91263d","opacity/brand/24>#3898ff3d","opacity/brand/24>#198cff3d","opacity/brand/16>#27272f29","opacity/brand/24>#fafafc3d","bg/brand/default>Electric/500>#4c57ed","opacity/brand/24>#4c57ed3d","opacity/brand/24>#247bff3d","opacity/brand/24>#0064ff3d","opacity/brand/24>#f33e3e3d","opacity/brand/24>#dc32323d","opacity/brand/24>#8c63eb3d","opacity/brand/24>#6a35e63d","opacity/brand/24>#d22e883d","opacity/brand/24>#9223613d"],"tag/bg/positive-low":["opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#5cd6703d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/16>#2eb84429","opacity/positive/16>#2eb84429","opacity/positive/16>#1bdc1b29","opacity/positive/16>#00cf0329","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d","opacity/positive/24>#3eb38b3d","opacity/positive/24>#1e8c663d"],"tag/bg/negative-low":["opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fda4af3d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/16>#fa525529","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d","opacity/negative/24>#fc7a7c3d","opacity/negative/24>#e841443d"],"tag/text/positive":["text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/default>Cucumber/400>#2eb844","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Cucumber/600>#016f13","text/positive/default>Cucumber/400>#2eb844","text/positive/hover>Jade/600>#00b403","text/positive/hover>Jade/300>#38e438","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b","text/positive/hover>Emerald/600>#20785b","text/positive/hover>Emerald/300>#3eb38b"],"tag/text/negative":["text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","Raspberry/500>#f75470","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/500>#e84144","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/default>Red/400>#fa5255","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c","text/negative/hover>Red/600>#bd393d","text/negative/hover>Red/300>#fc7a7c"],"tag/text/warning":["text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/default>Orange/400>#ff773d","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/600>#e08f05","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/600>#e08f05","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30","text/warning/hover>Yellow/700>#bf7308","text/warning/hover>Yellow/400>#ffba30"],"control/bg":["opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#9daec500","opacity/base/0>#6c7d9600","opacity/base/8>White/25>#ffffff14","opacity/base/0>#9daec500","opacity/base/0>#55657c00","opacity/base/0>#9daec500","opacity/base/0>#55657c00","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#a3a3a300","opacity/base/0>#73737300","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900","opacity/base/0>#c0c0cc00","opacity/base/0>#4f4f5900"],"control/bg-active":["Yellow/400>#ffba30","Yellow/500>#f9a605","bg/brand/default>Green/400>#0ebe72","bg/brand/default>Green/500>#0bad67","bg/brand/default>Purple/600>#9946fc","bg/brand/default>Lime/400>#5ea843","bg/brand/default>Lime/500>#3f9126","bg/brand/default>Blue/400>#3898ff","bg/brand/default>Blue/500>#198cff","Silver/1000>#151519","Silver/00>#fafafc","bg/brand/default>Electric/500>#4c57ed","bg/brand/default>Electric/500>#4c57ed","Jade/500>#00cf03","Jade/600>#00b403","Ruby/400>#f33e3e","Ruby/500>#dc3232","Iris/600>#6a35e6","Iris/600>#6a35e6","Pink/400>#d22e88","Pink/500>#b02672"],"control/border":["border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59","border/base/strong>BlueGray/300>#8596af","border/base/strong>BlueGray/600>#3e4b60","opacity/base/0>#ffffff00","border/base/strong>BlueGray/300>#8596af","border/base/strong>BlueGray/600>#3e4b60","border/base/strong>BlueGray/300>#8596af","border/base/strong>BlueGray/600>#3e4b60","border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59","border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59","border/base/strong>Gray/300>#a3a3a3","border/base/strong>Gray/600>#525252","border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59","border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59","border/base/strong>Silver/300>#a4a4b2","border/base/strong>Silver/600>#4f4f59"],"control/border-active":["Yellow/400>#ffba30","Yellow/500>#f9a605","bg/brand/default>Green/400>#0ebe72","bg/brand/default>Green/500>#0bad67","opacity/base/0>#ffffff00","bg/brand/default>Lime/400>#5ea843","bg/brand/default>Lime/500>#3f9126","bg/brand/default>Blue/400>#3898ff","bg/brand/default>Blue/500>#198cff","Silver/1000>#151519","Silver/00>#fafafc","bg/brand/default>Electric/500>#4c57ed","bg/brand/default>Electric/500>#4c57ed","Jade/500>#00cf03","Jade/600>#00b403","Ruby/400>#f33e3e","Ruby/500>#dc3232","Iris/600>#6a35e6","Iris/500>#8357ea","Pink/400>#d22e88","Pink/500>#b02672"],"control/icon-onbrand":["White/1000>#ffffff","Black/800>#000000b8","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","Silver/50>#ebebf2","Silver/950>#1a1a1f","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff"],"switch/thumb/bg":["icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/onlight/default>Silver/950>#1a1a1f","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff","icon/ondark/default>White/1000>#ffffff"],"tooltip/bg/default":["Silver/950>#1a1a1f","Silver/1000>#151519","BlueGray/950>#0e131b","BlueGray/1000>#0a0f14","Black/1000>#000000","BlueGray/950>#0e131b","BlueGray/1000>#0a0f14","BlueGray/950>#0e131b","BlueGray/1000>#0a0f14","Silver/950>#1a1a1f","Silver/1000>#151519","Silver/900>#27272f","Silver/1000>#151519","Black/1000>#000000","White/1000>#ffffff","Silver/950>#1a1a1f","Silver/1000>#151519","Silver/950>#1a1a1f","Silver/1000>#151519","Silver/950>#1a1a1f","Silver/1000>#151519"],"tooltip/label/default":["text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/inverse/default>White/1000>#ffffff","text/inverse/default>Gray/1000>#141414","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff","text/ondark/default>White/1000>#ffffff"],"text/base/default":["Silver/950>#1a1a1f","Silver/50>#ebebf2","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","White/1000>#ffffff","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","Silver/900>#27272f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/25>#f2f2f7","Gray/1000>#141414","White/1000>#ffffff","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2"],"text/base/secondary":["Silver/500>#6f6f7c","Silver/300>#a4a4b2","BlueGray/500>#55657c","BlueGray/300>#8596af","White/800>#ffffffb8","BlueGray/500>#55657c","BlueGray/300>#8596af","BlueGray/500>#55657c","BlueGray/300>#8596af","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Gray/500>#737373","Gray/300>#a3a3a3","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2"],"text/base/tertiary":["Silver/300>#a4a4b2","Silver/500>#6f6f7c","BlueGray/300>#8596af","BlueGray/500>#55657c","White/600>#ffffff8f","BlueGray/300>#8596af","BlueGray/500>#55657c","BlueGray/300>#8596af","BlueGray/500>#55657c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/400>#888896","Silver/400>#888896","Gray/400>#848484","Gray/400>#848484","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c"],"icon/base/default":["Silver/950>#1a1a1f","Silver/50>#ebebf2","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","White/1000>#ffffff","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/900>#27272f","Silver/25>#f2f2f7","Gray/1000>#141414","Gray/00>#fafafa","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2"],"icon/base/secondary":["Silver/500>#6f6f7c","Silver/300>#a4a4b2","BlueGray/500>#55657c","BlueGray/300>#8596af","White/800>#ffffffb8","BlueGray/500>#55657c","BlueGray/300>#8596af","BlueGray/500>#55657c","BlueGray/300>#8596af","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Gray/500>#737373","Gray/300>#a3a3a3","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Silver/300>#a4a4b2"],"text/brand/default":["Yellow/600>#e08f05","Yellow/500>#f9a605","Green/600>#0aa461","Green/500>#0bad67","Purple/400>#b578fd","Lime/600>#357b24","Lime/500>#3f9126","Blue/600>#1e82f3","Blue/500>#198cff","Gold/600>#9d804d","Gold/200>#d6be95","Electric/400>#6770f0","Electric/300>#8289f3","Cobalt/500>#0064ff","Cobalt/400>#247bff","Ruby/500>#dc3232","Ruby/400>#f33e3e","Iris/600>#6a35e6","Iris/150>#b59af3","Pink/500>#b02672","Pink/300>#db58a0"],"text/onbrand/default":["Black/1000>#000000","Black/1000>#000000","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","Silver/00>#fafafc","Silver/950>#1a1a1f","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff","White/1000>#ffffff"],"text/positive/default":["Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Cucumber/400>#2eb844","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Cucumber/500>#009919","Cucumber/400>#2eb844","Jade/500>#00cf03","Jade/400>#1bdc1b","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977"],"text/negative/default":["Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Orange/400>#ff773d","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/400>#fa5255","Red/400>#fa5255","Red/400>#fa5255","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255"],"text/warning/default":["Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605","Orange/400>#ff773d","Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/500>#f9a605","Yellow/500>#f9a605","Yellow/500>#f9a605","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605","Yellow/600>#e08f05","Yellow/500>#f9a605"],"icon/brand/default":["Yellow/500>#f9a605","Yellow/500>#f9a605","Green/500>#0bad67","Green/500>#0bad67","Purple/400>#b578fd","Lime/500>#3f9126","Lime/500>#3f9126","Blue/500>#198cff","Blue/500>#198cff","Gold/600>#9d804d","Gold/200>#d6be95","Electric/300>#8289f3","Electric/400>#6770f0","Cobalt/400>#247bff","Cobalt/400>#247bff","Ruby/500>#dc3232","Ruby/500>#dc3232","Iris/500>#8357ea","Iris/150>#b59af3","Pink/500>#b02672","Pink/300>#db58a0"],"bg/base/default":["White/1000>#ffffff","Silver/900>#27272f","White/1000>#ffffff","BlueGray/925>#141a24","Gray/1000>#141414","White/1000>#ffffff","BlueGray/900>#1a212e","White/1000>#ffffff","BlueGray/900>#1a212e","White/1000>#ffffff","Silver/900>#27272f","Silver/00>#fafafc","Silver/950>#1a1a1f","White/1000>#ffffff","Black/1000>#000000","White/1000>#ffffff","Silver/900>#27272f","White/1000>#ffffff","Silver/900>#27272f","White/1000>#ffffff","Silver/900>#27272f"],"bg/base/secondary":["Silver/00>#fafafc","Silver/925>#202027","BlueGray/00>#f7f9fa","BlueGray/900>#1a212e","Gray/950>#191919","BlueGray/00>#f7f9fa","BlueGray/925>#141a24","BlueGray/00>#f7f9fa","BlueGray/925>#141a24","Silver/00>#fafafc","Silver/925>#202027","Silver/25>#f2f2f7","Silver/925>#202027","Gray/25>#f5f5f5","Gray/950>#191919","Silver/00>#fafafc","Silver/925>#202027","Silver/00>#fafafc","Silver/925>#202027","Silver/00>#fafafc","Silver/925>#202027"],"bg/base/tertiary":["Silver/25>#f2f2f7","Silver/950>#1a1a1f","BlueGray/25>#ebf0f7","BlueGray/950>#0e131b","Black/1000>#000000","BlueGray/25>#ebf0f7","BlueGray/950>#0e131b","BlueGray/25>#ebf0f7","BlueGray/950>#0e131b","Silver/25>#f2f2f7","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/1000>#151519","Gray/50>#ededed","Gray/1000>#141414","Silver/25>#f2f2f7","Silver/950>#1a1a1f","Silver/25>#f2f2f7","Silver/950>#1a1a1f","Silver/25>#f2f2f7","Silver/950>#1a1a1f"],"bg/base/hover":["Silver/00>#fafafc","Silver/800>#2f2f37","BlueGray/00>#f7f9fa","BlueGray/900>#1a212e","Gray/950>#191919","BlueGray/00>#f7f9fa","BlueGray/800>#1f2837","BlueGray/00>#f7f9fa","BlueGray/800>#1f2837","Silver/00>#fafafc","Silver/800>#2f2f37","Silver/25>#f2f2f7","Silver/925>#202027","Gray/25>#f5f5f5","Gray/925>#1f1f1f","Silver/00>#fafafc","Silver/800>#2f2f37","Silver/00>#fafafc","Silver/800>#2f2f37","Silver/00>#fafafc","Silver/800>#2f2f37"],"bg/base/elevated":["White/1000>#ffffff","Silver/800>#2f2f37","White/1000>#ffffff","BlueGray/900>#1a212e","Gray/900>#262626","White/1000>#ffffff","BlueGray/800>#1f2837","White/1000>#ffffff","BlueGray/800>#1f2837","White/1000>#ffffff","Silver/800>#2f2f37","White/1000>#ffffff","Silver/900>#27272f","White/1000>#ffffff","Gray/900>#262626","White/1000>#ffffff","Silver/800>#2f2f37","White/1000>#ffffff","Silver/800>#2f2f37","White/1000>#ffffff","Silver/800>#2f2f37"],"bg/brand/default":["Yellow/300>#ffc759","Yellow/400>#ffba30","Green/400>#0ebe72","Green/500>#0bad67","Purple/600>#9946fc","Lime/400>#5ea843","Lime/500>#3f9126","Blue/400>#3898ff","Blue/500>#198cff","Silver/900>#27272f","Silver/00>#fafafc","Electric/500>#4c57ed","Electric/500>#4c57ed","Cobalt/500>#0064ff","Cobalt/500>#0064ff","Ruby/500>#dc3232","Ruby/500>#dc3232","Iris/600>#6a35e6","Iris/600>#6a35e6","Pink/500>#b02672","Pink/500>#b02672"],"bg/brand/secondary":["Yellow/25>#fff6e3","Yellow/925>#483623","Green/25>#ecfbf5","Green/925>#07682a","opacity/brand/24>#9946fc3d","Lime/25>#e8f7df","Lime/925>#174115","Blue/25>#e0edff","Blue/925>#153869","Gold/25>#f1e9dc","Gold/925>#41382d","Electric/25>#d7daff","Electric/900>#212bb0","Cobalt/25>#dbebff","Cobalt/900>#003a99","Ruby/25>#ffe3e3","Ruby/900>#4a1e1e","Iris/00>#e1d7fa","Iris/925>#32196a","Pink/25>#f8ddec","Pink/925>#3e1d33"],"bg/positive/default":["Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Cucumber/500>#009919","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Cucumber/500>#009919","Cucumber/400>#2eb844","Jade/600>#00b403","Jade/500>#00cf03","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169"],"bg/negative/default":["Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Raspberry/500>#f75470","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/500>#e84144","Red/400>#fa5255","Red/400>#fa5255","Red/400>#fa5255","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144"],"border/base/default":["Silver/50>#ebebf2","Silver/700>#373740","BlueGray/50>#dbe5f0","BlueGray/900>#1a212e","White/00>#ffffff0a","BlueGray/50>#dbe5f0","BlueGray/700>#273244","BlueGray/50>#dbe5f0","BlueGray/700>#273244","Silver/50>#ebebf2","Silver/700>#373740","Silver/100>#dfdfe8","Silver/800>#2f2f37","Gray/100>#e5e5e5","Gray/800>#333333","Silver/50>#ebebf2","Silver/700>#373740","Silver/50>#ebebf2","Silver/700>#373740","Silver/50>#ebebf2","Silver/700>#373740"],"border/base/secondary":["Silver/100>#dfdfe8","Silver/800>#2f2f37","BlueGray/100>#c9d6e6","BlueGray/700>#273244","White/00>#ffffff0a","BlueGray/100>#c9d6e6","BlueGray/800>#1f2837","BlueGray/100>#c9d6e6","BlueGray/800>#1f2837","Silver/100>#dfdfe8","Silver/800>#2f2f37","Silver/150>#d3d3de","Silver/700>#373740","Gray/150>#d4d4d4","Gray/700>#404040","Silver/100>#dfdfe8","Silver/800>#2f2f37","Silver/100>#dfdfe8","Silver/800>#2f2f37","Silver/100>#dfdfe8","Silver/800>#2f2f37"],"border/brand/focus":["Yellow/100>#ffebc2","Yellow/900>#624222","Green/100>#c7f4df","Green/900>#077b48","Gray/150>#d4d4d4","Lime/100>#c5ecac","Lime/900>#1f4c19","Blue/100>#b2d2ff","Blue/900>#19488a","Silver/300>#a4a4b2","Silver/500>#6f6f7c","Electric/100>#b8bcff","Electric/950>#151e9f","Jade/100>#a5f5a5","Jade/950>#003403","Ruby/100>#ffb8b6","Ruby/1000>#110707","Iris/100>#c3adf5","Iris/800>#472399","Pink/100>#f0bcd9","Pink/900>#4a1e39"],"data/graph/default":["Silver/950>#1a1a1f","Silver/50>#ebebf2","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","Purple/400>#b578fd","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","#4d93f9","#4b8ceb","Silver/950>#1a1a1f","Silver/50>#ebebf2","Electric/400>#6770f0","Electric/400>#6770f0","Cobalt/400>#247bff","Cobalt/400>#247bff","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2"],"data/graph/grow":["Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Cucumber/500>#009919","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Cucumber/400>#2eb844","Cucumber/500>#009919","Jade/400>#1bdc1b","Jade/500>#00cf03","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169","Emerald/400>#1ea977","Emerald/500>#1d9169"],"data/graph/fall":["Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Orange/600>#ff4f03","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144","Red/400>#fa5255","Red/500>#e84144"],"bg/overlay/default":["Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/500>#0000007a","Black/700>#000000a3","Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/600>#0000008f","Black/300>#00000052","Black/600>#0000008f","Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/500>#0000007a","Black/300>#00000052","Black/500>#0000007a"],"radius/buttonL":["radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/l · Platform/Web>12","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8"],"radius/buttonM":["radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8"],"radius/buttonS":["radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8"],"radius/badgeM":["radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6"],"radius/modalDialog":["radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/3xl · Platform/Web>24","radius/3xl · Platform/Web>24","radius/3xl · Platform/Web>24","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/3xl · Platform/Web>24","radius/3xl · Platform/Web>24","radius/3xl · Platform/Web>24","radius/3xl · Platform/Web>24","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16"],"radius/popover":["radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/2xl · Platform/Web>20","radius/2xl · Platform/Web>20","radius/2xl · Platform/Web>20","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/xl · Platform/Web>16","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12"],"radius/input":["radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/l · Platform/Web>12","radius/l · Platform/Web>12","radius/2xl · Platform/Web>20","radius/2xl · Platform/Web>20","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8"],"radius/tabM":["radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6","radius/s · Platform/Web>6"],"radius/toggleButtonM":["radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/rounded · Platform/Web>1000","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8","radius/m · Platform/Web>8"],"icon/inverse/default":["Silver/50>#ebebf2","Silver/950>#1a1a1f","White/1000>#ffffff","BlueGray/950>#0e131b","Black/950>#000000f0","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/25>#f2f2f7","Silver/950>#1a1a1f","Gray/25>#f5f5f5","Gray/1000>#141414","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f"],"bg/inverse/default":["Silver/1000>#151519","Silver/00>#fafafc","BlueGray/1000>#0a0f14","BlueGray/00>#f7f9fa","White/1000>#ffffff","BlueGray/1000>#0a0f14","BlueGray/00>#f7f9fa","BlueGray/1000>#0a0f14","BlueGray/00>#f7f9fa","Silver/1000>#151519","Silver/00>#fafafc","Silver/1000>#151519","Silver/00>#fafafc","Black/1000>#000000","White/1000>#ffffff","Silver/1000>#151519","Silver/00>#fafafc","Silver/1000>#151519","Silver/00>#fafafc","Silver/1000>#151519","Silver/00>#fafafc"],"text/inverse/default":["Silver/50>#ebebf2","Silver/950>#1a1a1f","White/1000>#ffffff","BlueGray/950>#0e131b","Black/950>#000000f0","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","BlueGray/50>#dbe5f0","BlueGray/950>#0e131b","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/25>#f2f2f7","Silver/900>#27272f","White/1000>#ffffff","Gray/1000>#141414","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f","Silver/50>#ebebf2","Silver/950>#1a1a1f"],"tabBtn/bg/primary-pressed":["bg/brand/default>Yellow/300>#ffc759","bg/brand/default>Yellow/400>#ffba30","bg/inverse/default>BlueGray/1000>#0a0f14","bg/inverse/default>BlueGray/00>#f7f9fa","White/1000>#ffffff","bg/brand/default>Lime/400>#5ea843","bg/brand/default>Lime/500>#3f9126","bg/brand/default>Blue/400>#3898ff","bg/brand/default>Blue/500>#198cff","bg/brand/default>Silver/900>#27272f","bg/brand/default>Silver/00>#fafafc","bg/brand/default>Electric/500>#4c57ed","bg/brand/default>Electric/500>#4c57ed","Jade/500>#00cf03","Jade/600>#00b403","bg/brand/default>Ruby/500>#dc3232","bg/brand/default>Ruby/500>#dc3232","bg/brand/default>Iris/600>#6a35e6","bg/brand/default>Iris/600>#6a35e6","bg/brand/default>Pink/500>#b02672","bg/brand/default>Pink/500>#b02672"],"tabBtn/label/primary-pressed":["text/onbrand/default>Black/1000>#000000","text/onbrand/default>Black/1000>#000000","text/inverse/default>White/1000>#ffffff","text/onlight/default>BlueGray/1000>#0a0f14","text/onlight/default>Black/1000>#000000","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>Silver/00>#fafafc","text/onbrand/default>Silver/950>#1a1a1f","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff","text/onbrand/default>White/1000>#ffffff"],"control/bg-inactive":["Silver/200>#c0c0cc","Silver/600>#4f4f59","BlueGray/200>#9daec5","BlueGray/600>#3e4b60","opacity/base/8>White/25>#ffffff14","BlueGray/200>#9daec5","BlueGray/600>#3e4b60","BlueGray/200>#9daec5","BlueGray/600>#3e4b60","Silver/200>#c0c0cc","Silver/600>#4f4f59","Silver/200>#c0c0cc","Silver/600>#4f4f59","Silver/600>#4f4f59","Silver/600>#4f4f59","Silver/200>#c0c0cc","Silver/600>#4f4f59","Silver/200>#c0c0cc","Silver/600>#4f4f59","Silver/200>#c0c0cc","Silver/600>#4f4f59"],"button/bg/primary/positive-pressed":["bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Cucumber/600>#016f13","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Cucumber/700>#095715","bg/positive/active>Cucumber/600>#016f13","bg/positive/active>Jade/800>#007803","bg/positive/active>Jade/700>#009803","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e","bg/positive/active>Emerald/600>#20785b","bg/positive/active>Emerald/700>#22614e"],"button/bg/primary/negative-pressed":["bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Raspberry/600>#f43f5e","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439","bg/negative/active>Red/600>#bd393d","bg/negative/active>Red/700>#a23439"],"input/bg/disabled":["bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914","bg/disabled/default>opacity/base/8>#9daec514","bg/disabled/default>opacity/base/8>#6c7d9614","bg/disabled/default>White/00>#ffffff0a","bg/disabled/default>opacity/base/8>#9daec514","bg/disabled/default>opacity/base/8>#55657c14","bg/disabled/default>opacity/base/8>#9daec514","bg/disabled/default>opacity/base/8>#55657c14","bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914","bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914","bg/disabled/default>opacity/base/8>#a3a3a314","bg/disabled/default>opacity/base/8>#73737314","bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914","bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914","bg/disabled/default>opacity/base/8>#c0c0cc14","bg/disabled/default>opacity/base/8>#4f4f5914"]}};</script>
+<script>
+(function(){
+var DS=window.DS, M=DS.m, P=DS.p, T=DS.t, PL=DS.pl, KD=DS.k||{}, PLN=['Web','Mobile'], PLR=['Веб','Мобильный'];
+function $(s,c){return (c||document).querySelector(s)}
+var html=document.documentElement, root=$('#root'), app=$('#app'), scr=$('#scr'), dev=$('#dev'), fitEl=$('#fit'), canvas=$('#canvas'), pc=$('#pc'),
+    ins=$('#ins'), ivw=$('#ivw'), shb=$('#shb'), grab=$('#grab'), ro=$('#ro');
+var HOV=matchMedia('(hover:hover)').matches, RMQ=matchMedia('(prefers-reduced-motion:reduce)');
+function RM(){return RMQ.matches}
+var st={p:0,theme:'light',pl:0,tab:'tok',b:1,state:null};
+function slug(k){return '--'+k.replace(/\//g,'-')}
+function modeOf(p,theme){p=P[p];return (theme==='light'&&p[1]!==null)?p[1]:p[2]}
+function mode(){return modeOf(st.p,st.theme)}
+function plv(n,pl){var e=PL[n][pl==null?st.pl:pl];return Array.isArray(e)?e:[null,e]}
+function pv(n,pl){return plv(n,pl)[1]}
+function raw(k,m,pl){pl=pl==null?st.pl:pl;
+  if(k.indexOf('pl:')===0){var e=plv(k.slice(3),pl);return (e[0]?[e[0]+' · Platform/'+PLN[pl]]:[]).concat(String(e[1]))}
+  var r=T[k][m].split('>');
+  if(k.indexOf('radius/')===0){var a=r[0].split(' · ')[0];return [a+' · Platform/'+PLN[pl],String(plv(a,pl)[1])]}
+  return r}
+function isN(k){return /^(radius\/|pl:)/.test(k)}
+function val(k,m){var r=raw(k,m);var v=r[r.length-1];return isN(k)?v+'px':v}
+function dc(n){return String(n).replace('.',',')}
+function pl3(n,a,b,c){var x=n%10,y=n%100;return x===1&&y!==11?a:(x>=2&&x<=4&&(y<10||y>=20)?b:c)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function wb(s){return esc(s).replace(/\//g,'/<wbr>')}
+function vars(m){var s='';for(var k in T)s+=slug(k)+':'+val(k,m)+';';for(var n in PL)s+='--pl-'+n.replace(/\//g,'-')+':'+pv(n)+'px;';return s}
+
+/* element -> tokens its CSS reads. c: contrast pair [label, fg, bg, under, non-text]; s: states [name, bg, label]; t: text node that sets the threshold; x: not a DS component */
+var SB=[['Обычное','button/bg/primary/default'],['Наведение','button/bg/primary/hover'],['Нажатие','button/bg/primary/pressed'],['Недоступно','button/bg/primary/disabled','button/label/disabled']];
+var SP=[['Обычное','button/bg/primary/positive-default'],['Наведение','button/bg/primary/positive-hover'],['Нажатие','button/bg/primary/positive-pressed'],['Недоступно','button/bg/primary/disabled','button/label/disabled']];
+var SN=[['Обычное','button/bg/primary/negative-default'],['Наведение','button/bg/primary/negative-hover'],['Нажатие','button/bg/primary/negative-pressed'],['Недоступно','button/bg/primary/disabled','button/label/disabled']];
+var ST=[['Обычное','tabBtn/bg/primary-default','tabBtn/label/default'],['Наведение','tabBtn/bg/primary-hover','tabBtn/label/hover'],['Нажатие','tabBtn/bg/primary-pressed','tabBtn/label/primary-pressed']];
+var SI=[['Обычное','input/bg/default'],['Наведение','input/bg/hover'],['В фокусе','input/bg/active'],['Недоступно','input/bg/disabled']];
+var I={
+  go:{n:'Button · Positive · L',p:[['Фон','button/bg/primary/positive-default'],['Текст','button/label/positive'],['Радиус','radius/buttonL']],c:[[null,'button/label/positive','button/bg/primary/positive-default','bg/base/default']],s:SP},
+  goN:{n:'Button · Negative · L',p:[['Фон','button/bg/primary/negative-default'],['Текст','button/label/negative'],['Радиус','radius/buttonL']],c:[[null,'button/label/negative','button/bg/primary/negative-default','bg/base/default']],s:SN},
+  btnS:{n:'Button · Primary · S',p:[['Фон','button/bg/primary/default'],['Текст','button/label/primary'],['Радиус','radius/buttonS']],c:[[null,'button/label/primary','button/bg/primary/default','bg/base/default']],s:SB},
+  tabOn:{n:'ButtonTab · Active · M',p:[['Фон','tabBtn/bg/primary-pressed'],['Текст','tabBtn/label/primary-pressed'],['Радиус','radius/tabM']],c:[[null,'tabBtn/label/primary-pressed','tabBtn/bg/primary-pressed','bg/base/default']],s:ST,base:'Нажатие'},
+  tabOff:{n:'ButtonTab · Default · M',p:[['Фон','tabBtn/bg/primary-default'],['Текст','tabBtn/label/default'],['Радиус','radius/tabM']],c:[[null,'tabBtn/label/default','tabBtn/bg/primary-default','bg/base/default']],s:ST},
+  inpA:{n:'Text.Input · M · Active',p:[['Фон','input/bg/active'],['Обводка','input/border/active'],['Текст','input/text/default'],['Радиус','radius/input']],c:[[null,'input/text/default','input/bg/active','bg/base/default']],s:SI,t:'input',base:'В фокусе'},
+  inp:{n:'Text.Input · M · Default',p:[['Фон','input/bg/default'],['Лейбл','input/label/default'],['Текст','input/text/default'],['Радиус','radius/input']],c:[['лейбл / фон поля','input/label/default','input/bg/default','bg/base/default']],s:SI,t:'label'},
+  inpE:{n:'Text.Input · M · Error',p:[['Фон','input/bg/error'],['Обводка','input/border/error'],['Текст','input/text/default'],['Радиус','radius/input']],c:[[null,'input/text/default','input/bg/error','bg/base/default']],t:'input'},
+  cap:{n:'Input · Caption',p:[['Текст','input/caption/default'],['Фон под ним','bg/base/default']],c:[[null,'input/caption/default','bg/base/default']]},
+  capE:{n:'Input · Caption · Error',p:[['Текст','text/negative/default'],['Фон под ним','bg/base/default']],c:[[null,'text/negative/default','bg/base/default']]},
+  sw:{n:'Switch · On',p:[['Трек','control/bg-active'],['Бегунок','switch/thumb/bg'],['Ширина','pl:spacing/switch-width'],['Отступ','pl:spacing/switch-padding']],c:[['бегунок / трек','switch/thumb/bg','control/bg-active','bg/base/default',1]]},
+  swOff:{n:'Switch · Off',p:[['Трек','control/bg-inactive'],['Бегунок','switch/thumb/bg'],['Ширина','pl:spacing/switch-width'],['Отступ','pl:spacing/switch-padding']],c:[['бегунок / трек','switch/thumb/bg','control/bg-inactive','bg/base/default',1]]},
+  card:{n:'Card',x:1,p:[['Фон','bg/base/default'],['Обводка','border/base/default'],['Текст','text/base/default'],['Вторичный','text/base/secondary']],c:[['вторичный текст','text/base/secondary','bg/base/default']],t:'.cap'},
+  bar:{n:'Header',x:1,p:[['Фон','bg/base/default'],['Знак','bg/brand/default'],['На знаке','text/onbrand/default']],c:[['текст на бренде','text/onbrand/default','bg/brand/default']],t:'.mark'},
+  pro:{n:'Tag.Pro',p:[['Фон','badge/bg/premium'],['Текст','badge/text/premium']],c:[[null,'badge/text/premium','badge/bg/premium','bg/base/default']]},
+  up:{n:'Text · Positive',x:1,p:[['Текст','text/positive/default'],['Фон под ним','bg/base/default']],c:[[null,'text/positive/default','bg/base/default']]},
+  chart:{n:'Chart · Area',x:1,p:[['Линия','data/graph/grow'],['Падение','data/graph/fall'],['Фон','bg/base/default']],c:[['линия / фон','data/graph/grow','bg/base/default',null,1]]},
+  row:{n:'Row · Hover',x:1,p:[['Фон','bg/base/hover'],['Текст','text/base/default'],['Разделитель','border/base/default'],['Толщина','pl:spacing/divider-height']],c:[[null,'text/base/default','bg/base/hover']],t:'.t1'},
+  tagP:{n:'Tag · Success · Low',p:[['Фон','tag/bg/positive-low'],['Текст','tag/text/positive'],['Радиус','radius/badgeM']],c:[[null,'tag/text/positive','tag/bg/positive-low','bg/base/default']]},
+  tagN:{n:'Tag · Error · Low',p:[['Фон','tag/bg/negative-low'],['Текст','tag/text/negative'],['Радиус','radius/badgeM']],c:[[null,'tag/text/negative','tag/bg/negative-low','bg/base/default']]},
+  snack:{n:'Snackbar · Success',p:[['Фон','bg/inverse/default'],['Текст','text/inverse/default'],['Иконка','icon/inverse/default'],['Радиус','pl:radius/l']],c:[[null,'text/inverse/default','bg/inverse/default']],t:'#snt'}
+};
+
+/* colour maths: WCAG 2.x ratio and APCA 0.0.98G-4g (W3 beta) Lc, after alpha compositing */
+function rgba(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),h.length>6?parseInt(h.slice(6,8),16)/255:1]}
+function over(a,b){var al=a[3];return[a[0]*al+b[0]*(1-al),a[1]*al+b[1]*(1-al),a[2]*al+b[2]*(1-al),1]}
+function lum(c){var r=c.slice(0,3).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function Ya(c){var y=Math.pow(c[0]/255,2.4)*0.2126729+Math.pow(c[1]/255,2.4)*0.7151522+Math.pow(c[2]/255,2.4)*0.0721750;return y<0.022?y+Math.pow(0.022-y,1.414):y}
+function apca(t,b){var yt=Ya(t),yb=Ya(b),s;if(Math.abs(yb-yt)<0.0005)return 0;
+  if(yb>yt){s=(Math.pow(yb,0.56)-Math.pow(yt,0.57))*1.14;return s<0.1?0:(s-0.027)*100}
+  s=(Math.pow(yb,0.65)-Math.pow(yt,0.62))*1.14;return s>-0.1?0:(s+0.027)*100}
+/* thresholds from the computed size of the text: WCAG 2 large = 24px+ or 18,66px+ bold; APCA bronze: 75 small text, 60 UI labels, 45 large; non-text 3:1 / Lc 45 */
+function need(el,nf){
+  if(nf||!el)return {w:3,a:45,ui:1};
+  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
+  var big=fs>=24||(fs>=18.66&&fw>=700);
+  var a=fs>=24?45:((fs>=16&&fw>=700)||(el.closest('.btn,.tb')&&fs>=14&&fw>=500))?60:(fs<16?75:60);
+  return {w:big?3:4.5,a:a}}
+function pair(pr,m,n){
+  var base=rgba(val('bg/base/default',m)), under=pr[3]?over(rgba(val(pr[3],m)),[255,255,255,1]):base;
+  var bgc=over(rgba(val(pr[2],m)),under), fgc=over(rgba(val(pr[1],m)),bgc), r=cr(fgc,bgc), lc=Math.round(Math.abs(apca(fgc,bgc)));
+  return {r:r,lc:lc,w:r>=n.w,a:lc>=n.a,fg:fgc,bg:bgc}}
+function css(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')'}
+function fmtR(r){return r.toFixed(2).replace('.',',')+':1'}
+function mk(ok){return '<span class="'+(ok?'ok':'no')+'">'+(ok?'✓':'✗')+'</span>'}
+
+/* ---------- what is inspected ---------- */
+var DEF=$('[data-i="btnS"]'), pinEl=DEF, hovEl=null, curEl=DEF, cur='btnS';
+var from=null, note='', flashNow=false;
+var side='buy', qerr=false;
+function viewEl(){return hovEl||pinEl||curEl}
+function key(el){var k=el.getAttribute('data-i');
+  if(k==='go'&&side==='sell')k='goN';
+  if(k==='inpA'&&!el.matches(':focus-within'))k='inp';
+  if(k==='inp'&&el.id==='qbox'&&qerr)k='inpE';
+  if(k==='cap'&&qerr)k='capE';
+  if(k==='sw'&&el.getAttribute('aria-checked')==='false')k='swOff';
+  if(k==='tabOn'||k==='tabOff')k=el.getAttribute('aria-pressed')==='true'?'tabOn':'tabOff';
+  return k}
+function tier(nm){if(/ · Platform\//.test(nm))return 'Platform';if(KD[nm]==='c')return 'компонент';if(KD[nm]==='s')return 'семантика';if(/^[A-Z]/.test(nm))return 'палитра';return 'семантика'}
+/* the live state: what the element shows right now under the pointer, the same state the «Состояния» tab lists */
+function baseState(d){return d.base||'Обычное'}
+function liveState(){var d=I[cur];if(!d.s||!curEl||!HOV||d.base)return null;
+  if(curEl.matches(':hover')&&d.s.some(function(s){return s[0]==='Наведение'}))return 'Наведение';return null}
+function effState(){var d=I[cur];if(!d.s)return null;var s=st.state||liveState();return s&&s!==baseState(d)?s:null}
+function stDef(d,nm){return d.s&&d.s.filter(function(x){return x[0]===nm})[0]}
+function pidx(p,lb){for(var i=0;i<p.length;i++)if(p[i][0]===lb)return i;return -1}
+function props(){var d=I[cur],p=d.p.slice(),s=effState(),x=s&&stDef(d,s);
+  if(x){var fi=pidx(p,'Фон');if(fi>=0)p[fi]=['Фон',x[1]];if(x[2]){var ti=pidx(p,'Текст');if(ti>=0)p[ti]=['Текст',x[2]]}}
+  return p}
+function cpair(){var d=I[cur],pr=d.c[0].slice(),s=effState(),x=s&&stDef(d,s);
+  if(x){var fi=pidx(d.p,'Фон'),ti=pidx(d.p,'Текст');if(fi>=0&&pr[2]===d.p[fi][1])pr[2]=x[1];if(x[2]&&ti>=0&&pr[1]===d.p[ti][1])pr[1]=x[2]}
+  return pr}
+function chainOf(tok,m,pl){var isPl=tok.indexOf('pl:')===0, r=raw(tok,m,pl);
+  return {v:r[r.length-1],links:[isPl?tok.slice(3)+' · Platform/'+PLN[pl==null?st.pl:pl]:tok].concat(r.slice(0,-1)),num:isN(tok)}}
+function fmtV(c){return c.num?(c.v==='1000'?'1000 px · pill':dc(c.v)+' px'):c.v.toUpperCase()}
+function swatch(c,tok){if(tok.indexOf('radius/')===0||/radius/.test(c.links[0]))return '<span class="sw rad"><b style="border-top-left-radius:'+Math.min(+c.v,14)+'px"></b></span>';
+  if(c.num)return '<span class="sw sp"><b></b></span>';return '<span class="sw"><b style="background:'+c.v+'"></b></span>'}
+function tEl(d){return curEl&&(d.t?curEl.querySelector(d.t)||$(d.t):null)||curEl}
+
+function howText(){
+  if(!HOV)return pinEl?'Закреплено':'Нажмите на&nbsp;элемент';
+  return pinEl?'Закреплено · Esc&nbsp;— снять':'Нажмите на&nbsp;элемент, чтобы закрепить · Esc&nbsp;— снять'}
+
+/* ---------- tab bodies ---------- */
+function tokHTML(m,d){
+  var h='<div class="props">';
+  props().forEach(function(pp){
+    var c=chainOf(pp[1],m), o=from?chainOf(pp[1],from.m,from.pl):null;
+    var chs=c.links.map(function(x,i){var q=x.split(' · '),nm=q[0],tg=q[1]?'Platform · '+q[1].replace('Platform/',''):tier(nm);
+      var ox=o&&o.links[i], ch=!!o&&ox!==x, wn=null, ttl='';if(ch&&ox){var on=ox.split(' · ')[0];if(on!==nm){ttl=' title="было '+esc(on)+'"';if(nm.length+on.length<=21)wn=on}}
+      var full=i===0&&tg==='компонент';
+      return '<span class="ln'+(full?' full':'')+(ch&&flashNow?' fx':'')+(ttl&&!wn?' chg':'')+'"'+ttl+'><span class="lnn"><span class="nm'+(i===0?' c0':'')+'">'+wb(nm)+'</span>'+(wn?'<span class="was">было '+wb(wn)+'</span>':'')+'</span>'+(full?'':'<span class="tg">'+tg+'</span>')+'</span>'}).join('');
+    var vch=!!o&&o.v!==c.v;
+    h+='<div class="pr">'+swatch(c,pp[1])+'<span class="k">'+pp[0]+(vch?'<span class="was">было '+fmtV(o)+'</span>':'')+'</span><span class="v'+(vch&&flashNow?' fx':'')+'">'+fmtV(c)+'</span><span class="ch">'+chs+'</span></div>';
+  });
+  h+='</div>';
+  var pr=cpair(), n=need(tEl(d),pr[4]), x=pair(pr,m,n);
+  var nb=x.w&&x.a?'Проходит по&nbsp;обоим методам.':(!x.w&&x.a?'WCAG&nbsp;2 слабая, APCA проходит: методы расходятся.':(x.w&&!x.a?'WCAG&nbsp;2 проходит, по&nbsp;APCA запаса не&nbsp;хватает.':'Слабая по&nbsp;обоим методам: так в&nbsp;библиотеке.'));
+  h+='<div class="cx">'+(pr[0]?'<p class="sh">Контраст · '+pr[0]+'</p>':'')+'<div class="cxg">'+
+    '<span class="m">WCAG&nbsp;2</span><b data-mo="r" data-v="'+x.r+'">'+fmtR(x.r)+'</b><span class="nd">нужно '+dc(n.w)+':1'+(n.ui?' (UI)':'')+'</span>'+mk(x.w)+
+    '<span class="m">APCA</span><b data-mo="lc" data-v="'+x.lc+'">Lc '+x.lc+'</b><span class="nd">нужно Lc '+n.a+'</span>'+mk(x.a)+
+    '</div><p class="nb">'+nb+'</p></div>';
+  if(d.s&&!sheetMode()){var now=effState()||baseState(d), ss=d.s.filter(function(x){return x[0]!=='Недоступно'&&T[x[1]]}).slice(0,3);
+    h+='<div class="sst"><p class="sh">Фон в&nbsp;состояниях</p><div class="ssr">'+ss.map(function(x){var v=val(x[1],m);
+      return '<button type="button" class="stc" data-st="'+x[0]+'" aria-pressed="'+(x[0]===now)+'"><span class="sw"><b style="background:'+v+'"></b></span><span>'+x[0]+'</span><span class="sv">'+v.toUpperCase()+'</span></button>'}).join('')+'</div></div>'}
+  return h}
+function stHTML(m,d){
+  if(!d.s)return '<p class="sh">У&nbsp;этого элемента в&nbsp;демо нет отдельных токенов состояний.</p>';
+  var now=effState()||baseState(d), live=liveState()||baseState(d);
+  return '<p class="sh">Фон в&nbsp;каждом состоянии. Нажмите, чтобы показать его на&nbsp;элементе</p><div class="sts">'+d.s.filter(function(s){return T[s[1]]}).map(function(s){var v=val(s[1],m);
+    return '<button type="button" class="st" data-st="'+s[0]+'" aria-pressed="'+(s[0]===now)+'"><span class="sw"><b style="background:'+v+'"></b></span><span class="sn">'+s[0]+(s[0]===live&&!st.state?' <i>сейчас</i>':'')+'</span><span class="sv">'+v.toUpperCase()+'</span><span class="stk">'+wb(s[1])+(s[2]?' · '+wb(s[2]):'')+'</span></button>'}).join('')+'</div>'}
+/* «Сравнить бренды»: the same element in two products; names stay, palette values change */
+function cmpHTML(m,d){
+  var ma=m, mb=modeOf(st.b,st.theme), pa=P[st.p][0];
+  var opts=P.map(function(p,i){return '<option value="'+i+'"'+(i===st.b?' selected':'')+(i===st.p?' disabled':'')+'>'+p[0]+'</option>'}).join('');
+  var h='<div class="cmpbar"><span>'+esc(pa)+' и</span><span class="sel"><select id="cb" aria-label="Второй продукт">'+opts+'</select></span></div>';
+  h+='<div class="pv"><figure><div class="box" id="bxa"></div><figcaption><i style="background:'+val('bg/brand/default',ma)+'"></i>'+esc(M[ma])+'</figcaption></figure>'+
+     '<figure><div class="box" id="bxb"></div><figcaption><i style="background:'+val('bg/brand/default',mb)+'"></i>'+esc(M[mb])+'</figcaption></figure></div>';
+  var diffV=0, diffL=0, t='<div class="cmpt">';
+  var ORD=['компонент','семантика','палитра','Platform'];
+  function byTier(c){var o={};c.links.forEach(function(x){var nm=x.split(' · ')[0],tg=/ · Platform\//.test(x)?'Platform':tier(nm);(o[tg]=o[tg]||[]).push(nm)});return o}
+  props().slice(0,3).forEach(function(pp){
+    var a=chainOf(pp[1],ma), b=chainOf(pp[1],mb), A=byTier(a), B=byTier(b), rows='';
+    ORD.forEach(function(tg){if(!A[tg]&&!B[tg])return;var x=A[tg]?A[tg].join(' → '):'',y=B[tg]?B[tg].join(' → '):'';
+      if(x!==y){diffL++;rows+='<div class="cl df"><span class="tg">'+tg+'</span><span class="nm">'+(x?wb(x):'<span class="same">напрямую</span>')+'</span><span class="nm">'+(y?wb(y):'<span class="same">напрямую</span>')+'</span></div>'}});
+    var dv=a.v!==b.v;if(dv)diffV++;
+    t+='<div class="cp"><p class="k">'+pp[0]+'</p>'+rows+'<div class="cl'+(dv?' df':'')+'"><span class="tg">значение</span><span class="nm">'+swatch(a,pp[1])+fmtV(a)+'</span><span class="nm">'+swatch(b,pp[1])+fmtV(b)+'</span></div></div>';
+  });
+  t+='</div>';
+  var f=diffL||diffV, v=f?'Имена компонентов те&nbsp;же. '+pl3(f,'Отличается ','Отличаются ','Отличаются ')+(diffL?diffL+' '+pl3(diffL,'ссылка','ссылки','ссылок')+(diffV?' и&nbsp;':''):'')+(diffV?diffV+' '+pl3(diffV,'значение','значения','значений'):'')+'.':'У&nbsp;элемента те&nbsp;же ссылки и&nbsp;значения.';
+  return h+'<p class="verdict">'+v+'</p>'+t}
+function mini(box,m){if(!curEl||!box)return;
+  var bg=val('bg/base/default',m);box.style.background=bg;
+  var w=curEl.offsetWidth,h=curEl.offsetHeight,c=curEl.cloneNode(true);
+  c.removeAttribute('id');[].forEach.call(c.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});[].forEach.call(c.querySelectorAll('[tabindex],button,input'),function(x){x.setAttribute('tabindex','-1')});
+  c.removeAttribute('tabindex');c.removeAttribute('data-i');[].forEach.call(c.querySelectorAll('[data-i]'),function(x){x.removeAttribute('data-i')});c.setAttribute('aria-hidden','true');c.style.width=w+'px';c.style.height=h+'px';c.style.margin='0';c.style.position='static';
+  var wrap=document.createElement('div');wrap.className='cln';wrap.style.cssText=vars(m)+'width:'+w+'px;height:'+h+'px;';wrap.appendChild(c);box.appendChild(wrap);
+  if(c.classList.contains('row'))c.style.background=val('bg/base/hover',m)}
+/* «21 режим»: the pair of the element in every mode; a cell switches the screen */
+function allHTML(m,d){
+  var pr=cpair(), n=need(tEl(d),pr[4]), W=0, A=0;
+  var g='<p class="sh">Цель: WCAG&nbsp;2 от&nbsp;'+dc(n.w)+':1, APCA от&nbsp;Lc&nbsp;'+n.a+(n.ui?' (не&nbsp;текст)':'')+'</p><div class="grid"><div class="gh"><span>Продукт</span><span>Светлая</span><span>Тёмная</span></div>';
+  P.forEach(function(p,i){
+    g+='<div class="gr'+(i===st.p?' cur':'')+'"><span class="pn">'+p[0]+'</span>';
+    [1,2].forEach(function(j){var mm=p[j];
+      if(mm===null){g+='<span class="cell na" title="У&nbsp;Take Profit один режим&nbsp;— тёмный">—</span>';return}
+      var y=pair(pr,mm,n);if(y.w)W++;if(y.a)A++;
+      var tile=pr[4]?'<i style="background:'+css(y.fg)+'"></i>':'<span style="color:'+css(y.fg)+'">Aa</span>';
+      g+='<button type="button" class="cell'+(mm===m?' cur':'')+'" data-p="'+i+'" data-t="'+(j===1?'light':'dark')+'" aria-label="'+M[mm]+': WCAG 2 '+y.r.toFixed(2)+(y.w?' проходит':' не проходит')+', APCA Lc '+y.lc+(y.a?' проходит':' не проходит')+'"><span class="tl" style="background:'+css(y.bg)+'">'+tile+'</span><span class="nums"><span>'+y.r.toFixed(1).replace('.',',')+' '+mk(y.w)+'</span><span>Lc '+y.lc+' '+mk(y.a)+'</span></span></button>'});
+    g+='</div>'});
+  g+='</div><p class="tot">Проходят: WCAG&nbsp;2&nbsp;— <b>'+W+' из&nbsp;21</b>, APCA&nbsp;— <b>'+A+' из&nbsp;21</b></p>';
+  return g}
+
+/* ---------- render: crossfade when the subject changes, flash when the mode changes ---------- */
+var lastVK='', lastNum={}, focusCell=null;
+function render(){
+  var m=mode(), d=I[cur]; if(!d)return;
+  var s=effState();
+  var head='<div class="ihd"><div class="eh"><p class="el" id="iel">'+esc(d.n)+(s?' · '+s:'')+'</p><span class="etg'+(d.x?' x':'')+'">'+(d.x?'экран прототипа':'компонент')+'</span></div>'+(st.tab==='tok'||st.tab==='st'?'<p class="how">'+howText()+'</p>':'')+(st.tab==='tok'&&note?'<p class="dl">'+note+'</p>':'')+(roIns()?'<p class="rol">'+ro.innerHTML.replace(/<\/i>/g,'</i> ')+'</p>':'')+'</div>';
+  var body=st.tab==='st'?stHTML(m,d):st.tab==='cmp'?cmpHTML(m,d):st.tab==='all'?allHTML(m,d):tokHTML(m,d);
+  var vk=cur+'|'+st.tab+'|'+(s||''), fade=lastVK&&vk!==lastVK&&!RM();
+  var iv=$('#iv');
+  if(fade){
+    [].forEach.call(ivw.querySelectorAll('.ghost'),function(g){g.remove()});
+    var old=iv.cloneNode(true);old.removeAttribute('id');old.removeAttribute('role');old.removeAttribute('aria-live');old.className='iv ghost';old.setAttribute('aria-hidden','true');old.inert=true;
+    [].forEach.call(old.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});
+    ivw.appendChild(old);
+    var a=old.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'});a.onfinish=function(){old.remove()};
+  }
+  iv.className='iv';iv.innerHTML=head+body;fitIv(iv);
+  if(fade)iv.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:150,easing:'cubic-bezier(.2,.8,.2,1)'});
+  /* numbers morph from the previous element's values */
+  [].forEach.call(iv.querySelectorAll('[data-mo]'),function(b){var t=b.getAttribute('data-mo'),to=+b.getAttribute('data-v'),fr=lastNum[t];lastNum[t]=to;
+    if(fr==null||fr===to||RM())return;var t0=performance.now();
+    (function step(now){var k=Math.min(1,(now-t0)/150),e=1-Math.pow(1-k,3),v=fr+(to-fr)*e;if(!b.isConnected)return;b.textContent=t==='r'?fmtR(v):'Lc '+Math.round(v);if(k<1)requestAnimationFrame(step)})(t0)});
+  lastVK=vk;
+  if(st.tab==='cmp'){mini($('#bxa'),m);mini($('#bxb'),modeOf(st.b,st.theme));var cb=$('#cb');if(cb)cb.addEventListener('change',function(e){st.b=+e.target.value;lastVK='';render()})}
+  if(focusCell){var fc=iv.querySelector('.cell[data-p="'+focusCell[0]+'"][data-t="'+focusCell[1]+'"]')||iv.querySelector('.cell[data-p="'+focusCell[0]+'"]:not(.na)');if(fc)fc.focus({preventScroll:true});focusCell=null}
+  $('#gn').textContent=d.n+(s?' · '+s:'');
+}
+/* no inner scroll: when a long element does not fit, give up extras in this order — the states strip, «было» marks that wrap, the hint under a diff note, then the tight spacing (8) */
+function fitIv(iv){if(sheetMode())return;function ov(){return iv.scrollHeight>iv.clientHeight+1}
+  if(!ov())return;var x=iv.querySelector('.sst');if(x){x.remove();if(!ov())return}
+  [].forEach.call(iv.querySelectorAll('.ln .was'),function(w){var l=w.closest('.ln');if(l.offsetHeight>24){w.remove();l.classList.add('chg')}});if(!ov())return;
+  x=iv.querySelector('.ihd .dl')&&iv.querySelector('.ihd .how');if(x){x.remove();if(!ov())return}
+  iv.classList.add('dense');if(!ov())return;
+  /* the platform readout (shown for ~4 s) says the same as the diff note: keep the readout, then drop the hint */
+  ['.ihd .rol~.dl,.ihd .dl','.ihd .how','.ihd .rol'].forEach(function(q){if(!ov())return;x=iv.querySelector('.ihd .rol')&&iv.querySelector(q);if(x)x.remove()})}
+function refresh(){curEl=viewEl();cur=key(curEl);render();place(true)}
+
+/* ---------- switches ---------- */
+function diffNote(ma,mb){var V=0,n=0;for(var k in T){n++;var x=T[k][ma].split('>'),y=T[k][mb].split('>');if(x[x.length-1]!==y[y.length-1])V++}
+  return M[ma]+' → '+M[mb]+': поменялось '+V+' '+pl3(V,'значение','значения','значений')+' из&nbsp;'+n}
+function plNote(a,b){var all=0,n=0;for(var k in PL){n++;if(String(pv(k,a))!==String(pv(k,b)))all++}
+  return PLR[a]+' → '+PLR[b]+': в&nbsp;Platform поменялось '+all+' '+pl3(all,'значение','значения','значений')+' из&nbsp;'+n+', цвета те&nbsp;же'}
+function setMode(p,theme){var pm=mode();if(p!=null)st.p=p;if(theme)st.theme=theme;var m=mode();
+  if(st.b===st.p)st.b=st.p===0?1:0;
+  if(m!==pm){from={m:pm,pl:st.pl};note=diffNote(pm,m);flashNow=true}
+  apply()}
+var PK=[['Радиус','radius/m'],['Переключатель','spacing/switch-width'],['Разделитель','spacing/divider-height']];
+var roOn=0,roT=0;
+function roFit(){ro.classList.remove('off');var tl=ro.parentNode,f=ro.scrollWidth<=ro.clientWidth+1&&tl.scrollWidth<=tl.clientWidth+1;ro.classList.toggle('off',!f);return f}
+function roIns(){return ro.classList.contains('off')&&performance.now()<roOn}
+function readout(){ro.innerHTML=PK.map(function(x){return '<span>'+x[0]+' <b class="'+(st.pl?'':'on')+'">'+dc(pv(x[1],0))+'</b>→<b class="'+(st.pl?'on':'')+'">'+dc(pv(x[1],1))+'</b></span>'}).join('<i>·</i>');
+  roFit();
+  var t='<span></span><span class="hd'+(st.pl?'':' on')+'">Веб</span><span class="hd'+(st.pl?' on':'')+'">Мобильный</span>';
+  PK.forEach(function(x){t+='<span class="nm"><span>'+x[0]+'</span><code>'+wb(x[1])+'</code></span>';
+    [0,1].forEach(function(p){var v=pv(x[1],p),s;
+      if(x[1]==='radius/m')s='<span class="bx" style="border-radius:'+v+'px;background:var(--button-bg-primary-default)"></span>';
+      else if(x[1]==='spacing/switch-width'){var pd=pv('spacing/switch-padding',p),th=16+pv('spacing/switch-ellipse-size',p);s='<span class="trk" style="width:'+v+'px;height:'+(th+2*pd)+'px;background:var(--control-bg-active)"><i style="width:'+th+'px;height:'+th+'px;top:'+pd+'px;right:'+pd+'px;background:var(--switch-thumb-bg)"></i></span>'}
+      else s='<span class="dv"><i style="height:'+v+'px"></i></span>';
+      t+='<span class="smp'+(p===st.pl?'':' off')+'">'+s+'<code>'+dc(v)+'</code></span>'})});
+  $('#pt').innerHTML=t}
+/* Web ↔ Mobile: out 110 ms, swap, in 170 ms; transform and opacity only; instant under reduced motion */
+var want=0, gen=0;
+function setPl(x,now){x=x?1:0;if(x===want)return;want=x;var g=++gen,a=st.pl;
+  function swap(){from={m:mode(),pl:a};note=plNote(a,want);flashNow=true;roOn=performance.now()+4000;clearTimeout(roT);roT=setTimeout(function(){roOn=0;render();place(false)},4000);st.pl=want;apply()}
+  var tg=[fitEl,pc];
+  if(now||RM()||!fitEl.animate){swap();return}
+  hl.classList.remove('on');
+  tg.forEach(function(el){el.getAnimations().forEach(function(n){n.cancel()})});
+  var outs=tg.map(function(el){return el.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:110,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'})});
+  outs[0].finished.then(function(){if(g!==gen)return;swap();
+    var ins2=tg.map(function(el){return el.animate([{opacity:0,transform:'scale(1.02)'},{opacity:1,transform:'scale(1)'}],{duration:170,easing:'cubic-bezier(.2,.8,.2,1)'})});
+    outs.forEach(function(o){o.cancel()});
+    ins2[0].finished.then(function(){if(g!==gen)return;place(false)},function(){})},function(){})}
+
+function seg(id){var f=$('#'+id),c=f.querySelector('input:checked'),ind=f.querySelector('.ind');if(!c)return;var l=c.parentNode;ind.style.width=l.offsetWidth+'px';ind.style.transform='translateX('+l.offsetLeft+'px)'}
+function apply(){
+  var m=mode(), p=P[st.p];
+  canvas.style.cssText=vars(m);
+  root.classList.toggle('mob',st.pl===1);root.classList.toggle('web',st.pl===0);
+  $('#pn').textContent=p[0];$('#mk').textContent=p[0].charAt(0);$('#url').textContent='UIKit.Base · '+M[m];
+  $('#ddn').textContent=p[0];$('#ddd').style.background=val('bg/brand/default',m);
+  [].forEach.call(pop.children,function(b,i){b.querySelector('.dot').style.background=val('bg/brand/default',modeOf(i,st.theme));b.setAttribute('aria-selected',i===st.p?'true':'false')});
+  var li=$('#thm input[value=light]'), di=$('#thm input[value=dark]'), only=p[1]===null; li.disabled=only;
+  li.parentNode.title=only?'У Take Profit один режим — тёмный':'Светлая';
+  (only?di:(st.theme==='light'?li:di)).checked=true;
+  $('#pl input[value="'+st.pl+'"]').checked=true;
+  readout();fit();seg('thm');seg('pl');
+  paintState();
+  curEl=viewEl();cur=key(curEl);render();flashNow=false;
+  place(false)}
+
+/* ---------- product dropdown (sheet under 600) ---------- */
+var dd=$('#dd'), pop=$('#pop'), scrim=$('#scrim');
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('role','option');b.setAttribute('data-p',i);b.innerHTML='<i class="dot"></i><span>'+p[0]+'</span>'+(p[1]===null?'<small>тёмная</small>':'');if(p[1]===null)b.title='У Take Profit один режим — тёмный';pop.appendChild(b)});
+function openPop(on){pop.hidden=!on;scrim.hidden=!on;dd.setAttribute('aria-expanded',on?'true':'false');if(on){var s=pop.querySelector('[aria-selected="true"]')||pop.firstChild;s.focus({preventScroll:true})}}
+dd.addEventListener('click',function(){openPop(pop.hidden)});
+scrim.addEventListener('click',function(){openPop(false)});
+pop.addEventListener('click',function(e){var b=e.target.closest('.opt');if(!b)return;openPop(false);dd.focus({preventScroll:true});setMode(+b.getAttribute('data-p'))});
+pop.addEventListener('keydown',function(e){var o=[].slice.call(pop.children),i=o.indexOf(document.activeElement),d={ArrowDown:2,ArrowUp:-2,ArrowRight:1,ArrowLeft:-1}[e.key];
+  if(d&&i>=0){e.preventDefault();o[Math.max(0,Math.min(o.length-1,i+d))].focus({preventScroll:true})}
+  if(e.key==='Tab')openPop(false)});
+document.addEventListener('click',function(e){if(!pop.hidden&&!e.target.closest('.ddw'))openPop(false)});
+$('#thm').addEventListener('change',function(e){setMode(null,e.target.value)});
+$('#pl').addEventListener('change',function(e){setPl(+e.target.value)});
+
+/* ---------- inspector tabs ---------- */
+var tabs=[].slice.call(document.querySelectorAll('#tabs2 [role=tab]')), t2=$('#tabs2');
+function setTab(t){st.tab=t;tabs.forEach(function(b){var on=b.getAttribute('data-t')===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});render()}
+tabs.forEach(function(b,k){b.addEventListener('click',function(){setTab(b.getAttribute('data-t'))});
+  b.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?(k+1)%tabs.length:e.key==='ArrowLeft'?(k-1+tabs.length)%tabs.length:null;if(n!=null){e.preventDefault();tabs[n].focus({preventScroll:true});setTab(tabs[n].getAttribute('data-t'))}})});
+/* states preview: paint the element with the state's tokens */
+function paintState(){[].forEach.call(app.querySelectorAll('[data-pv]'),function(e){e.style.background='';e.style.color='';e.removeAttribute('data-pv')});
+  var d=I[cur];if(!st.state||!d||!d.s||!curEl||st.state===baseState(d))return;
+  var s=stDef(d,st.state);if(!s)return;curEl.setAttribute('data-pv','1');curEl.style.background='var('+slug(s[1])+')';if(s[2])curEl.style.color='var('+slug(s[2])+')'}
+$('#iv').addEventListener('click',function(e){
+  var b=e.target.closest('.st,.stc');if(b){var bc=b.classList.contains('stc')?'.stc':'.st';st.state=b.getAttribute('data-st');if(st.state===baseState(I[cur]))st.state=null;paintState();render();var nb=$('#iv '+bc+'[data-st="'+b.getAttribute('data-st')+'"]');if(nb)nb.focus({preventScroll:true});return}
+  var c=e.target.closest('.cell[data-p]');if(c){focusCell=[c.getAttribute('data-p'),c.getAttribute('data-t')];setMode(+focusCell[0],focusCell[1])}});
+
+/* ---------- the outline: one overlay; glides 180 ms between elements, sticks without lag while scrolling ---------- */
+var hl=document.createElement('div');hl.className='hl';hl.setAttribute('aria-hidden','true');hl.innerHTML='<span></span>';document.body.appendChild(hl);
+var lbl=hl.firstChild;
+function place(anim){var el=hovEl||pinEl;
+  if(!el||!el.getClientRects().length){hl.classList.remove('on');return}
+  var r=el.getBoundingClientRect(),a=app.getBoundingClientRect(),pad=3;
+  /* the sticky header covers what scrolls under it: outline and label start below it */
+  var hb=app.querySelector('.bar'),top=hb&&!hb.contains(el)?Math.max(a.top,hb.getBoundingClientRect().bottom):a.top;
+  var x1=Math.max(r.left-pad,a.left),y1=Math.max(r.top-pad,top),x2=Math.min(r.right+pad,a.right),y2=Math.min(r.bottom+pad,a.bottom);
+  if(sheetMode()&&ins.classList.contains('open'))y2=Math.min(y2,ins.getBoundingClientRect().top);
+  if(x2-x1<6||y2-y1<6){hl.classList.remove('on');return}
+  var was=hl.classList.contains('on');
+  hl.classList.toggle('mv',!!anim&&was&&!RM());
+  var w=Math.round(x2-x1),h=Math.round(y2-y1),X=Math.round(x1),Y=Math.round(y1);
+  hl.style.transform='translate('+X+'px,'+Y+'px)';hl.style.width=w+'px';hl.style.height=h+'px';
+  hl.classList.toggle('pv',!!hovEl&&hovEl!==pinEl);
+  var k=key(el);lbl.textContent=I[k]?I[k].n:'';
+  /* label: above the outline, right-aligned, when that room is free of other content; else below on the same terms; otherwise inside at the top-right corner; clamped inside the screen */
+  var lw=lbl.offsetWidth,lh=lbl.offsetHeight,ly=-lh-4,bot=a.bottom;
+  if(sheetMode()&&ins.classList.contains('open'))bot=Math.min(bot,ins.getBoundingClientRect().top);
+  var lx=Math.max(a.left+4-X,Math.min(w-lw,a.right-4-lw-X)),ra=lblRoom(el,X+lx,lw,Y,Y+h,top,bot);
+  if(ra[0]>=lh)ly=-Math.min(lh+4,ra[0]);else if(ra[1]>=lh)ly=h+Math.min(4,ra[1]-lh);
+  else{ly=4;lx=Math.max(a.left+4-X,Math.min(w-lw-4,a.right-4-lw-X))}
+  hl.style.setProperty('--lx',lx+'px');hl.style.setProperty('--ly',ly+'px');
+  dimLbl();hl.classList.add('on')}
+var LEAF='.btn,.pro,.mark,.pname,.t1,.t2,.big,.tb,.inp,.cap,.sw2,.sum,.lh,.av,.tag,.chart svg,.snack';
+/* free room above and below the outline in the label's columns: up to the nearest other content, the header or the screen edge */
+function lblRoom(el,x,w,y1,y2,top,bot){var up=y1-top,dn=bot-y2,L=app.querySelectorAll(LEAF);
+  for(var i=0;i<L.length;i++){var e=L[i];if(el.contains(e)||e.contains(el)||e.closest('[hidden]'))continue;var r=e.getBoundingClientRect();
+    if(!r.width||!r.height||r.left>=x+w||r.right<=x)continue;
+    if(r.top<y1)up=Math.min(up,y1-r.bottom);if(r.bottom>y2)dn=Math.min(dn,r.top-y2)}
+  return [up,dn]}
+function dimLbl(){hl.classList.toggle('dim',!hovEl&&!!pinEl&&!(HOV&&pinEl.matches(':hover')))}
+/* scrolling (the phone's own scroller, or the host page under a still pointer): the outline sticks in the same frame, no glide */
+var scrollUntil=0;
+function scrolling(){return performance.now()<scrollUntil}
+function markScroll(){scrollUntil=performance.now()+150;clearTimeout(tIn);clearTimeout(tOut);pendEl=null}
+document.addEventListener('scroll',function(){markScroll();hl.classList.remove('mv');place(false)},true);
+addEventListener('wheel',markScroll,{passive:true});
+
+/* ---------- device fit: phone at 1:1, height cropped; scale only on a frame shorter than 640, never below 0.92 ---------- */
+function fit(){var nar=innerWidth<600;html.classList.toggle('nar',nar);
+  if(nar||st.pl===0){dev.style.transform='';dev.style.height='';fitEl.style.width='';fitEl.style.height='';return}
+  var W=387, cw=canvas.clientWidth, ch=canvas.clientHeight-16, pcw=pc.offsetWidth?pc.offsetWidth+24:0;
+  var s=1;if(innerHeight<640)s=Math.max(.92,innerHeight/640);if(cw-pcw<W)s=Math.min(s,Math.max(.92,(cw-pcw)/W));
+  var H=Math.min(824,Math.floor(ch/s));
+  dev.style.height=H+'px';dev.style.transform=s<1?'scale('+s+')':'';
+  fitEl.style.width=Math.floor(W*s)+'px';fitEl.style.height=Math.floor(H*s)+'px'}
+
+/* ---------- bottom sheet on a phone ---------- */
+function sheetMode(){return html.classList.contains('nar')}
+function setPad(){var open=ins.classList.contains('open');if(!sheetMode())ins.style.maxHeight='';app.style.setProperty('--pad',sheetMode()?((open?ins.offsetHeight:64)+16)+'px':'')}
+/* the open sheet leaves room for the pinned element and its name label between the sticky header and the sheet: 50–72 % of the screen */
+function sheetMax(){var a=app.getBoundingClientRect(),need=a.top+56+8+Math.min(pinEl?pinEl.offsetHeight:56,innerHeight*.3)+40;
+  return Math.round(Math.max(innerHeight*.5,Math.min(innerHeight*.72,innerHeight-need)))+'px'}
+function openSheet(on){if(on&&!sheetMode())return;if(on)ins.style.maxHeight=sheetMax();ins.classList.toggle('open',on);grab.setAttribute('aria-expanded',on?'true':'false');
+  if(sheetMode()){if(on)shb.removeAttribute('inert');else shb.setAttribute('inert','')}else shb.removeAttribute('inert');
+  setPad();setTimeout(function(){setPad();reveal();place(false)},RM()?0:280)}
+/* bring the pinned element above the sheet with the phone's own scroller (never scrollIntoView: it would scroll the host page) */
+function reveal(){if(!sheetMode()||!pinEl||!app.contains(pinEl))return;
+  var r=pinEl.getBoundingClientRect(),a=app.getBoundingClientRect(),top=a.top+56+8,lim=ins.getBoundingClientRect().top-40;/* 40: the name label goes under the element */
+  if(r.bottom>lim)app.scrollTo({top:app.scrollTop+(r.bottom-lim),behavior:'auto'});else if(r.top<top)app.scrollTo({top:app.scrollTop-(top-r.top),behavior:'auto'})}
+grab.addEventListener('click',function(){openSheet(!ins.classList.contains('open'))});
+$('#cls').addEventListener('click',function(){openSheet(false);unpin()});
+
+/* ---------- inspection: hover previews with a gap debounce, click pins ---------- */
+var tIn=0,tOut=0,pendEl=null,leaving=false,lsx=null,lsy=null;
+function isCont(el){return !!el.querySelector('[data-i]')}
+function setHover(el){if(el===pinEl)el=null;if(el===hovEl)return;hovEl=el;var n=viewEl();if(n!==curEl){st.state=null;curEl=n;paintState()}cur=key(curEl);render();place(true)}
+/* hover follows the pointer only when the pointer itself moves: content sliding under a still pointer (wheel on the host page, phone scroll) changes nothing */
+function onPtr(e){if(e.pointerType!=='mouse')return;
+  if(e.screenX===lsx&&e.screenY===lsy)return;lsx=e.screenX;lsy=e.screenY;
+  if(scrolling())return;
+  var el=e.target.closest&&e.target.closest('[data-i]');if(el&&!app.contains(el))el=null;
+  if(!el){clearTimeout(tIn);pendEl=null;if(!leaving&&(hovEl||pinEl)){leaving=true;tOut=setTimeout(function(){leaving=false;setHover(null)},150)}return}
+  clearTimeout(tOut);leaving=false;
+  if(el===hovEl||(!hovEl&&el===pinEl)){clearTimeout(tIn);pendEl=null;return}
+  if(isCont(el)){if(pendEl===el)return;clearTimeout(tIn);pendEl=el;tIn=setTimeout(function(){pendEl=null;setHover(el)},120);return}
+  clearTimeout(tIn);pendEl=null;setHover(el)}
+app.addEventListener('pointerover',onPtr);
+app.addEventListener('pointerover',dimLbl);app.addEventListener('pointerout',dimLbl);
+app.addEventListener('pointermove',onPtr);
+app.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse'||scrolling())return;if(e.screenX===lsx&&e.screenY===lsy)return;clearTimeout(tIn);pendEl=null;clearTimeout(tOut);leaving=true;tOut=setTimeout(function(){leaving=false;setHover(null)},150)});
+app.addEventListener('focusin',function(e){var el=e.target.closest('[data-i]');if(!el||!e.target.matches(':focus-visible'))return;clearTimeout(tIn);clearTimeout(tOut);setHover(el)});
+app.addEventListener('focusout',function(e){setTimeout(function(){if(curEl)cur=key(curEl);if(!app.contains(document.activeElement)&&hovEl&&!hovEl.matches(':hover')){hovEl=null;refresh()}else{render();place(false)}},0)});
+function pin(el){pinEl=el;hovEl=null;if(el!==curEl)st.state=null;curEl=el;cur=key(el);paintState();render();place(true);if(sheetMode())openSheet(true)}
+function unpin(){if(!pinEl)return;pinEl=null;render();place(true)}
+app.addEventListener('mousedown',function(e){if(pinEl&&e.target.closest('input,label'))e.preventDefault()},true);
+app.addEventListener('click',function(e){
+  if(e.detail===0)return; /* keyboard activation (Enter/Space) always acts */
+  var el=e.target.closest('[data-i]');
+  if(!el||!app.contains(el)){if(pinEl)unpin();return}
+  if(pinEl){e.preventDefault();e.stopPropagation();if(el!==pinEl)pin(el);else if(sheetMode()&&!ins.classList.contains('open'))openSheet(true);return}
+  /* nothing pinned: the app acts, then the element is pinned */
+  setTimeout(function(){pin(el)},0)},true);
+canvas.addEventListener('click',function(e){if(!app.contains(e.target)&&!pc.contains(e.target))unpin()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(!pop.hidden){openPop(false);dd.focus({preventScroll:true});return}
+    if(ins.classList.contains('open')){openSheet(false);unpin();return}
+    if(pinEl){unpin();return}try{parent.postMessage('hp-esc','*')}catch(x){}}
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-i]')&&app.contains(e.target))pin(e.target)});
+
+/* ---------- the app works ---------- */
+var go=$('#go'), qty=$('#qty'), price=$('#price');
+function num(s){return parseFloat(String(s).replace(/\s/g,'').replace(',','.'))||0}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function calc(){
+  var q=Math.max(0,Math.floor(num(qty.value))), sum=q*10*num(price.value);
+  $('#tot').textContent=fmt(sum)+' ₽';
+  qerr=side==='buy'&&sum>61200;
+  $('#qbox').classList.toggle('err',qerr);
+  var c=$('#qcap');c.textContent=qerr?'Не хватает '+fmt(sum-61200)+' ₽':'Доступно 61 200 ₽';c.classList.toggle('e',qerr);
+  go.textContent=(side==='buy'?'Купить ':'Продать ')+q+' '+pl3(q,'лот','лота','лотов');
+  go.className='btn l '+(side==='buy'?'pos':'neg');
+  if(curEl){cur=key(curEl);render()}}
+qty.addEventListener('input',calc);price.addEventListener('input',calc);
+$('#side').addEventListener('click',function(e){var b=e.target.closest('.tb');if(!b)return;side=b.getAttribute('data-v');[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});calc()});
+$('#tf').addEventListener('click',function(e){var b=e.target.closest('.tb');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+var sl=$('#sl');
+function tog(){sl.setAttribute('aria-checked',sl.getAttribute('aria-checked')==='true'?'false':'true');if(curEl){cur=key(curEl);render()}}
+sl.addEventListener('click',tog);sl.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}});
+var sn=$('#snack');
+go.addEventListener('click',function(){if(qerr){sn.hidden=true;place(false);return}$('#snt').textContent='Заявка на '+(side==='buy'?'покупку':'продажу')+' SBER выставлена';sn.hidden=false;sn.classList.remove('go');void sn.offsetWidth;sn.classList.add('go');place(false)});
+sn.querySelector('.alt').addEventListener('click',function(){sn.hidden=true;go.focus({preventScroll:true});place(false)});
+
+/* ---------- height for the host: one fixed value per layout (720 from 600 px, 780 below); never on hover, pin, tab or platform ---------- */
+var lastH=0;
+function post(){var h=innerWidth<600?780:720;if(h===lastH)return;lastH=h;try{parent.postMessage({hpds:h},'*')}catch(e){}}
+var lastW=innerWidth;
+window.addEventListener('resize',function(){fit();seg('thm');seg('pl');setPad();place(false);roFit();if((innerWidth<600)!==(lastW<600))post();lastW=innerWidth});
+if(window.ResizeObserver)new ResizeObserver(function(){fit();place(false)}).observe(canvas);
+want=st.pl;
+fit();apply();calc();setPad();openSheet(false);post();
+roFit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit();seg('thm');seg('pl');setPad();place(false);roFit()});
+window.hpds={plat:function(x,now){setPl(x,now!==false)},
+  set:function(p,t){setMode(p,t)},
+  pick:function(sel,doPin){var el=typeof sel==='string'?$(sel):sel;if(!el)return;if(doPin)pin(el);else setHover(el)},
+  hover:setHover, unpin:unpin, tab:setTab, cmp:function(b){st.b=b;setTab('cmp')}, state:function(s){st.state=s;paintState();render()}, sheet:openSheet,
+  scroll:function(y){app.scrollTop=y;place(false)}, modes:M, products:P, st:st, I:I, key:key};
+})();
+</script>
+</body></html>

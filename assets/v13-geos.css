@@ -1,0 +1,76 @@
+/* v13-geos.css — case-only additions for geos.html (r9). Loaded after site.css, v13-compact.css, v13-r4.css.
+   1. Case tint + cover scene .cv-geos (three phones; hero 1200×640 / home card / next crop / 390), percent model of site.css covers.
+   2. Phones in .pair / .gallery carry no frame: rounded to the screen.
+   3. Prototype block: phone stage (375×812) next to the «what to try» list, like the other phone cases.
+   4. Rhythm the shared rules do not cover on this page. */
+
+/* 1 */
+body.p-geos{--tint:#D9141B}
+.cv-geos{--tint:#D9141B;--ny:-24%}
+.cv-geos .cv-main{width:22%;left:39%;top:7%;z-index:2}
+.cv-geos .s1{width:19%;left:15%;top:17%;z-index:1}
+.cv-geos .s2{width:19%;right:15%;top:17%;z-index:1}
+.cv-geos img.ph{border-radius:clamp(14px,1.6vw,24px)}
+@media(max-width:599px){
+  .cv-geos .cv-main{width:48%;left:38%;top:8%}
+  .cv-geos .s1{width:40%;left:6%;top:18%}
+}
+
+/* 2 */
+.p-geos .pair figure img.ph,.p-geos .gallery figure img.ph{border-radius:clamp(14px,1.6vw,24px);box-shadow:var(--sh-screen)}
+.p-geos .gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-geos .gallery figcaption{text-align:center;margin-top:12px}
+@media(max-width:599px){.p-geos .gallery,.p-geos .gallery.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+
+/* 3 */
+.p-geos .gs-live{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start;margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-geos .gs-live .live{margin:0}
+.p-geos .gs-live .hpf{background:#fff;border-radius:24px}
+.p-geos .gs-try{list-style:none;padding:48px 0 0;margin:0;display:grid;gap:20px;counter-reset:t}
+.p-geos .gs-try li{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;counter-increment:t}
+.p-geos .gs-try li::before{content:"0" counter(t);grid-row:span 2;font:400 12px/20px var(--f-mono);color:var(--ink-3)}
+.p-geos .gs-try b{font-weight:500}
+.p-geos .gs-try span{color:var(--ink-2);margin-top:4px}
+@media(max-width:1023px){
+  .p-geos .gs-live{grid-template-columns:minmax(0,1fr)}
+  .p-geos .gs-live .live{width:min(100%,400px);margin-inline:auto}
+  .p-geos .gs-try{padding-top:8px}
+}
+@media(max-width:599px){.p-geos .gs-live .live{width:100%}.p-geos .gs-live .hps:not(.open){aspect-ratio:375/520!important}}
+
+/* 4 */
+.p-geos .sec>.stk-g+p{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-geos .sec>.chart+.stk-g{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-geos .sec>.plate.art+p{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+
+/* 5. r15 rollout (2026-12-07): signals template.
+   Prototype panel: «what to try» left, portrait phone stage right (right edge = panel edge, so the r15 corner button lands in the corner); ≤1023 phone first, centred.
+   Phone sliders keep the screen's rounded corners. */
+#top.p-geos .live.proto .gs-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-4);align-items:start}
+#top.p-geos .live.proto .gs-try{padding:0;gap:var(--sp-3)}
+#top.p-geos .live.proto .gs-try li::before{font:500 15px/26px var(--f-sans);color:var(--ink-3)}
+#top.p-geos .live.proto .gs-try b{font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
+#top.p-geos .live.proto .gs-try span{font-size:16px;line-height:24px;color:var(--ink-2);margin-top:4px}
+#top.p-geos .live.proto .hpf{background:#fff}
+@media(max-width:1023px){
+  #top.p-geos .live.proto .gs-pg{grid-template-columns:minmax(0,1fr);row-gap:var(--sp-3)}
+  #top.p-geos .live.proto .gs-pg>.hpw{order:-1;width:min(100%,360px);margin-inline:auto}
+}
+@media(max-width:599px){#top.p-geos .gs-pg .hps:not(.open){aspect-ratio:375/600!important}}
+/* full-screen popup: portrait stage, never rotated */
+#top.p-geos .gs-pv .hps.open>.hpf{width:min(94vw,calc(88dvh*375/812))!important;height:auto!important;aspect-ratio:375/812;transform:translate(-50%,-50%)!important}
+#top.p-geos .sld.tall .sld-s>img{border-radius:clamp(14px,1.6vw,20px)}
+#top.p-geos .ctabs-p>.sld+.plate{margin-top:var(--sp-4)}
+/* shared D10 (.rs 200px label column) also wins on phones; stack the research rows ≤767 like C4 intended */
+@media(max-width:767px){#top.p-geos .rs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* final review (fc): drafts plate — image on the same edges as its caption and the slider above; caption lead like slider captions */
+#top.p-geos .plate.art img:not(#_){width:100%;max-height:none}
+#top.p-geos .plate.art>figcaption{margin-top:var(--sp-2)}
+#top.p-geos .plate>figcaption b{font-weight:500;color:var(--ink)}
+#top.p-geos .gs-pv .hps.open>.hpf{border-radius:24px}
+
+/* audit r2 contrast: formula highlight in dark theme (≥4.5:1; shared v13-r15 uses the raw tint) */
+html:not([data-theme="light"]) #top.p-geos .goal-f b:not(#_){color:color-mix(in srgb,var(--tint) 55%,#fff)}
+
+/* final review 2026-12-13: on phones keep 76px above the phone frame so the popup close button never sits on it */
+@media (max-width:700px){#top.p-geos .gs-pv .hps.open>.hpf{width:min(calc(100vw - 112px),calc((100dvh - 152px)*375/812))!important}}

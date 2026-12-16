@@ -1,0 +1,64 @@
+@font-face{font-family:'Inter319';font-style:normal;font-weight:400;font-display:block;src:url('../fonts/Inter319-Regular.woff2') format('woff2')}
+@font-face{font-family:'Inter319';font-style:normal;font-weight:700;font-display:block;src:url('../fonts/Inter319-Bold.woff2') format('woff2')}
+
+.cst{--k:1;position:relative;width:min(100%,378.76px);margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cst-ph{position:relative}
+.cst-sc{position:relative;width:100%;aspect-ratio:378.76/591.77;overflow:hidden;background:#0c0c0c;isolation:isolate}
+.cst-st{position:absolute;left:0;top:0;width:378.76px;height:591.77px;transform:scale(var(--k));transform-origin:0 0;overflow:hidden;
+  font-family:'Inter319',system-ui,sans-serif;color:#fff;cursor:pointer;font-feature-settings:"calt" 0}
+@media (hover:hover){.cst-st:hover{cursor:pointer}}
+.cst-f{position:absolute;inset:0;background:#0c0c0c;overflow:hidden;visibility:hidden}
+.cst-f.on{visibility:visible}
+.cst-f img{position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.cst-scr{mix-blend-mode:screen;will-change:transform,opacity}
+.cst-full{left:0;top:0;width:379px;height:592px}
+
+.cst-tt{position:absolute;left:52.7px;top:68px;margin:0;font:700 24.436px/29.018px 'Inter319',sans-serif;letter-spacing:-.733px;white-space:nowrap}
+.cst-tx{position:absolute;left:52.7px;top:168.2px;margin:0;font:400 13.745px/18.327px 'Inter319',sans-serif;letter-spacing:-.165px;white-space:nowrap}
+.cst-f4 .cst-tx{top:139.2px}
+
+/* navbar: fade, 4 progress tracks, dismiss */
+.cst-nav{position:absolute;left:0;top:0;width:378.76px;height:39.71px;z-index:5;pointer-events:none;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 94.7%)}
+.cst-tr{position:absolute;top:19.09px;width:77.13px;height:1.53px;border-radius:4.58px;background:rgba(255,255,255,.24)}
+.cst-tr i{position:absolute;left:0;top:0;height:2px;width:0;border-radius:4.58px;background:#ffee93}
+.cst-tr.a i{background:linear-gradient(90deg,rgba(255,41,234,0) 0%,rgba(255,151,55,.8) 39.8%,#ffdf37 59.6%,#ffee93 79.5%,#ffee93 100%)}
+.cst-tr.z i{background:linear-gradient(90deg,#ffee93 0%,#ffee93 37.8%,#ffdf37 53.3%,rgba(255,151,55,.8) 68.9%,rgba(255,41,234,0) 100%)}
+.cst-x{position:absolute;z-index:6;left:348.21px;top:9.16px;width:21.38px;height:21.38px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;display:block}
+.cst-nav.w .cst-tr{width:77.52px}.cst-nav.w .cst-tr:nth-child(2){left:95.84px!important}.cst-nav.w .cst-tr:nth-child(3){left:179.46px!important}.cst-nav.w .cst-tr:nth-child(4){left:263.09px!important}
+.cst-x.w{left:349.75px}
+.cst-x svg{display:block;width:21.38px;height:21.38px}
+.cst-x .o{fill:rgba(255,255,255,.0512)}.cst-x .c{fill:rgba(255,255,255,.48)}
+@media (hover:hover){.cst-x:hover .o{fill:rgba(255,255,255,.16)}.cst-x:hover .c{fill:rgba(255,255,255,.86)}}
+.cst-x:focus-visible,.cst-re:focus-visible{outline:2px solid #ffba30;outline-offset:2px}
+.cst:focus-visible{outline:2px solid #ffba30;outline-offset:4px}
+
+/* frame 2: rebased chart from data */
+.cst-ch{position:absolute;left:-66.42px;top:273.36px;width:496px;height:340px;transform:scale(.89757);transform-origin:0 0}
+.cst-ch svg{position:absolute;left:0;top:0;overflow:visible}
+.cst-bd{position:absolute;left:0;top:0;width:378.76px;height:591.77px;pointer-events:none}
+.cst-pl{position:absolute;left:0;height:18.18px;width:328.3px}
+.cst-tk,.cst-pc{position:absolute;top:0;height:18.18px;font:400 8.078px/10.77px 'Inter319',sans-serif;letter-spacing:.048px;white-space:nowrap;text-align:center}
+.cst-tk{right:58.35px;top:.12px;height:17.95px;padding:3.59px;box-sizing:border-box;border-radius:3.59px}
+.cst-pc{left:275.34px;width:52.96px}
+.cst-pc svg{position:absolute;left:0;top:0;width:52.96px;height:18.18px}
+.cst-pc span{position:absolute;left:6.28px;width:41.29px;top:3.59px}
+
+/* frames 3/4: phone with product screens */
+.cst-scn{position:absolute;left:66.5px;top:249.5px;width:245.51px;height:531.6px;border-radius:26.19px;overflow:hidden;background:#1a1a1f}
+.cst-scn img{left:0;width:245.5px}
+.cst-scn .b{top:0;height:auto}
+.cst-scn .sh{top:38px;height:auto;border-radius:7.86px 7.86px 0 0;will-change:transform}
+.cst-scn .rc{top:217.5px;border-radius:7.86px 7.86px 0 0;opacity:0;will-change:transform,opacity}
+.cst-ov{position:absolute;inset:0;background:rgba(0,0,0,.48);opacity:0}
+.cst-bz{left:41.45px;top:224.72px;width:295.48px;height:367.2px}
+.cst-tp{position:absolute;left:0;top:0;width:33.12px;height:33.12px;border-radius:50%;opacity:0;background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 2.37px rgba(255,255,255,.64),0 0 0 var(--ring,0px) rgba(255,255,255,.16);-webkit-backdrop-filter:blur(2.4px);backdrop-filter:blur(2.4px);will-change:transform,opacity}
+
+/* closed state with replay */
+.cst-end{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(16px / var(--k));background:rgba(12,12,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:default}
+.cst.closed .cst-end{display:flex}
+/* closed: the last frame stays under a dim layer; text and button are counter-scaled so they stay 15/16 px at any --k */
+.cst-end p{margin:0;font:400 calc(15px / var(--k))/calc(22px / var(--k)) 'Inter319',sans-serif;color:rgba(255,255,255,.72);letter-spacing:0}
+.cst-re{display:inline-flex;align-items:center;gap:calc(8px / var(--k));height:calc(44px / var(--k));padding:0 calc(18px / var(--k)) 0 calc(14px / var(--k));border:0;border-radius:calc(12px / var(--k));background:rgba(255,255,255,.14);color:#fff;font:500 calc(15px / var(--k))/1 'Inter319',sans-serif;cursor:pointer}
+@media (hover:hover){.cst-re:hover{background:rgba(255,255,255,.2)}}
+.cst-re svg{width:calc(18px / var(--k));height:calc(18px / var(--k));display:block}

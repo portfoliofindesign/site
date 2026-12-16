@@ -1,0 +1,25 @@
+# Обучающие краулеры ИИ: весь сайт открыт, кроме кейса оператора (NDA-рамка).
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+Allow: /
+Disallow: /operator
+Disallow: /img/op/
+Disallow: /img/og/operator.jpg
+
+# Поисковые краулеры ИИ и ответы ассистентов: весь сайт.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+Allow: /
+
+# Обычные поисковики (Googlebot, Яндекс и другие): весь сайт.
+User-agent: *
+Allow: /
+
+Sitemap: {{SITE}}/sitemap.xml

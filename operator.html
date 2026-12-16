@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рабочее место оператора: очередь и поиск — Портфолио</title>
+<meta name="description" content="Assist — программа, в которой операторы «Финама» отвечают клиентам из чата. Среднее время первого ответа — 45 с вместо 3 минут, итог работы команды.">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="{{SITE}}/operator">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Портфолио">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Рабочее место оператора: очередь и поиск">
+<meta property="og:description" content="Assist — программа, в которой операторы «Финама» отвечают клиентам из чата. Среднее время первого ответа — 45 с вместо 3 минут, итог работы команды.">
+<meta property="og:url" content="{{SITE}}/operator">
+<meta property="og:image" content="{{SITE}}/img/og/operator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Рабочее место оператора: очередь и поиск">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","headline":"Рабочее место оператора: очередь и поиск","description":"Assist — программа, в которой операторы «Финама» отвечают клиентам из чата. Среднее время первого ответа — 45 с вместо 3 минут, итог работы команды.","url":"{{SITE}}/operator","inLanguage":"ru","image":"{{SITE}}/img/og/operator.jpg","temporalCoverage":"2022/2026","about":"Рабочее место оператора поддержки","author":{"@type":"Person","@id":"{{SITE}}/#person","name":"Senior Product Designer","url":"{{SITE}}/"},"isPartOf":{"@id":"{{SITE}}/#website"},"sourceOrganization":{"@type":"Organization","name":"Финам"}}</script>
+<link rel="icon" href="img/fav/finam.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/v13-operator.css?v=r3">
+<link rel="stylesheet" href="assets/v13-compact.css">
+<link rel="stylesheet" href="assets/v13-r4.css">
+<link rel="stylesheet" href="assets/v13-r7.css?v=6">
+<link rel="stylesheet" href="assets/v13-r13.css">
+<link rel="stylesheet" href="assets/v13-r15.css">
+<link rel="stylesheet" href="assets/task-visual.css">
+<script src="assets/v13-r4.js" defer></script>
+<script src="assets/sfx.js?v=9" defer></script>
+<script src="assets/v13-r7.js" defer></script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114972650', 'ym');
+
+    ym(114972650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114972650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body class="p-chat p-operator" id="top">
+<header class="hdr">
+  <a class="hdr-back" href="/" aria-label="Все кейсы"><span aria-hidden="true">←</span><span class="l">Все кейсы</span></a>
+  <div class="cnav"><button type="button" class="cnav-b" aria-expanded="false" aria-controls="cnav-l"><span class="vh">Ещё работы: </span><span class="cnav-t">Рабочее место оператора</span><svg class="cnav-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><nav class="cnav-p" id="cnav-l" aria-label="Все кейсы" hidden><div class="cnav-sc"><div class="cnav-cols"><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-finam"><img class="cnav-m cnav-m-c" src="img/hero/finam-mark-color.svg" alt="" width="14" height="14">«Финам» · 2022–2026</p><ol aria-labelledby="cnav-g-finam"><li><a href="/signals"><span class="n"></span><span>Сигналы</span></a></li><li><a href="/profile"><span class="n"></span><span>Профиль инструмента</span></a></li><li><a href="/chat"><span class="n"></span><span>Клиентский чат</span></a></li><li><a href="/ds"><span class="n"></span><span>Дизайн-система</span></a></li><li><a href="/scripts"><span class="n"></span><span>Код и&nbsp;формулы</span></a></li></ol></div><div class="cnav-g cnav-more"><p class="cnav-gh" id="cnav-g-more">Ещё работы</p><ol aria-labelledby="cnav-g-more"><li><a href="/operator" aria-current="page"><span class="n"></span><span>Рабочее место оператора</span></a></li><li><a href="/options"><span class="n"></span><span>Опционы</span></a></li><li><a href="/freemove"><span class="n"></span><span>Кнопка «Авто»</span></a></li><li><a href="/compare"><span class="n"></span><span>Сравнение бумаг</span></a></li><li><a href="/formulas"><span class="n"></span><span>Окно формулы</span></a></li><li><a href="/geos"><span class="n"></span><span>Самокаты Geo-s</span></a></li></ol></div></div><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-mymental"><img class="cnav-m" src="img/logos/mymental-mark.svg" alt="" width="14" height="14">MyMental · 2026</p><ol aria-labelledby="cnav-g-mymental"><li><a href="/mymental"><span class="n"></span><span>AI&#8209;гуру по&nbsp;отношениям</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-floya"><img class="cnav-m" src="img/logos/floya-mark.svg" alt="" width="14" height="14">Floya · 2024–2025</p><ol aria-labelledby="cnav-g-floya"><li><a href="/floya"><span class="n"></span><span>Маркетплейс цветов</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-armbrok"><img class="cnav-m" src="img/logos/armbrok-mark.svg" alt="" width="14" height="14">ArmBrok · 2025</p><ol aria-labelledby="cnav-g-armbrok"><li><a href="/armbrok"><span class="n"></span><span>Приложение брокера</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-samolet"><img class="cnav-m" src="img/logos/cplus-mark.svg" alt="" width="14" height="14">Самолет Плюс · 2022–2023</p><ol aria-labelledby="cnav-g-samolet"><li><a href="/samolet"><span class="n"></span><span>Аренда квартир</span></a></li></ol></div></div></div><p class="cnav-all"><a href="/#cases"><span class="n">↑</span><span>Все кейсы на&nbsp;главной</span></a></p></div></nav></div>
+  <div class="hdr-r"><button type="button" class="sfx" aria-pressed="true" aria-label="Звуки интерфейса" title="Звук вкл"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor"/><g class="sfx-on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.75 9.75a3.2 3.2 0 0 1 0 4.5"/><path d="M17.25 7.25a6.8 6.8 0 0 1 0 9.5"/></g><g class="sfx-off" display="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15.5 9.75l4.5 4.5M20 9.75l-4.5 4.5"/></g></svg></button><button type="button" class="theme" aria-label="Светлая тема"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+<main>
+<header class="case-hero wrap">
+  <h1 class="m1">Рабочее место оператора: очередь, поиск и&nbsp;передача обращений</h1>
+  <p class="t-lead m1">С&nbsp;2022&nbsp;по&nbsp;2026&nbsp;год&nbsp;я&nbsp;проектировал Assist&nbsp;— программу, в&nbsp;которой операторы «Финама» отвечают клиентам из&nbsp;чата. Макеты под&nbsp;NDA, поэтому здесь история, цифры и&nbsp;размытые экраны без&nbsp;деталей.</p>
+  <div class="hres m1">
+    <h2 class="hres-h">Результат</h2>
+    <ul>
+      <li><b>−8%</b><span>себестоимость обработки обращения</span></li>
+      <li><b>45&nbsp;с</b><span>среднее время первого ответа вместо 3&nbsp;минут, итог четырёх лет работы команды</span></li>
+      <li><b>14% → 10%</b><span>обращений, где&nbsp;первый ответ вышел позже норматива</span></li>
+    </ul>
+    <p>Всё в&nbsp;релизе. <a href="#result">Подробнее о&nbsp;результате</a></p>
+  </div>
+  <div class="cv cv-operator nda-cv m1 cvx"><div class="cv-scene">
+    <img class="cv-main" src="img/op/op-main.jpg" alt="Размытый макет рабочего места оператора с замком и подписью NDA" width="1440" height="816" decoding="async">
+  </div></div>
+  <dl class="meta m1">
+    <div><dt class="lbl">Роль</dt><dd>Senior Product Designer</dd></div>
+    <div><dt class="lbl">Сроки</dt><dd>2022–2026, релизы в&nbsp;кейсе&nbsp;— 2024–2025</dd></div>
+    <div><dt class="lbl">Команда</dt><dd>Продакт поддержки, системный аналитик, руководитель группы операторов, команда Assist, QA</dd></div>
+    <div><dt class="lbl">Платформа</dt><dd>Assist Web</dd></div>
+  </dl>
+</header>
+
+<div class="case-body wrap">
+<nav class="toc" aria-label="Содержание"></nav>
+<div class="case-main">
+
+<section class="sec" data-toc="Задача" id="why">
+  <div class="sh"><h2>Обращение терялось по&nbsp;дороге к&nbsp;ответу</h2></div>
+  <p>Оператор ведёт несколько обращений сразу, а&nbsp;клиент не&nbsp;знает, как&nbsp;устроены отделы брокера. Пока он&nbsp;ждёт ответа про&nbsp;счёт или&nbsp;вывод денег, он&nbsp;часто не&nbsp;может торговать.</p>
+  <ol class="pain">
+    <li><p class="pain-t">Ответы терялись в&nbsp;очереди</p><p class="pain-d">«Ответ предоставлен» ставили в&nbsp;любой момент, и&nbsp;новый вопрос клиента лежал среди отвеченных</p></li>
+    <li><p class="pain-t">История клиента была разбросана по&nbsp;каналам</p><p class="pain-d">Искать можно было только внутри одного канала, прошлую переписку листали вручную</p></li>
+    <li><p class="pain-t">При&nbsp;передаче в&nbsp;другой отдел терялся контекст</p><p class="pain-d">Клиента просили написать вопрос заново в&nbsp;другой чат</p></li>
+  </ol>
+  <div class="goal">
+    <h3>Как&nbsp;поймём, что&nbsp;получилось</h3>
+    <p class="goal-f">Расходы на&nbsp;поддержку = обращения × <b>время оператора на&nbsp;обращение</b></p>
+    <p>Дизайн влияет на&nbsp;второй множитель: сколько времени оператор тратит на&nbsp;очередь, поиск истории и&nbsp;передачу в&nbsp;другой отдел.</p>
+    <ul class="rs">
+      <li><b>Гипотеза</b><p>Если новый вопрос клиента будет подниматься в&nbsp;очереди, а&nbsp;история находиться одним запросом, то&nbsp;оператор потратит на&nbsp;обращение меньше времени и&nbsp;реже опоздает с&nbsp;первым ответом.</p></li>
+      <li><b>UX<span class="en">Task success · Error rate</span></b><p>На&nbsp;тесте оператор находит прошлую переписку клиента одним запросом и&nbsp;из&nbsp;выдачи переходит в&nbsp;нужный чат, где&nbsp;до&nbsp;ответа видит статус и&nbsp;ответственного.</p></li>
+      <li><b>Продукт<span class="en">SLA breach rate · First response time</span></b><p>Обращений с&nbsp;первым ответом позже норматива меньше, среднее время первого ответа короче.</p></li>
+      <li><b>Бизнес<span class="en">Cost per contact</span></b><p>Рабочее время оператора на&nbsp;одно обращение ниже, чем&nbsp;в&nbsp;тех&nbsp;же&nbsp;отделах до&nbsp;релиза. Считаем на&nbsp;одно обращение: самих обращений в&nbsp;чат за&nbsp;эти годы стало больше.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-toc="Пользователи" id="users">
+  <div class="sh"><h2>Для&nbsp;кого и&nbsp;как&nbsp;изучали</h2></div>
+  <div class="stk-g">
+    <figure class="stk y" data-cur><p>Веду несколько обращений → хочу видеть, кто&nbsp;ждёт ответа, чтобы&nbsp;никто не&nbsp;ждал дольше норматива</p><figcaption class="au"><b>Оператор первой линии</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk b"><p>Клиент ссылается на&nbsp;прошлый разговор → хочу сразу его&nbsp;найти, чтобы&nbsp;не&nbsp;переспрашивать</p><figcaption class="au"><b>Оператор</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk g"><p>Вопрос не&nbsp;к&nbsp;моему отделу → хочу передать его&nbsp;с&nbsp;контекстом, чтобы&nbsp;клиент не&nbsp;повторял всё&nbsp;заново</p><figcaption class="au"><b>Менеджер продукта</b>&nbsp;· JTBD</figcaption></figure>
+  </div>
+  <ul class="rs">
+    <li><b>Наблюдение, 8&nbsp;операторов и&nbsp;2&nbsp;менеджера</b><p>Прошлую переписку искали по&nbsp;каналам вручную, а&nbsp;списки «кому ответить» вели в&nbsp;заметках.</p></li>
+    <li><b>Выгрузка, около 600&nbsp;обращений</b><p>В&nbsp;14% первый ответ опоздал, часто после статуса «Ответ предоставлен». В&nbsp;переданных обращениях клиенты повторяли вопрос.</p></li>
+    <li><b>Разбор сценариев, 4&nbsp;руководителя групп</b><p>Причину передачи сделали обязательной. Единую сортировку не&nbsp;выбрали: у&nbsp;отделов разные приоритеты.</p></li>
+    <li><b>Тест прототипа поиска, 7&nbsp;операторов</b><p>Нужную переписку нашли все, но&nbsp;трое начали отвечать прямо из&nbsp;выдачи, не&nbsp;видя, чьё&nbsp;это&nbsp;обращение.</p></li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Мой вклад" id="role">
+  <div class="sh"><h2>Что&nbsp;решал я</h2></div>
+  <ul class="contrib">
+    <li><b>Очередь без&nbsp;забытых клиентов.</b> Связал статус «Ответ предоставлен» с&nbsp;последним сообщением и&nbsp;дал&nbsp;оператору выбрать сортировку.</li>
+    <li><b>История клиента одним запросом.</b> Спроектировал глобальный поиск с&nbsp;фильтрами-чипами, а&nbsp;после теста сделал выдачу только для&nbsp;чтения.</li>
+    <li><b>Передача без&nbsp;повторного вопроса.</b> Обращение уходит в&nbsp;другой отдел с&nbsp;причиной и&nbsp;файлами, и&nbsp;это&nbsp;видят оператор и&nbsp;клиент.</li>
+    <li><b>Панель о клиенте не тронул.</b> Два&nbsp;исследования за&nbsp;четыре года показали, что&nbsp;операторам с&nbsp;ней&nbsp;удобно, и&nbsp;я&nbsp;сохранил её&nbsp;структуру.</li>
+  </ul>
+</section>
+
+<section class="sec ch" data-toc="Решения" id="steps">
+  <div class="sh"><h2>Как&nbsp;я&nbsp;решал каждую задачу</h2></div>
+  <article class="dec" id="queue">
+    <h3>Очередь показывает, кто ждёт ответа</h3>
+    <p>Кнопка «Ответ предоставлен» активна, только если последним написал оператор. После неё&nbsp;обращение уходит в&nbsp;«Отвеченные» с&nbsp;таймером до&nbsp;закрытия. Если клиент пишет снова, обращение возвращается из&nbsp;«Отвеченных» наверх очереди. Сортировку оператор выбирает сам: по&nbsp;первому или&nbsp;последнему сообщению клиента без&nbsp;ответа, по&nbsp;назначению или&nbsp;поступлению. Обращения, у&nbsp;которых подходит срок ответа, подсвечиваются.</p>
+    <figure class="nda bleed"><img src="img/op/op-queue.jpg" alt="Размытый макет очереди обращений с замком и подписью NDA" width="1440" height="816" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="dec" id="search">
+    <h3>Поиск, из&nbsp;которого нельзя ответить по&nbsp;ошибке</h3>
+    <p>Раньше искать можно было только внутри одного канала. Новый поиск открывается поверх экрана, запрос собирается из&nbsp;фильтров-чипов: тип, клиент, менеджер, текст, файл, даты. В&nbsp;выдаче видно, откуда переписка: общая поддержка или&nbsp;персональный канал.</p>
+    <p>В&nbsp;черновике из&nbsp;выдачи можно было сразу ответить. На&nbsp;тесте трое из&nbsp;семи операторов так&nbsp;и&nbsp;сделали, не&nbsp;заметив, чьё&nbsp;это&nbsp;обращение. В&nbsp;релизе найденная переписка открывается только для&nbsp;чтения, а&nbsp;ответить можно после перехода в&nbsp;чат, где&nbsp;видны статус и&nbsp;ответственный.</p>
+    <figure class="nda bleed"><img src="img/op/op-search.jpg" alt="Размытый макет глобального поиска обращений с замком и подписью NDA" width="1440" height="816" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="dec" id="handoff">
+    <h3>Передача без&nbsp;повторного вопроса</h3>
+    <p>Кроме общей поддержки, у&nbsp;клиента есть персональные каналы: менеджер, IPO, структурные облигации. Теперь менеджер создаёт обращение в&nbsp;нужный отдел с&nbsp;причиной и&nbsp;файлами, оператор видит в&nbsp;ленте, кто&nbsp;и&nbsp;почему его&nbsp;передал, а&nbsp;клиент получает «Ваше обращение в&nbsp;работе».</p>
+    <figure class="chart bleed">
+    <div class="lanes">
+      <div class="lane"><span class="lane-h lbl">Было</span><ol class="flow was">
+        <li class="nd"><span class="k">Менеджер IPO</span><b>Видит, что&nbsp;вопрос к&nbsp;общей поддержке</b></li>
+        <li class="nd"><span class="k">Менеджер → клиент</span><b>Просит написать туда заново</b></li>
+        <li class="nd"><span class="k">Клиент</span><b>Повторяет вопрос в&nbsp;другом чате</b></li></ol></div>
+      <div class="lane"><span class="lane-h lbl a">Стало</span><ol class="flow">
+        <li class="nd a"><span class="k">Менеджер IPO</span><b>Создаёт обращение: отдел, причина, файлы</b></li>
+        <li class="nd a"><span class="k">Поддержка</span><b>Видит, кто&nbsp;передал и&nbsp;почему, назначает на&nbsp;себя</b></li>
+        <li class="nd a"><span class="k">Клиент</span><b>Видит, кто&nbsp;передал обращение и&nbsp;что&nbsp;оно&nbsp;в&nbsp;работе</b></li></ol></div>
+    </div>
+  </figure>
+    <figure class="nda bleed"><img src="img/op/op-handoff.jpg" alt="Размытый макет переданного обращения в ленте оператора с замком и подписью NDA" width="1440" height="816" loading="lazy" decoding="async"></figure>
+  </article>
+</section>
+
+<section class="sec ch band fin" data-toc="Результат" id="result">
+  <div class="sh"><h2>Четыре года итераций: ответ за&nbsp;45&nbsp;секунд вместо 3&nbsp;минут</h2></div>
+  <p>Ждущий клиент не&nbsp;теряется в&nbsp;очереди, история находится одним запросом, а&nbsp;переданный вопрос не&nbsp;нужно повторять. 45&nbsp;секунд&nbsp;— итог четырёх лет работы команды над&nbsp;Assist и&nbsp;клиентским чатом: за&nbsp;это время вышло много функций и&nbsp;проверенных гипотез, одним редизайном такое не&nbsp;объяснить. Интерфейс оператора&nbsp;— одна из&nbsp;частей, вместе с&nbsp;ним менялись бот, распределение обращений и&nbsp;графики смен. Вместе они позволили сокращать время ответа, хотя обращений в&nbsp;чат становилось больше (см.&nbsp;<a href="/chat">кейс чата</a>).</p>
+  <ol class="eff-r" id="eff">
+    <li><p class="eff-v">−8%</p><div><p>Себестоимость обработки обращения: рабочее время операторов на&nbsp;одно обращение. Полгода до&nbsp;первого релиза очереди и&nbsp;полгода после последнего релиза передачи, те&nbsp;же&nbsp;отделы. При&nbsp;том&nbsp;же&nbsp;штате освободившееся время ушло на&nbsp;растущий поток из&nbsp;чата.</p><p class="en">Cost per contact</p></div></li>
+    <li><p class="eff-v">45&nbsp;с</p><div><p>Среднее время первого ответа оператора после назначения обращения, без&nbsp;ответов бота: около 3&nbsp;минут в&nbsp;2023&nbsp;году, около 45&nbsp;секунд в&nbsp;2026&nbsp;году. Итог четырёх лет работы команды над&nbsp;Assist и&nbsp;клиентским чатом, с&nbsp;2022&nbsp;года.</p><p class="en">First response time</p></div></li>
+    <li><p class="eff-v">14% → 10%</p><div><p>Обращений в&nbsp;общую поддержку с&nbsp;первым ответом позже норматива. Месяц до&nbsp;и&nbsp;после новых правил очереди.</p><p class="en">SLA breach rate</p></div></li>
+    <li><p class="eff-v">−12%</p><div><p>Активное время на&nbsp;обращения, где&nbsp;оператор открывал поиск. Два&nbsp;месяца до&nbsp;и&nbsp;после релиза. До&nbsp;релиза поиск работал в&nbsp;одном канале, после&nbsp;— во&nbsp;всех, так&nbsp;что&nbsp;выборки не&nbsp;совпадают и&nbsp;оценка ориентировочная.</p><p class="en">Handle time</p></div></li>
+  </ol>
+  <details class="more eff-more"><summary>Как&nbsp;считали</summary><div class="more-b"><div>
+    <p>Сравнивал одинаковые периоды и&nbsp;одни и&nbsp;те&nbsp;же&nbsp;отделы. Поток обращений зависит от&nbsp;рынка, поэтому волатильные дни&nbsp;смотрел отдельно. Активное время и&nbsp;открытие поиска разметили событиями в&nbsp;Assist до&nbsp;релиза.</p>
+    <p>Одновременно менялись бот&nbsp;и&nbsp;распределение обращений, поэтому вклад интерфейса&nbsp;— приблизительная оценка.</p>
+  </div></div></details>
+</section>
+
+</div>
+</div>
+
+<a class="next wrap" href="/ds">
+  <span class="nx-t"><span class="lbl">Следующий кейс</span>
+  <h2>Одна дизайн-система на&nbsp;11 брендов и&nbsp;линеек, две темы и&nbsp;две платформы</h2>
+  <span class="nx-go">Открыть кейс<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  <span class="nx-p cv-ds" style="--cvbg:var(--s1)"><img src="img/v13/ds-cover-next.webp" alt="" width="1200" height="804" loading="lazy" decoding="async"></span>
+</a>
+</main>
+<footer class="ftr"><div class="wrap">
+  <p class="t-foot ftr-note">Макеты под&nbsp;NDA, показаны размытыми.</p>
+  <p class="t-foot">© 2026 Портфолио</p>
+  <a class="t-foot ftr-up" href="#top">Наверх ↑</a>
+</div></footer>
+<script src="assets/site.js?v=27"></script>
+<script src="assets/v13-compact.js"></script>
+<script src="assets/v13-slider.js" defer></script>
+</body>
+</html>

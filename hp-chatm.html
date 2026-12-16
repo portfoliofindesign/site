@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="icon" href="img/fav/me-32.png" type="image/png" sizes="32x32"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клиентский чат «Финама» в приложении (прототип)</title>
+<style>
+/* Built 1:1 from Figma «Клиентская сторона чата»: geometry from the frames, colours from the Finam variables (Light / Dark),
+   states and timings from the components and prototype links (Send / Voice Recording / Icon Button / Icon target / Like / iOS Items / call buttons). */
+@font-face{font-family:I;src:url(fonts/Inter319-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:I;src:url(fonts/Inter319-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:I;src:url(fonts/Inter319-SemiBold.woff2) format("woff2");font-weight:600}
+:root{--bg:#F2F2F7;--bg2:#FAFAFC;--bgd:#FFFFFF;--elev:#FFFFFF;--oper:#FFFFFF;--client:#DFDFE8;--tx:#1A1A1F;--tx2:#6F6F7C;--tx3:#A4A4B2;--ic2:#6F6F7C;--ic3:#A4A4B2;
+  --brand:#FFC759;--brandh:#FFBA30;--brandp:#F9A605;--brandic:#F9A605;--brandtx:#E08F05;--border:#EBEBF2;--select:#D3D3DE;--green:#26C69A;
+  --o8:rgba(192,192,204,.08);--o16:rgba(192,192,204,.16);--o24:rgba(192,192,204,.24);--o32:rgba(192,192,204,.32);--o56:rgba(192,192,204,.56);--o72:rgba(192,192,204,.72);
+  --tg8:rgba(192,189,201,.08);--tg32:rgba(192,192,204,.16);
+  --overlay:rgba(0,0,0,.32);--glass:rgba(255,255,255,.8);--sh1:rgba(57,57,66,.16);--sh2:rgba(57,57,66,.12);--sh3:rgba(57,57,66,.12);--sh5:rgba(57,57,66,.2);--shx:rgba(57,57,66,.03);
+  --home:#151519;--neg:#FA5255;--negh:#E84144;--negp:#A23439;--mute:#BD393D;--inv:#373740;--invic:#EBEBF2;--dis:#C0C0CC;color-scheme:light}
+html.dk{--bg:#1A1A1F;--bg2:#202027;--bgd:#27272F;--elev:#2F2F37;--oper:#2F2F37;--client:#4F4F59;--tx:#EBEBF2;--tx2:#A4A4B2;--tx3:#6F6F7C;--ic2:#A4A4B2;--ic3:#6F6F7C;
+  --brand:#FFBA30;--brandh:#F9A605;--brandp:#E08F05;--brandtx:#F9A605;--border:#373740;--select:#4F4F59;--green:#22D4A3;
+  --o8:rgba(79,79,89,.08);--o16:rgba(79,79,89,.16);--o24:rgba(79,79,89,.24);--o32:rgba(79,79,89,.32);--o56:rgba(79,79,89,.56);--o72:rgba(79,79,89,.72);
+  --tg8:rgba(79,79,89,.08);--tg32:rgba(79,79,89,.16);
+  --overlay:rgba(0,0,0,.48);--glass:rgba(39,39,47,.8);--sh1:rgba(0,0,0,.32);--sh2:rgba(0,0,0,.24);--sh3:rgba(0,0,0,.24);--sh5:rgba(0,0,0,.4);--shx:rgba(0,0,0,.06);
+  --home:#FAFAFC;--neg:#E84144;--negh:#FA5255;--negp:#A23439;--mute:#BD393D;--inv:#EBEBF2;--invic:#1A1A1F;--dis:#4F4F59;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:400 16px/24px I,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.008em;color:var(--tx);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;display:block;-webkit-touch-callout:none}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brandic);outline-offset:2px}
+img{display:block;-webkit-user-drag:none}
+.ic{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;flex:none}
+#ph{position:absolute;left:0;top:0;width:375px;height:812px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+.th-l{display:block}.th-d{display:none}html.dk .th-l{display:none}html.dk .th-d{display:block}
+.scr{position:absolute;inset:0;background:var(--bg);transition:transform .2s ease-out}
+.home{position:absolute;left:120px;bottom:8px;width:135px;height:5px;border-radius:100px;background:var(--home);z-index:40;pointer-events:none}
+/* Icon Button Large Secondary (40, circle): hover opacity/base/8, pressed opacity/base/16 — drawn over the navbar icons */
+.ib{position:absolute;z-index:8;width:40px;height:40px;border-radius:50%;transition:background .15s}
+.ib:active{background:var(--o16);transition:none}
+@media (hover:hover){.ib:hover{background:var(--o8)}.ib:active{background:var(--o16)}}
+/* ---------- list (Figma 51754:42122) ---------- */
+#list .nav{position:absolute;left:0;top:0;width:375px;height:100px}
+#list .tab{position:absolute;left:0;bottom:0;width:375px;height:84px}
+.rows{position:absolute;left:0;top:100px;width:375px}
+.row{position:relative;display:block;width:375px;height:72px;text-align:left;transition:background .2s}
+button.row:active{background:var(--o16);transition:none}
+@media (hover:hover){button.row:hover{background:var(--o8)}button.row:active{background:var(--o16)}}
+.row>img{position:absolute;left:15px;top:11px;width:50px;height:50px}
+.row b{position:absolute;left:76px;top:15px;width:251px;font-weight:600;font-size:14px;line-height:20px;letter-spacing:-.006em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row s{position:absolute;left:76px;top:37px;width:259px;display:flex;gap:4px;text-decoration:none;align-items:center;color:var(--tx2);font-size:12px;line-height:20px;letter-spacing:0;white-space:nowrap;overflow:hidden}
+.row s span{overflow:hidden;text-overflow:ellipsis}
+.row s .ic{width:20px;height:20px;--m:url(img/chat/hp/i-fwd.png);color:var(--ic2)}
+.row time{position:absolute;right:16px;top:17px;font-size:11px;line-height:16px;color:var(--tx2);letter-spacing:0}
+.row em{position:absolute;right:16px;top:41px;min-width:16px;height:16px;border-radius:8px;background:var(--brand);color:#000;font:500 12px/16px I,sans-serif;text-align:center;font-style:normal;letter-spacing:0}
+.row:after{content:"";position:absolute;left:76px;right:0;bottom:0;border-bottom:.5px solid var(--border)}
+/* ---------- chat (Figma 240:185125) ---------- */
+#chat{transform:translateX(100%)}#ph.in #chat{transform:none}#ph.in #list{transform:translateX(-30%)}
+#chat .nav{position:absolute;left:0;top:0;width:375px;height:100px;z-index:5}
+.feed{position:absolute;left:0;top:100px;width:375px;bottom:94px;overflow-y:auto;overflow-x:hidden;padding:16px 0;scrollbar-width:none;display:flex;flex-direction:column;transition:bottom .25s cubic-bezier(.16,1,.3,1)}
+.feed::-webkit-scrollbar{display:none}
+.feed>*{flex:none}.feed>:first-child{margin-top:auto}
+.grp{display:flex;flex-direction:column;gap:2px}.grp+.grp{margin-top:16px}
+.cl{align-items:flex-end;padding-right:16px}
+.op{position:relative;align-items:flex-start;padding-left:50px}
+.op>.av{position:absolute;left:11px;bottom:-1px;width:32px;height:32px;transition:bottom .3s ease-out}
+.op.liked-last>.av{bottom:13px}
+.b{position:relative;max-width:285px;border-radius:16px 16px 16px 4px;background:var(--oper);padding:8px 10px 10px;transition:margin-bottom .3s ease-out}
+.cl .b{max-width:313px;border-radius:16px 16px 4px 16px;background:var(--client);padding:10px}
+#hi{cursor:pointer}
+.b .nm{display:block;font-weight:500;font-size:12px;line-height:16px;letter-spacing:0;color:var(--green);margin-bottom:6px}
+.em{display:inline-block;width:16px;height:16px;vertical-align:-2px}
+.b .sp{display:inline-block;width:42px;height:1px}.cl .b .sp{width:58px}
+.b .tm{position:absolute;right:10px;bottom:10px;height:24px;display:flex;align-items:center;gap:2px;padding-left:8px;font-size:11px;line-height:16px;letter-spacing:-.005em;color:var(--tx2);font-variant-numeric:tabular-nums}
+.tm .ic{width:16px;height:16px;--m:url(img/chat/hp/i-tick.svg)}
+.q{display:flex;gap:8px;margin:0 0 6px}
+.q:before{content:"";width:2px;border-radius:2px;background:var(--brandic);flex:none}
+.q div{padding:2px 0}.q i{display:block;font-style:normal;font-weight:500;font-size:12px;line-height:16px;letter-spacing:0;color:var(--brandtx)}
+.q span{display:block;font-size:14px;line-height:20px;letter-spacing:-.006em}
+/* Like badge (set 54348:17797): 28×20 pill under the bubble's bottom-left, 8 in, overlaps 8, hangs 12; group gap becomes 16 */
+.b.liked{margin-bottom:14px}
+.re{position:absolute;left:8px;bottom:-12px;width:28px;height:20px;border-radius:1000px;background:var(--bgd);box-shadow:inset 0 0 0 1px var(--border),0 20px 40px var(--sh3),0 5px 10px var(--sh3);display:grid;place-items:center}
+.re img{width:16px;height:16px;animation:likeIn .3s ease-out both}
+@keyframes likeIn{from{opacity:0;transform:scale(.125)}}
+.re.out{transition:opacity .2s;opacity:0}
+.typing{color:var(--tx2);display:flex;align-items:center;gap:8px}
+.typing i{display:flex;gap:3px}.typing i b{width:6px;height:6px;border-radius:50%;background:var(--ic3);animation:dot 1.2s infinite}
+.typing i b:nth-child(2){animation-delay:.2s}.typing i b:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{background:var(--ic3)}30%{background:var(--ic2)}}
+.imgm{padding:4px;display:grid;gap:4px;grid-template-columns:repeat(2,1fr);width:228px;border-radius:16px 16px 4px 16px}
+.imgm.one{grid-template-columns:1fr;width:200px}
+.imgm .ai{display:block}.imgm .ai img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.imgm .tm{bottom:10px;right:10px;padding:0 6px;border-radius:8px;height:20px;background:rgba(0,0,0,.48);color:#fff}
+.up{position:absolute;inset:4px;display:grid;place-items:center;border-radius:12px;background:rgba(0,0,0,.24)}
+.up b{width:32px;height:32px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vmsg{display:flex;align-items:center;gap:10px;width:236px}
+.vmsg .pl{width:36px;height:36px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
+.vmsg .pl:after{content:"";border-left:11px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vmsg .wv{display:flex;align-items:center;gap:2px;height:24px}.vmsg .wv i{width:2px;border-radius:1px;background:var(--tx2)}
+.vmsg .du{font-size:11px;line-height:16px;color:var(--tx2);margin-left:2px}
+.new{animation:in .32s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+/* rating card */
+.rate{width:260px;margin:16px 0 0 46px;background:var(--bgd);border:1px solid var(--border);border-radius:12px;padding:15px;box-shadow:0 8px 24px var(--sh3),0 2px 6px var(--shx)}
+.rate h3{text-align:center;font-weight:600;font-size:18px;line-height:24px;letter-spacing:-.01em}
+.stars{display:flex;gap:2px;margin-top:12px}
+.stars button{width:44px;height:44px;display:grid;place-items:center}
+.stars .ic{width:44px;height:44px;--m:url(img/chat/hp/i-star.svg);color:var(--ic3);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.stars .on .ic{--m:url(img/chat/hp/i-star-f.svg);color:var(--brandic)}
+.stars button:active .ic{transform:scale(.9);transition-duration:.1s}
+/* Button S Secondary: 40 high, r8, label 14; default o24 → hover o32 → pressed o56; disabled o16 + label #C0C0CC */
+.rbtn{width:228px;height:40px;margin-top:16px;border-radius:8px;background:var(--o24);font-weight:500;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--tx);display:flex;align-items:center;justify-content:center;transition:background .15s}
+@media (hover:hover){.rbtn:not(:disabled):hover{background:var(--o32)}}
+.rbtn:not(:disabled):active{background:var(--o56);transition:none}
+.rbtn:disabled{background:var(--o16);color:var(--dis);cursor:default}
+.rbtn.busy{background:var(--o24)!important;color:var(--tx3)!important}
+.dots{display:flex;gap:4px;align-items:center}.dots b{width:5px;height:5px;border-radius:50%;background:currentColor;animation:dot2 .75s infinite}.dots b:nth-child(2){animation-delay:.15s}.dots b:nth-child(3){animation-delay:.3s}
+@keyframes dot2{0%,60%,100%{opacity:.35;transform:scale(.75)}30%{opacity:1;transform:none}}
+.rstars{display:flex}.rstars .ic{width:24px;height:24px;--m:url(img/chat/hp/i-star-s.svg);color:var(--tx)}.rstars .ic.o{--m:url(img/chat/hp/i-star.svg);color:var(--tx3)}
+/* ---------- composer (Figma «Chat / Input message» 54512:51161) ---------- */
+.cmp{position:absolute;left:0;bottom:34px;width:375px;padding:12px;background:var(--bg);z-index:7}
+.rp{display:flex;align-items:center;height:36px;margin-bottom:12px}
+.rp[hidden],.att[hidden]{display:none}
+.rp .ic.r{width:24px;height:24px;margin:0 6px;--m:url(img/chat/hp/i-reply.svg);color:var(--brandic)}
+.rp:before{content:"";order:1;width:2px;height:32px;border-radius:2px;background:var(--brandic);margin-left:8px}
+.rp div{order:2;flex:1;padding-left:8px;min-width:0}
+.rp div i{display:block;font-style:normal;font-weight:500;font-size:12px;line-height:16px;letter-spacing:0;color:var(--brandtx)}
+.rp div span{display:block;font-size:14px;line-height:20px;letter-spacing:-.006em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp button{order:3;width:32px;height:32px;margin-right:-4px;border-radius:50%;display:grid;place-items:center;transition:background .15s}.rp button:active{background:var(--o16);transition:none}@media (hover:hover){.rp button:hover{background:var(--o8)}}.rp button .ic{width:24px;height:24px;--m:url(img/chat/hp/i-x.svg);color:var(--ic3)}
+/* PreviewFile 104 (r20, padding 4, image 96 r16): hover 2px border/base/select, pressed 2px icon/brand */
+.att{display:flex;gap:0;margin:-4px 0 8px -4px;overflow-x:auto;scrollbar-width:none}
+.att>div{position:relative;width:104px;height:104px;padding:4px;flex:none;border-radius:20px;animation:attIn .383s cubic-bezier(.25,.1,.25,1) both;transition:box-shadow .15s}
+@keyframes attIn{from{opacity:0;transform:scale(.6)}}
+@media (hover:hover){.att>div:hover{box-shadow:inset 0 0 0 2px var(--select)}}
+.att>div:active{box-shadow:inset 0 0 0 2px var(--brandic)}
+.att>div>img{width:96px;height:96px;border-radius:16px;object-fit:cover;outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
+html.dk .att>div>img{outline-color:rgba(255,255,255,.1)}
+.att button{position:absolute;right:6px;top:6px;width:28px;height:28px}
+.att button img{width:28px;height:28px;filter:drop-shadow(0 0 1px rgba(0,0,0,.25))}
+.bar{display:flex;align-items:center;gap:8px;height:36px;transition:gap .05s linear}
+.fld{position:relative;flex:1;min-width:0;height:36px;border-radius:20px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--border);display:flex;align-items:center}
+.fld .plus{width:24px;height:24px;margin:0 14px 0 6px;color:var(--ic3);transition:color .372s,opacity .05s linear}
+.fld .plus:active{color:var(--ic2);transition:color .05s ease-out}
+.fld .plus .ic{width:24px;height:24px;--m:url(img/chat/hp/i-plus.svg)}
+.fld input{flex:1;min-width:0;height:24px;border:0;outline:0;background:none;font:inherit;letter-spacing:inherit;color:var(--tx);caret-color:var(--brandic);padding-right:10px;user-select:text;-webkit-user-select:text;transition:opacity .05s linear}
+.fld input::placeholder{color:var(--tx3)}
+/* Voice state: red 8px dot blinking (850ms), «0:00» 16px, hint «‹ Влево — отмена» 12px at the right */
+.rec{position:absolute;inset:0;display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .05s linear}
+.rec .bl{width:24px;height:24px;margin-left:6px;display:grid;place-items:center}
+.rec .bl i{width:8px;height:8px;border-radius:50%;background:var(--neg);animation:blink .85s infinite}
+@keyframes blink{0%{opacity:1}53%{opacity:.32}71%{opacity:0}100%{opacity:1}}
+.rec .rt{margin-left:14px;font-size:16px;line-height:24px;font-variant-numeric:tabular-nums;color:var(--tx)}
+.rec .rh{margin-left:auto;margin-right:12px;display:flex;align-items:center;gap:4px;font-size:12px;line-height:24px;letter-spacing:0;color:var(--tx);white-space:nowrap;transition:opacity .15s,transform .15s}
+.rec .rh .ic{width:14px;height:14px;--m:url(img/chat/hp/i-back.svg)}
+.ld{position:absolute;left:44px;top:6px;height:24px;display:flex;align-items:center;color:var(--ic3);opacity:0;pointer-events:none;transition:opacity .06s}
+.cmp.voice .bar{gap:20px}
+.cmp.voice .plus,.cmp.voice input{opacity:0;pointer-events:none}
+.cmp.voice .rec{opacity:1}
+.cmp.load .plus,.cmp.load input{opacity:0}
+.cmp.load .ld{opacity:1}
+/* Send / Voice Recording button: 36 circle, mic ↔ send 50%→100% 200ms (.16,1,.3,1); pressed 90% #F9A605 250ms; recording grows to 60, icon 28 */
+.go{position:relative;width:36px;height:36px;flex:none;border-radius:50%;touch-action:none;transition:width .06s,opacity .06s,margin .06s}
+.fld{transition:flex-basis .31s cubic-bezier(.16,1,.3,1)}
+.cmp.drag .fld{transition:none}.cmp.del .fld{transition:flex-basis .15s ease-out}
+.go .c{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--brand);transition:transform .25s cubic-bezier(.16,1,.3,1),background .25s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.go:hover .c{background:var(--brandh)}}
+.go.prs .c{background:var(--brandp);transform:scale(.9)}
+.go .halo{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--brand);opacity:0;transform:scale(1);transition:opacity .2s}
+.go .ic{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;color:#000;transition:transform .2s cubic-bezier(.16,1,.3,1),opacity .2s cubic-bezier(.16,1,.3,1)}
+.go .mic{--m:url(img/chat/hp/i-mic.svg)}.go .snd{--m:url(img/chat/hp/i-send.svg);transform:scale(.5);opacity:0}
+.go.on .snd{transform:none;opacity:1}.go.on .mic{transform:scale(.5);opacity:0}
+.cmp.voice .go .c{transform:scale(1.6667);background:var(--brandp);transition:transform .05s linear,background .05s linear}
+.cmp.voice .go .mic{transform:scale(1.4);transition-duration:.05s}
+.cmp.voice .go .halo{opacity:.28}
+.cmp.back .go .c,.cmp.back .go .mic{transition-duration:.31s}
+.cmp.load .go{width:0;margin-left:-8px;opacity:0}
+/* ---------- context menu: overlay #00000052 + blur 20 (Dark #0000007A); reactions 104×52 8px above; iOS menu 250 8px below ---------- */
+.ov{position:absolute;inset:0;z-index:20;visibility:hidden;pointer-events:none;transition:visibility 0s .3s}
+.ov.on{visibility:visible;pointer-events:auto;transition:none}
+.ov .dim{position:absolute;inset:0;background:var(--overlay);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;transition:opacity .25s ease;will-change:opacity}
+.ov.on .dim{opacity:1}
+.ov .clone{position:absolute;opacity:0;transition:opacity .2s;background:#EAEAF0}html.dk .ov .clone{background:#232328}
+.ov.on .clone{opacity:1;transition:none}
+.rx{position:absolute;height:52px;width:52px;display:flex;gap:8px;padding:6px 8px;border-radius:1000px;background:var(--elev);box-shadow:0 7px 15px var(--shx),0 2px 6px var(--shx);overflow:hidden;opacity:0;transition:width .12s ease-out,opacity .12s ease-out}
+.ov.on .rx{width:104px;opacity:1}
+.rx button{width:40px;height:40px;flex:none;display:grid;place-items:center;opacity:0;transform:scale(.45);transition:opacity .08s ease-out,transform .12s ease-out}
+.ov.on .rx button{opacity:1;transform:none}.ov.on .rx button+button{transition-delay:.04s}
+.rx button i{width:36px;height:36px;border-radius:48px;display:grid;place-items:center;transition:background .15s}
+@media (hover:hover){.rx button:hover i{background:var(--tg8)}}
+.rx button:active i,.rx button.sel i{background:var(--tg32)}
+.rx img{width:24px;height:24px}
+.mn{position:absolute;width:250px;border-radius:12px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);box-shadow:0 8px 60px var(--sh5);opacity:0;transform:scale(.9025);transform-origin:0 0;transition:opacity .2s ease,transform .25s cubic-bezier(.17,1.01,.34,1.22)}
+.ov.on .mn{opacity:1;transform:none}
+.mn button{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;padding:11px 16px;text-align:left;font-size:17px;line-height:24px;letter-spacing:-.02em}
+.mn button+button:before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid var(--select)}
+.mn button:active{background:var(--o72)}
+.mn button:active:before,.mn button:active+button:before{opacity:0}
+.mn .ic{width:22px;height:22px;color:var(--tx)}
+/* ---------- call menu (Figma 137:43021 «iOS / Actions») ---------- */
+.cm{position:absolute;inset:0;z-index:22;visibility:hidden;pointer-events:none;transition:visibility 0s .25s}
+.cm.on{visibility:visible;pointer-events:auto;transition:none}
+.cm .box{position:absolute;right:8px;top:86px;width:250px;border-radius:12px;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);box-shadow:0 8px 60px var(--sh5);transform-origin:100% 0;opacity:0;transform:scale(.9025);transition:opacity .2s ease,transform .25s cubic-bezier(.17,1.01,.34,1.22)}
+.cm.on .box{opacity:1;transform:none}
+.cm .box button{position:relative;display:block;width:250px}.cm .box img{width:250px}
+.cm .box button:active{background:var(--o72)}
+/* ---------- call (Figma 136:55747 / 217:47310) ---------- */
+#call{z-index:30;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#ph.call #call{transform:none}
+#call .st{position:absolute;left:0;top:0;width:375px;height:44px}
+.cst{position:absolute;left:0;top:55px;width:375px;text-align:center;color:var(--tx2);font-size:17px;line-height:24px;letter-spacing:-.01em;display:flex;justify-content:center;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.cst .dots{color:var(--tx2);gap:6px}.cst .dots b{width:6px;height:6px}
+.clogo{position:absolute;left:156px;top:153px;width:64px;height:64px;transition:opacity .2s}
+.cword{position:absolute;left:144px;top:219px;width:88px;height:20px;transition:opacity .2s}
+.num{position:absolute;left:40px;top:180px;width:296px;height:32px;text-align:center;font-size:28px;line-height:32px;letter-spacing:.02em;opacity:0;transition:opacity .2s}
+/* call buttons 72 circle: off opacity/base/32 → hover 56 → pressed 72; Speaker on = bg/inverse/active, Mute on = bg/negative/active; end call #FA5255 → #E84144 → #A23439 */
+.cb{position:absolute;width:72px;text-align:center;font-size:12px;line-height:16px;color:var(--tx2)}
+.cb .o{position:relative;display:block;width:72px;height:72px;margin-bottom:8px;border-radius:50%;background:var(--o32);color:var(--tx);transition:background .15s,color .15s}
+.cb .o .ic{position:absolute;inset:0;width:72px;height:72px;-webkit-mask-size:72px;mask-size:72px}
+@media (hover:hover){.cb:hover .o{background:var(--o56)}}
+.cb:active .o{background:var(--o72);transition:none}
+#spk.on .o{background:var(--inv);color:var(--invic)}
+#mut.on .o{background:var(--mute);color:#fff}
+.keys{position:absolute;left:48px;top:314px;width:280px;display:grid;grid-template-columns:repeat(3,72px);column-gap:32px;row-gap:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.keys button{width:72px;height:72px;border-radius:50%;background:var(--o32);font-size:28px;line-height:32px;color:var(--tx);transition:background .15s}
+@media (hover:hover){.keys button:hover{background:var(--o56)}}
+.keys button:active{background:var(--o72);transition:none}
+#call.kp .keys{opacity:1;pointer-events:auto}#call.kp .num{opacity:1}#call.kp .clogo,#call.kp .cword,#call.kp .row3{opacity:0;pointer-events:none}
+.row3{transition:opacity .383s cubic-bezier(.25,.1,.25,1)}
+.clogo,.cword,.num,.keys,.hidek{transition:opacity .383s cubic-bezier(.25,.1,.25,1)!important}
+#call.kp .clogo,#call.kp .cword,#call.kp .num,#call.kp .keys,#call.kp .hidek,#call.kp .row3{transition:none!important}
+.hidek{position:absolute;left:256px;top:682px;width:72px;height:72px;font-size:15px;line-height:20px;color:var(--tx2);opacity:0;pointer-events:none;transition:opacity .2s,color .15s}
+@media (hover:hover){.hidek:hover{color:var(--inv)}}
+.hidek:active{color:var(--tx)}
+#call.kp .hidek{opacity:1;pointer-events:auto}
+.endc{position:absolute;left:152px;top:682px;width:72px;height:72px;border-radius:50%;background:var(--neg);color:#fff;transition:background .15s}
+@media (hover:hover){.endc:hover{background:var(--negh)}}
+.endc:active{background:var(--negp);transition:none}
+.endc .ic{width:72px;height:72px;--m:url(img/chat/hp/m-end.png)}
+/* snackbar 44 */
+.snack{position:absolute;left:23px;width:329px;bottom:118px;z-index:25;min-height:44px;background:var(--home);color:var(--bg2);border-radius:12px;padding:12px 16px 12px 12px;display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;opacity:0;transform:translateY(8px);transition:opacity .2s ease-out,transform .3s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.snack .si{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font:600 12px/17px I,sans-serif;font-style:normal;text-align:center}
+.snack.on{opacity:1;transform:none}
+/* misclick hint: the expected target lights up once, the way a Figma prototype shows hotspots */
+.hl{position:absolute;z-index:45;pointer-events:none;background:rgba(249,166,5,.14);box-shadow:inset 0 0 0 2px rgba(249,166,5,.75);opacity:0;animation:hl .9s ease-out forwards}
+@keyframes hl{0%{opacity:0}18%{opacity:1}65%{opacity:1}100%{opacity:0}}
+.again{position:absolute;left:50%;bottom:120px;translate:-50% 0;z-index:26;border-radius:8px;height:40px;padding:0 16px;background:var(--home);color:var(--bg2);font-weight:500;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.16,1,.3,1)}
+.again.on{opacity:1;pointer-events:auto}
+.again:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<div id="ph" role="application" aria-label="Прототип клиентского чата «Финама» в приложении">
+
+  <section class="scr" id="list" aria-label="Чаты">
+    <img class="nav th-l" src="img/chat/hp/nav-list-l.svg" alt=""><img class="nav th-d" src="img/chat/hp/nav-list-d.svg" alt="">
+    <button class="ib" id="lphone" type="button" style="left:325px;top:52px" aria-label="Позвонить"></button>
+    <div class="rows">
+      <button class="row" id="toChat" type="button"><img src="img/chat/hp/l-1.png" alt=""><b>Клиентская поддержка 24/7</b><s><i class="ic"></i><span>Анна, у вас есть еще ко мне вопросы?</span></s><time>11:23</time><em>3</em></button>
+      <div class="row"><img src="img/chat/hp/l-2.png" alt=""><b>Предложения</b><s><span>Новый фонд от Финам.</span></s><time>15:22</time><em>3</em></div>
+      <div class="row"><img src="img/chat/hp/l-3.png" alt=""><b>Структурные облигации</b><s><span>Добрый день!</span></s><time>15:13</time><em>1</em></div>
+      <div class="row"><img src="img/chat/hp/l-4.png" alt=""><b>IPO</b><s><span>Спасибо большое!</span></s><time>17:56</time></div>
+    </div>
+    <img class="tab th-l" src="img/chat/hp/tab-l.svg" alt=""><img class="tab th-d" src="img/chat/hp/tab-d.svg" alt="">
+  </section>
+
+  <section class="scr" id="chat" aria-label="Клиентская поддержка">
+    <img class="nav th-l" src="img/chat/hp/nav-chat-l.png" alt=""><img class="nav th-d" src="img/chat/hp/nav-chat-d.png" alt="">
+    <button class="ib" id="back" type="button" style="left:-4px;top:52px" aria-label="Назад к чатам"></button>
+    <button class="ib" id="srch" type="button" style="left:273px;top:52px" aria-label="Поиск по чату"></button>
+    <button class="ib" id="cphone" type="button" style="left:325px;top:52px" aria-label="Позвонить"></button>
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="cmp" id="cmp">
+      <div class="rp" id="rp" hidden><i class="ic r"></i><div><i>Ирина</i><span>Добрый день!</span></div><button id="rpx" type="button" aria-label="Не отвечать"><i class="ic"></i></button></div>
+      <div class="att" id="att" hidden></div>
+      <div class="bar"><div class="fld" id="fld"><button class="plus" id="plus" type="button" aria-label="Прикрепить файл"><i class="ic"></i></button><input id="inp" type="text" placeholder="Напишите сообщение" aria-label="Сообщение" autocomplete="off">
+          <div class="rec" aria-hidden="true"><span class="bl"><i></i></span><span class="rt" id="rt">0:00</span><span class="rh" id="rh"><i class="ic"></i>Влево — отмена</span></div>
+          <div class="ld" aria-hidden="true"><span class="dots"><b></b><b></b><b></b></span></div></div>
+        <button class="go" id="go" type="button" aria-label="Удерживайте, чтобы записать голосовое"><i class="halo" id="halo"></i><i class="c"></i><i class="ic mic"></i><i class="ic snd"></i></button></div>
+    </div>
+  </section>
+
+  <div class="ov" id="ov"><div class="dim" id="dim"></div>
+    <div class="rx" id="rx" role="group" aria-label="Реакция"><button type="button" data-r="like" aria-label="Нравится" aria-pressed="false"><i><img src="img/chat/hp/e-like.png" alt=""></i></button><button type="button" data-r="dislike" aria-label="Не нравится" aria-pressed="false"><i><img src="img/chat/hp/e-dislike.png" alt=""></i></button></div>
+    <div class="mn" id="mn" role="menu"><button type="button" role="menuitem" id="mReply">Ответить<i class="ic" style="--m:url(img/chat/hp/i-menu-reply.svg)"></i></button><button type="button" role="menuitem" id="mCopy">Скопировать<i class="ic" style="--m:url(img/chat/hp/i-copy.svg)"></i></button></div></div>
+
+  <div class="cm" id="cm"><div class="box" role="menu">
+    <button type="button" role="menuitem" data-call="net"><img class="th-l" src="img/chat/hp/cm-1-l.svg" alt="Интернет-звонок"><img class="th-d" src="img/chat/hp/cm-1-d.svg" alt="Интернет-звонок"></button>
+    <button type="button" role="menuitem" data-call="voice"><img class="th-l" src="img/chat/hp/cm-4-l.svg" alt="Голосовой трейдинг"><img class="th-d" src="img/chat/hp/cm-4-d.svg" alt="Голосовой трейдинг"></button>
+    <button type="button" role="menuitem" data-call="1945"><img class="th-l" src="img/chat/hp/cm-2-l.svg" alt="*1945"><img class="th-d" src="img/chat/hp/cm-2-d.svg" alt="*1945"></button>
+    <button type="button" role="menuitem" data-call="msk"><img class="th-l" src="img/chat/hp/cm-3-l.svg" alt="+7 (495) 1-346-346"><img class="th-d" src="img/chat/hp/cm-3-d.svg" alt="+7 (495) 1-346-346"></button>
+  </div></div>
+
+  <section class="scr" id="call" aria-label="Звонок">
+    <img class="st th-l" src="img/chat/hp/status-l.png" alt=""><img class="st th-d" src="img/chat/hp/status-d.png" alt="">
+    <div class="cst" id="cst"><span id="cstx">Звонок</span><span class="dots" id="cdots"><b></b><b></b><b></b></span></div>
+    <img class="clogo th-l" src="img/chat/hp/c-logo-l.png" alt=""><img class="clogo th-d" src="img/chat/hp/c-logo-d.png" alt="">
+    <img class="cword th-l" src="img/chat/hp/c-word-l.png" alt="Финам"><img class="cword th-d" src="img/chat/hp/c-word-d.png" alt="Финам">
+    <div class="num" id="num" aria-live="polite"></div>
+    <div class="row3">
+      <button class="cb" id="spk" type="button" style="left:48px;top:430px" aria-pressed="false"><span class="o"><i class="ic" style="--m:url(img/chat/hp/m-speaker.png)"></i></span>Динамик</button>
+      <button class="cb" id="kbd" type="button" style="left:152px;top:430px"><span class="o"><i class="ic" style="--m:url(img/chat/hp/m-keys.png)"></i></span>Клавиши</button>
+      <button class="cb" id="mut" type="button" style="left:256px;top:430px" aria-pressed="false"><span class="o"><i class="ic" style="--m:url(img/chat/hp/m-micro.png)"></i></span>Выкл. звук</button>
+    </div>
+    <div class="keys" id="keys"></div>
+    <button class="hidek" id="hidek" type="button">Скрыть клавиши</button>
+    <button class="endc" id="endc" type="button" aria-label="Завершить звонок"><i class="ic"></i></button>
+  </section>
+
+  <div class="snack" id="snack" role="status"><i class="si" aria-hidden="true">i</i><span></span></div>
+  <button class="again" id="again" type="button">Пройти ещё раз</button>
+  <i class="home"></i>
+</div>
+<script>
+(function(){
+var $=function(s){return document.getElementById(s)};
+var ph=$('ph'),feed=$('feed'),inp=$('inp'),go=$('go'),rp=$('rp'),att=$('att'),ov=$('ov'),cm=$('cm'),snack=$('snack'),again=$('again'),cmp=$('cmp'),fld=$('fld');
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* theme follows the case page (same origin); standalone: ?theme=light */
+function theme(){var t;try{if(parent!==window)t=parent.document.documentElement.getAttribute('data-theme')}catch(e){}
+  if(parent===window)t=new URLSearchParams(location.search).get('theme');document.documentElement.classList.toggle('dk',t!=='light')}
+theme();try{if(parent!==window)new MutationObserver(theme).observe(parent.document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+var S=1;function fit(){S=Math.min(innerWidth/375,innerHeight/812);ph.style.transform='scale('+S+')';ph.style.left=(innerWidth-375*S)/2+'px';ph.style.top=(innerHeight-812*S)/2+'px'}
+fit();addEventListener('resize',fit);
+function attImg(){return '<img class="th-l" src="img/chat/hp/att-l.webp" alt="Скриншот графика"><img class="th-d" src="img/chat/hp/att-d.webp" alt="Скриншот графика">'}
+var TICK='<i class="ic"></i>',IRA='img/chat/hp/av-ira.png';
+var step=0,timers=[],typedByUser=false,reaction=null;
+function later(f,ms){var t=setTimeout(f,RM?Math.min(ms,60):ms);timers.push(t);return t}
+function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+function down(){feed.scrollTo({top:feed.scrollHeight,behavior:RM?'auto':'smooth'})}
+function last(){return feed.lastElementChild}
+function pr(r){var p=ph.getBoundingClientRect();return{x:(r.left-p.left)/S,y:(r.top-p.top)/S,w:r.width/S,h:r.height/S}}
+/* messages: client on the right, operator with avatar on the left; 2px inside a group, 16px between groups */
+function opGroup(anim){var g=el('<div class="grp op'+(anim?' new':'')+'"><img class="av" src="'+IRA+'" alt=""></div>');feed.appendChild(g);return g}
+function opMsg(text,o){o=o||{};var l=last(),g=(l&&l.classList.contains('op')&&!o.newGroup)?l:opGroup(o.anim);
+  var b=el('<div class="b'+(o.anim&&g.children.length>1?' new':'')+'"'+(o.id?' id="'+o.id+'" tabindex="0" role="button" aria-haspopup="menu" aria-label="Сообщение Ирины «Добрый день!». Открыть меню"':'')+'>'+(o.name?'<span class="nm">Ирина</span>':'')+text+'<i class="sp"></i><span class="tm">10:38</span></div>');
+  g.appendChild(b);return b}
+function clMsg(html,o){o=o||{};var l=last(),g=(l&&l.classList.contains('cl'))?l:null;if(!g){g=el('<div class="grp cl"></div>');feed.appendChild(g)}
+  var b=el('<div class="b'+(o.anim?' new':'')+(o.cls?' '+o.cls:'')+'">'+html+(o.noTime?'':'<i class="sp"></i><span class="tm">'+(o.time||'10:38')+TICK+'</span>')+'</div>');g.appendChild(b);return b}
+function build(){feed.innerHTML='';reaction=null;
+  clMsg('Добрый день, Финам');clMsg('Я забыл свой пин-код от банковской карты, што мне делать???<img class="em" src="img/chat/hp/em-rofl.png" alt=""><img class="em" src="img/chat/hp/em-rage.png" alt="">');clMsg('Помогите, пожалуйста!!!');
+  opMsg('Добрый день!',{id:'hi',name:true});opMsg('Мы отправили вам СМС с новым пин-кодом для карты');opMsg('Анна, у вас есть еще ко мне какие-то вопросы?');
+  feed.scrollTop=feed.scrollHeight}
+function toast(t){snack.style.bottom=(cmp.offsetHeight+34+8)+'px';if(!ph.classList.contains('in'))snack.style.bottom='118px';snack.querySelector('span').textContent=t;snack.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){snack.classList.remove('on')},2200)}
+
+/* ---- hint on a misclick: what the scenario expects next lights up once ---- */
+function want(){
+  if(ph.classList.contains('call'))return $('call').classList.contains('kp')?$('hidek'):$('endc');
+  if(cm.classList.contains('on'))return cm.querySelector('button');
+  if(ov.classList.contains('on'))return step===0?$('mReply'):$('rx');
+  if(again.classList.contains('on'))return again;
+  if(!ph.classList.contains('in'))return $('toChat');
+  if(step===0)return $('hi');
+  if(step===1)return inp.value.trim()?go:inp.closest('.fld');
+  if(step===2)return att.children.length?go:$('plus');
+  if(step===3){var r=feed.querySelector('.rate');if(!r)return null;var b=r.querySelector('.rbtn');return b.disabled?r.querySelector('.stars'):b}
+  return null}
+function flash(t){if(!t)return;var r=pr(t.getBoundingClientRect());if(!r.w)return;var h=document.createElement('div');h.className='hl';
+  var cs=getComputedStyle(t),rad=cs.borderRadius;h.style.cssText='left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;border-radius:'+(rad&&rad!=='0px'?rad:'12px');
+  ph.appendChild(h);setTimeout(function(){h.remove()},950)}
+ph.addEventListener('click',function(e){if(e.target.closest('button,input,[role=button],.rate,.att,.dim,.cm,.feed .b'))return;flash(want())});
+feed.addEventListener('click',function(e){var b=e.target.closest('.b');if(b&&b.id!=='hi'&&!ov.classList.contains('on'))flash(want())});
+
+/* ---- list <-> chat ---- */
+$('toChat').addEventListener('click',function(){ph.classList.add('in')});
+$('back').addEventListener('click',function(){ph.classList.remove('in');closeMenu()});
+$('srch').addEventListener('click',function(){toast('Поиск по чату в прототипе не показан')});
+
+/* ---- context menu on Irina's message ---- */
+var src=null;
+function openMenu(m){src=m;var r=pr(m.getBoundingClientRect()),x=r.x,y=r.y,h=r.h,badge=m.classList.contains('liked')?12:0,mh=92;
+  var bottom=y+h+badge+8+mh,safe=812-34-80;if(bottom>safe)y-=bottom-safe;if(y<160)y=160;
+  var c=m.cloneNode(true);c.classList.add('clone');c.removeAttribute('id');c.removeAttribute('tabindex');c.removeAttribute('role');c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+r.w+'px;margin:0';
+  var ri=c.querySelector('.re img');if(ri)ri.style.animation='none';
+  var old=ov.querySelector('.clone');if(old)old.remove();ov.insertBefore(c,$('rx'));
+  $('rx').style.left=(x-4)+'px';$('rx').style.top=(y-60)+'px';$('mn').style.left=(x-4)+'px';$('mn').style.top=(y+h+badge+8)+'px';
+  [].forEach.call($('rx').children,function(b){var s=b.dataset.r===reaction;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)});
+  ov.classList.add('on');inertSync();setTimeout(function(){$('mReply').focus({preventScroll:true})},30)}
+function closeMenu(){var had=ov.contains(document.activeElement);ov.classList.remove('on');inertSync();if(had&&src)src.focus({preventScroll:true})}
+var cmFrom=null;function closeCm(){var had=cm.contains(document.activeElement);cm.classList.remove('on');inertSync();if(had&&cmFrom)cmFrom.focus({preventScroll:true})}
+feed.addEventListener('click',function(e){var m=e.target.closest('#hi');if(m)openMenu(m)});
+feed.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.id==='hi'){e.preventDefault();openMenu(e.target)}});
+$('dim').addEventListener('click',closeMenu);
+/* reaction: same one again removes it, the other one replaces it; the badge pops after the menu closes and the next bubbles move to a 16px gap */
+function setReaction(r){var m=$('hi'),g=m.parentNode,old=m.querySelector('.re');reaction=r;
+  if(old){old.classList.add('out');setTimeout(function(){old.remove()},200)}
+  if(r){m.appendChild(el('<span class="re" aria-label="Ваша реакция: '+(r==='like'?'нравится':'не нравится')+'"><img src="'+'img/chat/hp/e-'+r+'.png" alt=""></span>'));m.classList.add('liked')}
+  else m.classList.remove('liked');
+  g.classList.toggle('liked-last',!!r&&g.lastElementChild===m)}
+$('rx').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var r=b.dataset.r===reaction?null:b.dataset.r;
+  [].forEach.call($('rx').children,function(x){x.classList.toggle('sel',x.dataset.r===r)});
+  later(closeMenu,120);later(function(){setReaction(r)},RM?0:300)});
+$('mCopy').addEventListener('click',function(){closeMenu();later(function(){toast('Текст скопирован')},200)});
+$('mReply').addEventListener('click',function(){closeMenu();rp.hidden=false;sync();inp.focus({preventScroll:true});if(step>0)return;step=1;
+  var t='Спасибо за помощь!',i=0;if(!typedByUser){inp.value='';sync()}
+  (function type(){if(step!==1||typedByUser)return;if(i<=t.length){inp.value=t.slice(0,i++);sync();later(type,55)}})()});
+inp.addEventListener('input',function(){typedByUser=true;sync()});
+$('rpx').addEventListener('click',function(){rp.hidden=true;if(step===1){step=0;if(!typedByUser)inp.value='';typedByUser=false}sync();inp.focus({preventScroll:true})});
+function sync(){var on=inp.value.trim().length>0||att.children.length>0;go.classList.toggle('on',on);go.setAttribute('aria-label',on?'Отправить':'Удерживайте, чтобы записать голосовое');
+  feed.style.bottom=(cmp.offsetHeight+34)+'px'}
+
+/* ---- attachments: 104 previews, up to 4; the fifth shows the limit snackbar ---- */
+$('plus').addEventListener('click',function(){if(att.children.length>=4){toast('Нельзя прикрепить больше 4 объектов');return}
+  att.hidden=false;var d=el('<div>'+attImg()+'<button type="button" aria-label="Убрать вложение"><img src="img/chat/hp/i-dismiss.svg" alt=""></button></div>');
+  d.querySelector('button').addEventListener('click',function(){d.remove();if(!att.children.length)att.hidden=true;sync()});att.appendChild(d);sync();down()});
+
+/* ---- send ---- */
+function send(){var text=inp.value.trim(),n=att.children.length;if(!text&&!n)return;
+  if(n){var html='';for(var k=0;k<n;k++)html+='<span class="ai">'+attImg()+'</span>';
+    var m=clMsg(html+'<div class="up"><b></b></div><span class="tm">10:39</span>',{anim:true,cls:'imgm'+(n===1?' one':''),noTime:true});
+    att.innerHTML='';att.hidden=true;later(function(){var u=m.querySelector('.up');if(u)u.remove();m.querySelector('.tm').innerHTML='10:39'+TICK},1300)}
+  if(text){var q=rp.hidden?'':'<div class="q"><div><i>Ирина</i><span>Добрый день!</span></div></div>';clMsg(q+text,{anim:true});inp.value='';rp.hidden=true}
+  typedByUser=false;sync();down();
+  if(step===1&&text){step=2;typing(function(){opMsg('Рады были вам помочь <img class="em" src="img/chat/hp/em-smile.png" alt="">',{anim:true,name:true,newGroup:true});down()})}
+  else if(step===2&&n){step=3;later(function(){typing(rate)},1500)}}
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send()}});
+go.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&go.classList.contains('on')){e.preventDefault();send()}});
+
+/* ---- voice: press and hold the mic (Figma «Voice» 50ms), drag left to cancel («Voice Deletion» 150ms → idle 310ms),
+        release to send («Loading» 60ms → 800ms → bubble). The translucent halo breathes with the level, as in Telegram. ---- */
+var pressed=false,sx=0,dx=0,recOn=false,recStart=0,raf=0,lvl=0,recT=0,secT=0,CANCEL=80;
+var fldW=295;function setDx(v){dx=v;fld.style.flex=v?'0 0 '+(fldW+v)+'px':'';var h=$('rh');h.style.opacity=v?Math.max(0,1+v/CANCEL*1.4):'';h.style.transform=v?'translateX('+(v*.6)+'px)':''}
+function frame(){var t=(performance.now()-recStart)/1000,target=.35+Math.abs(Math.sin(t*5.3)*.35+Math.sin(t*9.1)*.2+Math.sin(t*2.2)*.25);lvl+=(target-lvl)*.16;
+  $('halo').style.transform='scale('+(1.08+lvl*.62).toFixed(3)+')';raf=requestAnimationFrame(frame)}
+function tickTime(){var s=Math.floor((performance.now()-recStart)/1000);$('rt').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function recBegin(){fldW=351-20-36;recOn=true;cmp.classList.remove('back');cmp.classList.add('voice');recStart=performance.now();lvl=0;$('rt').textContent='0:00';secT=setInterval(tickTime,250);if(!RM)raf=requestAnimationFrame(frame)}
+function recStop(){recOn=false;clearInterval(secT);cancelAnimationFrame(raf);$('halo').style.transform=''}
+function recCancel(){recStop();cmp.classList.remove('drag');cmp.classList.add('del');setDx(-CANCEL);
+  setTimeout(function(){cmp.classList.remove('del','voice');cmp.classList.add('back');dx=0;$('rh').style.opacity='';$('rh').style.transform='';fld.style.flex='0 0 307px';setTimeout(function(){cmp.classList.remove('back');fld.style.flex=''},330)},60+150)}
+function recSend(){var dur=(performance.now()-recStart)/1000;recStop();cmp.classList.remove('drag','voice');setDx(0);
+  if(dur<.5){toast('Удерживайте, чтобы записать голосовое');return}
+  cmp.classList.add('load');later(function(){cmp.classList.remove('load');var w='';for(var i=0;i<32;i++)w+='<i style="height:'+(4+Math.round(Math.abs(Math.sin(i*1.7)*13+Math.sin(i*.6)*6)))+'px"></i>';
+    clMsg('<div class="vmsg"><span class="pl"></span><span class="wv">'+w+'</span><span class="du">0:'+String(Math.max(1,Math.round(dur))).padStart(2,'0')+'</span></div>',{anim:true});down()},860)}
+go.addEventListener('pointerdown',function(e){if(e.button>0)return;try{go.setPointerCapture(e.pointerId)}catch(_){}pressed=true;sx=e.clientX;dx=0;go.classList.add('prs');
+  if(!go.classList.contains('on'))recT=setTimeout(function(){if(pressed){go.classList.remove('prs');recBegin()}},60)});
+go.addEventListener('pointermove',function(e){if(!pressed||!recOn)return;var v=Math.min(0,(e.clientX-sx)/S);cmp.classList.add('drag');
+  if(v<=-CANCEL){pressed=false;recCancel();return}setDx(v)});
+function release(cancel){if(!pressed)return;pressed=false;clearTimeout(recT);go.classList.remove('prs');
+  if(recOn){if(cancel||dx<=-CANCEL*.75)recCancel();else recSend();return}
+  if(cancel)return;if(go.classList.contains('on'))send();else toast('Удерживайте, чтобы записать голосовое')}
+go.addEventListener('pointerup',function(){release(false)});
+go.addEventListener('pointercancel',function(){release(true)});
+go.addEventListener('lostpointercapture',function(){release(true)});
+go.addEventListener('contextmenu',function(e){e.preventDefault()});
+
+function typing(done){later(function(){var g=opGroup(true);var b=el('<div class="b typing" aria-label="Ирина печатает"><i><b></b><b></b><b></b></i>печатает</div>');g.appendChild(b);down();
+  later(function(){g.remove();done()},1500)},500)}
+/* ---- rating: 5 × 44 stars; «Отправить» disabled until a star; sending shows dots, 800ms → stars message ---- */
+function rate(){var c=el('<div class="rate new"><h3>Оцените консультацию</h3><div class="stars" role="radiogroup" aria-label="Оценка"></div><button class="rbtn" type="button" disabled>Отправить</button></div>');
+  var st=c.querySelector('.stars'),btn=c.querySelector('.rbtn'),val=0;
+  for(var i=1;i<=5;i++)(function(i){var b=el('<button type="button" role="radio" aria-checked="false" aria-label="'+i+' из 5"><i class="ic"></i></button>');
+    b.addEventListener('click',function(){val=i;[].forEach.call(st.children,function(s,j){s.classList.toggle('on',j<i);s.setAttribute('aria-checked',j===i-1)});btn.disabled=false});st.appendChild(b)})(i);
+  btn.addEventListener('click',function(){if(!val||btn.classList.contains('busy'))return;btn.classList.add('busy');btn.innerHTML='<span class="dots"><b></b><b></b><b></b></span>';
+    later(function(){c.remove();var s='<span class="rstars" aria-label="Оценка '+val+' из 5">';for(var k=0;k<5;k++)s+='<i class="ic'+(k<val?'':' o')+'"></i>';clMsg(s+'</span>',{anim:true});down();step=4;later(function(){again.classList.add('on');feed.style.paddingBottom='72px';down()},700)},800)});
+  feed.appendChild(c);down()}
+
+/* ---- calls: navbar phone → call menu → call screen ---- */
+var callT=[],tick=0;
+function openCm(e){cmFrom=e&&e.currentTarget;cm.classList.add('on');inertSync();setTimeout(function(){cm.querySelector('button').focus({preventScroll:true})},30)}
+$('lphone').addEventListener('click',openCm);$('cphone').addEventListener('click',openCm);
+cm.addEventListener('click',function(e){var b=e.target.closest('button');if(b){cm.classList.remove('on');setTimeout(startCall,120)}else closeCm()});
+function setSt(t,dots){$('cstx').textContent=t;$('cdots').style.display=dots?'':'none'}
+function startCall(){['spk','mut'].forEach(function(id){$(id).classList.remove('on');$(id).setAttribute('aria-pressed','false')});
+  ph.classList.add('call');$('call').classList.remove('kp');$('num').textContent='';setSt('Звонок',1);
+  callT.push(setTimeout(function(){$('endc').focus({preventScroll:true})},420));
+  callT.push(setTimeout(function(){var s=0;setSt('00:00:00',0);tick=setInterval(function(){s++;$('cstx').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(function(v){return String(v).padStart(2,'0')}).join(':')},1000)},2600))}
+function closeCall(){var was=ph.classList.contains('call');callT.forEach(clearTimeout);callT=[];clearInterval(tick);ph.classList.remove('call');inertSync();if(was)(ph.classList.contains('in')?$('cphone'):$('lphone')).focus({preventScroll:true})}
+$('endc').addEventListener('click',closeCall);
+['spk','mut'].forEach(function(id){$(id).addEventListener('click',function(){var on=$(id).classList.toggle('on');$(id).setAttribute('aria-pressed',on)})});
+$('kbd').addEventListener('click',function(){$('call').classList.add('kp');inertSync();$('keys').firstChild.focus({preventScroll:true})});function hideKeys(){$('call').classList.remove('kp');inertSync();$('kbd').focus({preventScroll:true})}$('hidek').addEventListener('click',hideKeys);
+'123456789*0#'.split('').forEach(function(k){var b=el('<button type="button">'+k+'</button>');
+  b.addEventListener('click',function(){$('num').textContent=($('num').textContent+k).slice(-12)});$('keys').appendChild(b)});
+
+/* ---- replay ---- */
+again.addEventListener('click',function(){timers.forEach(clearTimeout);timers=[];ov.classList.remove('on');cm.classList.remove('on');closeCall();pressed=false;recStop();cmp.className='cmp';setDx(0);fld.style.flex='';feed.style.paddingBottom='';again.classList.remove('on');step=0;typedByUser=false;inp.value='';rp.hidden=true;att.innerHTML='';att.hidden=true;sync();build();ph.classList.remove('in');$('toChat').focus({preventScroll:true})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(ov.classList.contains('on'))closeMenu();else if(cm.classList.contains('on'))closeCm();else if(ph.classList.contains('call')&&$('call').classList.contains('kp'))hideKeys();else if(ph.classList.contains('call'))closeCall();else parent.postMessage('hp-esc','*')});
+/* only the visible layer is reachable by Tab */
+function inertSync(){var inC=ph.classList.contains('in'),call=ph.classList.contains('call'),o=ov.classList.contains('on'),c=cm.classList.contains('on'),kp=$('call').classList.contains('kp');
+  $('list').inert=inC||call||c;$('chat').inert=!inC||call||o||c;ov.inert=!o;cm.inert=!c;$('call').inert=!call;$('keys').inert=!kp;$('hidek').inert=!kp;$('kbd').inert=kp;$('spk').inert=kp;$('mut').inert=kp;again.inert=!again.classList.contains('on')||o||c||call}
+/* focus stays inside an open menu */
+function trap(box,e){if(e.key!=='Tab')return;var f=[].filter.call(box.querySelectorAll('button'),function(b){return b.offsetParent!==null});if(!f.length)return;var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus({preventScroll:true})}
+ov.addEventListener('keydown',function(e){trap(ov,e)});cm.addEventListener('keydown',function(e){trap(cm,e)});
+document.addEventListener('touchstart',function(){},{passive:true});
+var mo=new MutationObserver(inertSync);[ph,ov,cm,$('call'),again].forEach(function(n){mo.observe(n,{attributes:true,attributeFilter:['class']})});
+build();sync();inertSync();
+})();
+</script>
+</body></html>

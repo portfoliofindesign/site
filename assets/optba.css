@@ -1,0 +1,22 @@
+.oba .oba-v{position:relative;width:100%;aspect-ratio:1512/920;overflow:hidden;border-radius:8px;background:#11161f;
+ touch-action:pan-y;cursor:col-resize;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;--x:50%}
+.oba .oba-v img{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:0;cursor:inherit;pointer-events:none;-webkit-user-drag:none}
+.oba .oba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+/* divider */
+.oba .oba-h{position:absolute;top:0;bottom:0;left:var(--x);width:44px;margin-left:-22px;outline:0;cursor:col-resize;z-index:2}
+.oba .oba-h::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.oba .oba-h i{position:absolute;left:4px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#fff;color:#111114;
+ box-shadow:0 2px 10px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.oba .oba-h i svg{display:block}
+@media (hover:hover) and (pointer:fine){.oba .oba-h:hover i{background:#e4e4e9}}
+.oba .oba-v.drag .oba-h i,.oba .oba-h:active i{background:#cfcfd6}
+.oba .oba-h:focus-visible i{box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 3px #111114,0 0 0 5px #fff}
+/* labels: each sits in its own layer, so the divider clips it together with its screen */
+.oba .oba-l{position:absolute;bottom:12px;font-family:inherit;font-weight:500;font-size:12px;line-height:16px;color:#fff;background:rgba(10,12,16,.78);
+ border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.oba .oba-l:hover{background:rgba(40,44,54,.92)}}
+.oba .oba-l:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.oba .oba-l.l{left:12px}
+.oba .oba-l.r{right:12px}
+@media (max-width:600px){.oba .oba-l{bottom:8px;font-size:11px;line-height:14px;padding:3px 8px}.oba .oba-l.l{left:8px}.oba .oba-l.r{right:8px}
+ .oba .oba-h i{width:30px;height:30px;margin-top:-15px;left:7px}}

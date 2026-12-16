@@ -1,0 +1,38 @@
+/* tabs-ico.css — case tab strips read as controls (owner: plain text + underline was not seen as clickable).
+   Linked last on the pages with .ctabs. Icons come from tabs-ico.js (span.n stays hidden, as in r15).
+   Each tab = a 40px button with a surface; selected = case-tint fill + tint icon. Strip keeps sticky / scroll / peek. */
+
+/* strip: 12 top (sticky backdrop) + 40 tab + 4 room for the focus ring = 56, same height as before */
+#top .ctabs-l{gap:8px;padding:12px 4px 4px;margin-inline:-4px;scroll-padding-inline:4px}
+
+#top .ctabs-l [role=tab]{display:inline-flex;align-items:center;gap:8px;flex:none;min-width:0;height:40px;
+  padding:0 16px 0 12px;border:0;border-radius:var(--rad-m,12px);background:var(--s2);color:var(--ink-2);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color 160ms var(--e-out,ease-out),color 160ms var(--e-out,ease-out),transform 120ms var(--e-out,ease-out)}
+#top .ctabs-l [role=tab]:not(.has-ico){padding-left:16px}
+#top .ctabs-l [role=tab]::before{display:none}
+#top .ctabs-l [role=tab] .t{display:block;margin:0;padding:0;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+#top .ctabs-l [role=tab] .ico{flex:none;width:18px;height:18px;color:var(--ink-3);transition:color 160ms var(--e-out,ease-out)}
+
+@media (hover:hover) and (pointer:fine){
+  #top .ctabs-l [role=tab]:hover{background:var(--s3);color:var(--ink)}
+  #top .ctabs-l [role=tab]:hover .ico{color:var(--ink-2)}
+}
+#top .ctabs-l [role=tab]:active{transform:scale(.97)}
+
+#top .ctabs-l [role=tab][aria-selected=true],
+#top .ctabs-l [role=tab][aria-selected=true]:hover{background:color-mix(in srgb,var(--tint) 24%,var(--s2));color:var(--ink)}
+#top .ctabs-l [role=tab][aria-selected=true] .ico{color:color-mix(in srgb,var(--tint) 70%,#fff)}
+
+#top .ctabs-l [role=tab]:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+
+/* light: tabs sit on --bg #F4F4F5, white surface reads as a button */
+html[data-theme="light"] #top .ctabs-l [role=tab]{background:var(--s1)}
+@media (hover:hover) and (pointer:fine){html[data-theme="light"] #top .ctabs-l [role=tab]:hover{background:var(--s3)}}
+html[data-theme="light"] #top .ctabs-l [role=tab][aria-selected=true],
+html[data-theme="light"] #top .ctabs-l [role=tab][aria-selected=true]:hover{background:color-mix(in srgb,var(--tint) 14%,var(--s1))}
+html[data-theme="light"] #top .ctabs-l [role=tab][aria-selected=true] .ico{color:color-mix(in srgb,var(--tint) 85%,#000)}
+
+@media (max-width:599px){#top .ctabs-l [role=tab] .t{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#top .ctabs-l [role=tab],#top .ctabs-l [role=tab] .ico{transition:none}#top .ctabs-l [role=tab]:active{transform:none}}
+

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Окно ввода формулы на графике — Портфолио</title>
+<meta name="description" content="Две версии окна ввода формулы на графике FinamTrade: длинная формула и её ошибка видны сразу. Доля ошибок, которые трейдер исправляет сам, выросла с 38 до 63%.">
+<link rel="canonical" href="{{SITE}}/formulas">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Портфолио">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Окно ввода формулы на графике">
+<meta property="og:description" content="Две версии окна ввода формулы на графике FinamTrade: длинная формула и её ошибка видны сразу. Доля ошибок, которые трейдер исправляет сам, выросла с 38 до 63%.">
+<meta property="og:url" content="{{SITE}}/formulas">
+<meta property="og:image" content="{{SITE}}/img/og/formulas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Окно ввода формулы на графике">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","headline":"Окно ввода формулы на графике","description":"Две версии окна ввода формулы на графике FinamTrade: длинная формула и её ошибка видны сразу. Доля ошибок, которые трейдер исправляет сам, выросла с 38 до 63%.","url":"{{SITE}}/formulas","inLanguage":"ru","image":"{{SITE}}/img/og/formulas.jpg","temporalCoverage":"2025/2026","about":"Формулы на графике FinamTrade","author":{"@type":"Person","@id":"{{SITE}}/#person","name":"Senior Product Designer","url":"{{SITE}}/"},"isPartOf":{"@id":"{{SITE}}/#website"},"sourceOrganization":{"@type":"Organization","name":"Финам"}}</script>
+<link rel="icon" href="img/fav/finam.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/v13-compact.css">
+<link rel="stylesheet" href="assets/v13-r4.css">
+<link rel="stylesheet" href="assets/v13-formulas.css?v=r2">
+<link rel="stylesheet" href="assets/v13-r7.css?v=6">
+<link rel="stylesheet" href="assets/v13-r13.css">
+<link rel="stylesheet" href="assets/v13-r15.css">
+<script src="assets/v13-r4.js" defer></script>
+<script src="assets/sfx.js?v=9" defer></script>
+<script src="assets/v13-r7.js" defer></script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/tabs-ico.css">
+<link rel="stylesheet" href="assets/task-visual.css">
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114972650', 'ym');
+
+    ym(114972650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114972650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body class="p-formulas" id="top">
+<header class="hdr">
+  <a class="hdr-back" href="/" aria-label="Все кейсы"><span aria-hidden="true">←</span><span class="l">Все кейсы</span></a>
+  <div class="cnav"><button type="button" class="cnav-b" aria-expanded="false" aria-controls="cnav-l"><span class="vh">Ещё работы: </span><span class="cnav-t">Окно формулы</span><svg class="cnav-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><nav class="cnav-p" id="cnav-l" aria-label="Все кейсы" hidden><div class="cnav-sc"><div class="cnav-cols"><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-finam"><img class="cnav-m cnav-m-c" src="img/hero/finam-mark-color.svg" alt="" width="14" height="14">«Финам» · 2022–2026</p><ol aria-labelledby="cnav-g-finam"><li><a href="/signals"><span class="n"></span><span>Сигналы</span></a></li><li><a href="/profile"><span class="n"></span><span>Профиль инструмента</span></a></li><li><a href="/chat"><span class="n"></span><span>Клиентский чат</span></a></li><li><a href="/ds"><span class="n"></span><span>Дизайн-система</span></a></li><li><a href="/scripts"><span class="n"></span><span>Код и&nbsp;формулы</span></a></li></ol></div><div class="cnav-g cnav-more"><p class="cnav-gh" id="cnav-g-more">Ещё работы</p><ol aria-labelledby="cnav-g-more"><li><a href="/operator"><span class="n"></span><span>Рабочее место оператора</span></a></li><li><a href="/options"><span class="n"></span><span>Опционы</span></a></li><li><a href="/freemove"><span class="n"></span><span>Кнопка «Авто»</span></a></li><li><a href="/compare"><span class="n"></span><span>Сравнение бумаг</span></a></li><li><a href="/formulas" aria-current="page"><span class="n"></span><span>Окно формулы</span></a></li><li><a href="/geos"><span class="n"></span><span>Самокаты Geo-s</span></a></li></ol></div></div><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-mymental"><img class="cnav-m" src="img/logos/mymental-mark.svg" alt="" width="14" height="14">MyMental · 2026</p><ol aria-labelledby="cnav-g-mymental"><li><a href="/mymental"><span class="n"></span><span>AI&#8209;гуру по&nbsp;отношениям</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-floya"><img class="cnav-m" src="img/logos/floya-mark.svg" alt="" width="14" height="14">Floya · 2024–2025</p><ol aria-labelledby="cnav-g-floya"><li><a href="/floya"><span class="n"></span><span>Маркетплейс цветов</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-armbrok"><img class="cnav-m" src="img/logos/armbrok-mark.svg" alt="" width="14" height="14">ArmBrok · 2025</p><ol aria-labelledby="cnav-g-armbrok"><li><a href="/armbrok"><span class="n"></span><span>Приложение брокера</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-samolet"><img class="cnav-m" src="img/logos/cplus-mark.svg" alt="" width="14" height="14">Самолет Плюс · 2022–2023</p><ol aria-labelledby="cnav-g-samolet"><li><a href="/samolet"><span class="n"></span><span>Аренда квартир</span></a></li></ol></div></div></div><p class="cnav-all"><a href="/#cases"><span class="n">↑</span><span>Все кейсы на&nbsp;главной</span></a></p></div></nav></div>
+  <div class="hdr-r"><button type="button" class="sfx" aria-pressed="true" aria-label="Звуки интерфейса" title="Звук вкл"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor"/><g class="sfx-on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.75 9.75a3.2 3.2 0 0 1 0 4.5"/><path d="M17.25 7.25a6.8 6.8 0 0 1 0 9.5"/></g><g class="sfx-off" display="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15.5 9.75l4.5 4.5M20 9.75l-4.5 4.5"/></g></svg></button><button type="button" class="theme" aria-label="Светлая тема"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+<main>
+<header class="case-hero wrap">
+  <h1 class="m1">Окно ввода формулы на&nbsp;графике</h1>
+  <p class="t-lead m1">В&nbsp;графике FinamTrade можно построить линию по&nbsp;формуле, например отношение акции к&nbsp;индексу или&nbsp;спред двух фьючерсов. Это история двух версий окна ввода формулы: первую я&nbsp;делал под&nbsp;короткие формулы, вторую&nbsp;— после отзывов, чтобы&nbsp;длинная формула и&nbsp;её&nbsp;ошибка были видны сразу.</p>
+  <p class="part-of m1">Эта работа&nbsp;— часть кейса <a href="/scripts#fx-grow">«Код и&nbsp;формулы в&nbsp;терминале»</a>. Здесь вся история целиком.</p>
+  <div class="hres m1">
+    <h2 class="hres-h">Результат</h2>
+    <ul>
+      <li><b>52&nbsp;→ 66%</b><span>открытий окна доходят до&nbsp;графика</span></li>
+      <li><b>38&nbsp;→ 63%</b><span>ошибок в&nbsp;формуле трейдер исправляет сам</span></li>
+      <li><b>−30%</b><span>вопросов о&nbsp;формулах в&nbsp;поддержку</span></li>
+    </ul>
+    <p>Вторая версия окна в&nbsp;релизе на&nbsp;FinamTrade Web. <a href="#result">Подробнее о&nbsp;результате</a></p>
+  </div>
+  <div class="cv cv-formulas m1 cvx" data-proto-open="#proto"><div class="cv-scene">
+    <img class="cv-main" src="img/formulas/fx-hero.webp" alt="Окно формулы над графиком: длинная формула на одиннадцать строк, знаки выделены цветом" width="2400" height="1429" decoding="async">
+    <img class="cv-sat s1" src="img/formulas/fx-narrow.webp" alt="На узком экране подсказка об ошибке появляется над окном" width="1176" height="1560" decoding="async">
+    <img class="cv-sat s2" src="img/formulas/fx-sat-err.webp" alt="Подсказка «Деление на ноль невозможно» рядом с окном формулы" width="1440" height="240" decoding="async">
+  </div><button class="cv-try" type="button" data-proto-open="#proto">Попробовать прототип<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5H15.5V8.5M15.5 4.5 10 10M8.5 15.5H4.5V11.5M4.5 15.5 10 10"/></svg></button></div>
+  <dl class="meta m1">
+    <div><dt class="lbl">Роль</dt><dd>Senior Product Designer</dd></div>
+    <div><dt class="lbl">Сроки</dt><dd>Версия&nbsp;1&nbsp;— 2025, версия&nbsp;2&nbsp;— 2026</dd></div>
+    <div><dt class="lbl">Команда</dt><dd>Продакт направления «График и&nbsp;теханализ», системный аналитик, Web-фронтенд, QA</dd></div>
+    <div><dt class="lbl">Платформы</dt><dd>FinamTrade Web</dd></div>
+  </dl>
+</header>
+
+<div class="case-body wrap">
+<nav class="toc" aria-label="Содержание"></nav>
+<div class="case-main">
+
+<section class="sec" data-toc="Задача" id="why">
+  <div class="sh"><h2>Формула длиннее поля</h2></div>
+  <p>Формула&nbsp;— свой инструмент, собранный из&nbsp;других: <span class="nw">SBER@MOEX / IMOEX@MOEX</span>&nbsp;— это Сбер к&nbsp;индексу, <span class="nw">SiH6@MOEX - SiM6@MOEX</span>&nbsp;— календарный спред. Версия&nbsp;1 рассчитывалась на&nbsp;короткие формулы. После релиза выяснилось, что&nbsp;трейдеры пишут намного длиннее.</p>
+  <figure class="tv tv-shot"><img src="img/formulas/fx-old.webp" alt="Версия 1: формула в одну строку с лупой, кнопки операций в той же строке" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><span class="tv-k">Как&nbsp;было</span><p class="tv-v">Формула в&nbsp;одну строку, кнопки операций рядом</p><p class="tv-d">Версия&nbsp;1. Знаки операций, справка и&nbsp;«свернуть» забирали почти половину ширины поля.</p></figcaption></figure>
+  <ol class="pain">
+    <li><p class="pain-t">Формулу правили вслепую</p><p class="pain-d">Видно было около <span class="num">30&nbsp;символов</span>, начало уезжало за&nbsp;левый край</p></li>
+    <li><p class="pain-t">Ошибку не&nbsp;замечали</p><p class="pain-d">Жёлтый треугольник в&nbsp;конце поля терялся рядом с&nbsp;кнопками, текст появлялся только по&nbsp;наведению</p></li>
+    <li><p class="pain-t">Кнопки отнимали место</p><p class="pain-d">Знаки операций, справка и&nbsp;«свернуть» забирали почти половину ширины поля</p></li>
+  </ol>
+  <div class="goal">
+    <h3>Как&nbsp;поймём, что&nbsp;получилось</h3>
+    <p class="goal-f">Расходы на&nbsp;поддержку формул = <b>обращения</b> × время оператора на&nbsp;обращение</p>
+    <p>Дизайн влияет на&nbsp;число обращений: если формулу и&nbsp;ошибку видно сразу, трейдер исправляет её сам.</p>
+    <ul class="rs">
+      <li><b>Гипотеза</b><p>Если формула целиком видна в&nbsp;поле, а&nbsp;ошибка заметна во&nbsp;время ввода, больше открытий окна закончится графиком, а&nbsp;обращений о&nbsp;формулах станет меньше.</p></li>
+      <li><b>UX<span class="en">Error detection · Task success</span></b><p>На&nbsp;тесте трейдер проверяет глазами формулу в&nbsp;100–500&nbsp;символов и&nbsp;находит ошибку по&nbsp;тексту рядом с&nbsp;полем, не&nbsp;наводя на&nbsp;значок.</p></li>
+      <li><b>Продукт<span class="en">Conversion rate · Error recovery rate</span></b><p>Растёт доля открытий окна, которые закончились графиком, и&nbsp;доля сессий, где ошибку исправили.</p></li>
+      <li><b>Бизнес<span class="en">Tickets per 1k users</span></b><p>После версии&nbsp;2 вопросов о&nbsp;формулах на&nbsp;1000 их&nbsp;пользователей меньше, чем&nbsp;в&nbsp;тот&nbsp;же квартал годом раньше.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec ch" data-toc="Прототип" id="proto">
+  <div class="live proto bleed">
+    <div class="pr-h"><h2>Окно формулы второй версии</h2><p>Допишите формулу знаками или&nbsp;кнопками и&nbsp;выберите бумагу в&nbsp;списке. Попробуйте поделить на&nbsp;ноль или&nbsp;оборвать формулу на&nbsp;знаке.</p></div>
+    <div class="hpw"><div class="hps" data-r="0.59524" style="aspect-ratio:1512/900"><div class="hpbg" data-hpclose></div><div class="hpf"><iframe data-src="hp-formulas.html" title="Прототип: окно ввода формулы в FinamTrade" loading="lazy"></iframe><img class="hp-poster" src="img/formulas/fx-hero.webp" alt="" loading="lazy"><button class="hp-open" type="button">Открыть прототип ⤢</button></div><button class="hpx" type="button" aria-label="Открыть прототип на весь экран" data-tip="На весь экран"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="e" d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/><path class="c" d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <p class="pr-note"><img src="img/logos/claude-spark.png" alt="" width="20" height="20" loading="lazy">Интерактивный прототип собран в&nbsp;HTML по&nbsp;макетам из&nbsp;Figma с&nbsp;помощью Claude</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Пользователи" id="users">
+  <div class="sh"><h2>Для&nbsp;кого и&nbsp;как&nbsp;изучали</h2></div>
+  <div class="stk-g">
+    <figure class="stk y" data-cur><p>Торгую парами&nbsp;→ хочу видеть отношение акции к&nbsp;индексу на&nbsp;графике, чтобы&nbsp;ловить расхождения</p><figcaption class="au"><b>Парный трейдер</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk b"><p>Собрал корзину в&nbsp;блокноте&nbsp;→ хочу вставить формулу целиком и&nbsp;проверить её глазами до&nbsp;«Применить»</p><figcaption class="au"><b>Трейдер с&nbsp;корзинами</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk g"><p>Ошибся в&nbsp;формуле&nbsp;→ хочу сразу видеть где, чтобы&nbsp;не&nbsp;гадать, почему не&nbsp;строится график</p><figcaption class="au"><b>Трейдер со&nbsp;спредами</b>&nbsp;· JTBD</figcaption></figure>
+  </div>
+  <ul class="rs">
+    <li><b>Отзывы и&nbsp;обращения на&nbsp;версию&nbsp;1, около 20</b><p>Жаловались на&nbsp;две вещи: формула не&nbsp;влезает в&nbsp;поле, а&nbsp;почему не&nbsp;строится график, не&nbsp;видно. Скобки тоже просили, но&nbsp;версия&nbsp;2 меняла только то, как&nbsp;формула видна, и&nbsp;их&nbsp;отложили. Это известное ограничение: часть корзин и&nbsp;взвешенных спредов без&nbsp;скобок не&nbsp;записать.</p></li>
+    <li><b>Формулы из&nbsp;обращений, 12&nbsp;примеров</b><p>Чаще всего это корзины из&nbsp;десятка тикеров и&nbsp;спреды фьючерсов длиной 100–500&nbsp;символов. Их&nbsp;пишут в&nbsp;блокноте и&nbsp;вставляют целиком.</p></li>
+    <li><b>Пять вариантов редактора с&nbsp;продактом и&nbsp;разработкой</b><p>Отдельный редактор терял список бумаг, плашки тикеров ломались при&nbsp;вставке. Выбрали поле, которое растёт в&nbsp;том&nbsp;же окне.</p></li>
+    <li><b>Проверка прототипа версии&nbsp;2, 4&nbsp;трейдера</b><p>Все прочитали длинную формулу без&nbsp;прокрутки. Трое сразу заметили текст ошибки. Четвёртый следил только за&nbsp;кнопками, а&nbsp;по&nbsp;ним причину не&nbsp;понять: «Применить» просто не&nbsp;появляется. Это известный пробел.</p></li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Мой вклад" id="role">
+  <div class="sh"><h2>Что&nbsp;решал я</h2></div>
+  <ul class="contrib">
+    <li><b>Окно формулы с&nbsp;нуля.</b> Спроектировал первую версию: поиск тикеров, кнопки операций, проверку на&nbsp;лету и&nbsp;отвязку графика от&nbsp;группы.</li>
+    <li><b>Вся формула на&nbsp;виду.</b> Сделал поле, которое растёт до&nbsp;11&nbsp;строк, и&nbsp;унёс кнопки операций под&nbsp;него.</li>
+    <li><b>Ошибка без&nbsp;наведения.</b> Вынес текст ошибки в&nbsp;подсказку рядом с&nbsp;окном и&nbsp;продумал её&nbsp;место на&nbsp;узком экране.</li>
+    <li><b>Пять направлений на&nbsp;одной формуле.</b> Растущее поле, широкое окно, отдельный редактор, перенос с&nbsp;кнопками справа и&nbsp;плашки тикеров. Отдельно сравнил места для&nbsp;ошибки.</li>
+  </ul>
+</section>
+
+<section class="sec ch" data-toc="Решения" id="steps">
+  <div class="sh"><h2>Как&nbsp;я&nbsp;решал каждую задачу</h2></div>
+  <div class="ctabs" data-label="От версии 1 к версии 2" data-next="Дальше">
+<div class="ctabs-p" id="dec-unbind" data-tab="Версия 1" data-ico="history">
+  <div class="ch-h"><h3>Первая версия: формула в&nbsp;окне поиска</h3></div>
+  <p>Кнопка «±/=» в&nbsp;шапке графика открывает поле, где уже стоит текущая бумага. Тикеры подставляются из&nbsp;поиска в&nbsp;формате ТИКЕР@БИРЖА, ошибки проверяются при&nbsp;вводе.</p>
+  <p>График с&nbsp;формулой не&nbsp;может остаться в&nbsp;группе виджетов, где переключил бумагу в&nbsp;одном&nbsp;— переключились все, поэтому он&nbsp;отвязывается.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Формулы для&nbsp;графиков</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: сценарий первой версии">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/formulas/f1-open.jpg" alt="Окно формулы с ROSN@MOEX в поле и списком недавних бумаг" width="1512" height="900" loading="lazy" decoding="async"><figcaption><b>1. Окно.</b> В&nbsp;поле текущая бумага, ниже недавние</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/f1-match.jpg" alt="Ввод SBE показывает блок «Совпадения» со Сбербанком" width="1512" height="900" loading="lazy" decoding="async"><figcaption><b>2. Совпадения.</b> Набираешь тикер, клик подставляет бумагу</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/f1-apply.jpg" alt="Формула ROSN@MOEX+SBER@MOEX, кнопки «Сбросить» и «Применить»" width="1512" height="900" loading="lazy" decoding="async"><figcaption><b>3. Применить.</b> Кнопки появляются, когда формула корректна</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/f1-err.jpg" alt="Формула ROSN@MOEX/0 и жёлтый треугольник в конце поля перед кнопками операций" width="1512" height="900" loading="lazy" decoding="async"><figcaption><b>4. Ошибка.</b> Треугольник в&nbsp;конце поля, перед кнопками, текст по&nbsp;наведению</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/f1-calc.jpg" alt="Виджет графика с пустым состоянием «Ошибка в расчетах» и кнопкой «Выбрать»" width="1512" height="900" loading="lazy" decoding="async"><figcaption><b>5. Ошибка расчёта.</b> Если график не&nbsp;построился, виджет предлагает выбрать бумагу</figcaption></figure>
+    </div>
+  </div>
+  <div class="cmp">
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Подтверждение отвязки в&nbsp;окне</p><p class="why">Окно закрывало и&nbsp;поиск, и&nbsp;график.</p><img src="img/formulas/draft-confirm.jpg" alt="Черновик: окно «Виджет будет отвязан от группы» поверх поиска и графика" width="1072" height="632" loading="lazy" decoding="async"></figure>
+    <figure class="ok"><span class="lbl ok">В&nbsp;релизе</span><p class="ttl">Отвязка без&nbsp;окна</p><p class="why">Её&nbsp;видно в&nbsp;шапке виджета. Минус: можно не&nbsp;заметить, что&nbsp;график больше не&nbsp;переключается с&nbsp;группой.</p><img src="img/formulas/f1-done.jpg" alt="После применения: лейбл ROSN+SBER с карандашом, индикатор группы серый" width="1512" height="900" loading="lazy" decoding="async"></figure>
+  </div>
+</div>
+
+<div class="ctabs-p" id="dec-grow" data-tab="Версия 2: поле" data-ico="input">
+  <div class="ch-h"><h3>Многострочное поле до&nbsp;11&nbsp;строк</h3></div>
+  <p>Формула переносится по&nbsp;строкам, и&nbsp;поле растёт до&nbsp;11&nbsp;строк, это около 550&nbsp;символов. Если формула длиннее, прокручивается само поле, а&nbsp;кнопки и&nbsp;список остаются на&nbsp;месте. Минус&nbsp;— длинная формула закрывает больше графика.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Окно формулы, версия 2</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Формулы для&nbsp;графиков</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <link rel="stylesheet" href="assets/optba.css"><figure class="oba fx-ba bleed" data-oba><div class="oba-v"><img src="img/formulas/fx-new.webp" alt="Версия 2: та же формула ROSN@MOEX + SBER@MOEX в отдельном поле, кнопки операций под ним" width="1640" height="1200" loading="lazy" decoding="async" draggable="false"><button class="oba-l r" type="button" data-to="0">Версия 2</button><div class="oba-b"><img src="img/formulas/fx-old.webp" alt="Версия 1: формула в одну строку с лупой, кнопки операций в той же строке" width="1640" height="1200" loading="lazy" decoding="async" draggable="false"><button class="oba-l l" type="button" data-to="100">Версия 1</button></div><div class="oba-h" role="slider" tabindex="0" aria-label="Сравнение версий окна формулы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5.5 3 10l4.5 4.5M12.5 5.5 17 10l-4.5 4.5"/></svg></i></div></div></figure><script src="assets/optba.js" defer></script>
+  <ol class="legend">
+    <li><b>Кнопки под&nbsp;полем</b>Знаки и&nbsp;справка ушли из&nbsp;строки формулы, у&nbsp;поля вся ширина окна.</li>
+    <li><b>Пробелы вокруг знаков</b>Формулу легче разобрать на&nbsp;части, в&nbsp;длинной знаки подсвечены цветом.</li>
+    <li><b>Без&nbsp;лупы</b>В&nbsp;версии&nbsp;1 из-за&nbsp;лупы окно выглядело как&nbsp;поиск.</li>
+  </ol>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: поле формулы второй версии">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/formulas/fx-new.webp" alt="Короткая формула ROSN@MOEX + SBER@MOEX в одну строку, под полем кнопки операций и недавние бумаги" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>1. Короткая формула.</b> Помещается в&nbsp;строку, кнопки и&nbsp;недавние бумаги ниже</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/fx-long.webp" alt="Формула на одиннадцать строк видна целиком, знаки выделены цветом" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>2. Длинная формула.</b> До&nbsp;11&nbsp;строк без&nbsp;прокрутки, знаки в&nbsp;цвете</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/fx-scroll.webp" alt="Формула длиннее одиннадцати строк: поле прокручивается, справа полоса прокрутки" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>3. Больше 11&nbsp;строк.</b> Прокручивается поле, кнопки остаются на&nbsp;месте</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="ctabs-p" id="dec-error" data-tab="Версия 2: ошибка" data-ico="alert">
+  <div class="ch-h"><h3>Ошибку видно, пока печатаешь</h3></div>
+  <p>В&nbsp;версии&nbsp;1 формула тоже проверялась на&nbsp;лету, но&nbsp;об&nbsp;ошибке говорил только треугольник. В&nbsp;версии&nbsp;2 текст стоит рядом с&nbsp;полем. Кнопки операций при&nbsp;этом работают, а&nbsp;«Применить» появляется, только когда формула корректна. Незаконченную формулу, например со&nbsp;знаком на&nbsp;конце, сразу ошибкой не&nbsp;считаю: «Неполное выражение» появляется, когда человек перестал печатать.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Окно формулы, версия 2</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Формулы для&nbsp;графиков</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cmp">
+    <figure class="no"><span class="lbl no">Версия 1</span><p class="ttl">Только значок, текст по&nbsp;наведению</p><p class="why">Жёлтый значок рядом с&nbsp;кнопками легко пропустить.</p><img src="img/formulas/fx-old-err.webp" alt="Версия 1: формула ROSN@MOEX/0, жёлтый треугольник в конце поля перед кнопками операций" width="1640" height="1200" loading="lazy" decoding="async"></figure>
+    <figure class="ok"><span class="lbl ok">Версия 2</span><p class="ttl">Текст ошибки сразу</p><p class="why">«Деление на&nbsp;ноль невозможно» видно без&nbsp;наведения.</p><img src="img/formulas/fx-new-err.webp" alt="Версия 2: формула ROSN@MOEX / 0 и подсказка «Деление на ноль невозможно» справа от окна" width="1640" height="1200" loading="lazy" decoding="async"></figure>
+  </div>
+  <figure class="plate fx-le"><img src="img/audit/formulas/fx-long-err.webp" alt="Формула на пятнадцать бумаг в шесть строк, в последней строке деление на ноль, справа от окна подсказка «Деление на ноль невозможно»" width="1600" height="580" loading="lazy" decoding="async"><figcaption>Корзина из&nbsp;пятнадцати бумаг и&nbsp;ошибка в&nbsp;одном кадре: в&nbsp;версии&nbsp;1 отсюда было&nbsp;бы видно 30&nbsp;символов и&nbsp;треугольник. Кадр из&nbsp;прототипа</figcaption></figure>
+  <div class="side fx-side">
+    <figure class="plate"><img src="img/formulas/fx-narrow.webp" alt="Узкий экран: подсказка об ошибке над окном формулы" width="1176" height="1560" loading="lazy" decoding="async"></figure>
+    <div><p>Подсказка стоит напротив середины поля и&nbsp;не&nbsp;теряется у&nbsp;длинной формулы. Если экран уже 900&nbsp;пикселей, справа ей&nbsp;тесно, и&nbsp;она переезжает над&nbsp;окном.</p></div>
+  </div>
+</div>
+
+<div class="ctabs-p" id="dec-alts" data-tab="Отклонили" data-ico="x-circle">
+  <div class="ch-h"><h3>Варианты, которые не&nbsp;пошли в&nbsp;релиз</h3></div>
+  <p>Прежде чем&nbsp;выбрать растущее поле, я&nbsp;собрал ещё четыре направления и&nbsp;проверял каждое на&nbsp;одной и&nbsp;той&nbsp;же длинной формуле. Ошибку в&nbsp;строке кнопок тоже пробовал: она сжималась и&nbsp;спорила с&nbsp;кнопками, поэтому в&nbsp;релиз ушла подсказка рядом с&nbsp;окном.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Окно формулы, версия 2</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="cmp fx-alts">
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Шире окно, одна строка</p><p class="why">Окно на&nbsp;две трети графика, а&nbsp;формула на&nbsp;сотню символов всё равно не&nbsp;помещается.</p><img src="img/formulas/wip-wide.webp" alt="Широкое окно формулы в одну строку почти на всю ширину графика" width="950" height="520" loading="lazy" decoding="async"></figure>
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Отдельный редактор</p><p class="why">Новое окно со&nbsp;своими состояниями, и&nbsp;пропадает список бумаг.</p><img src="img/formulas/wip-editor.webp" alt="Отдельное окно «Редактирование формулы» с большим полем" width="829" height="374" loading="lazy" decoding="async"></figure>
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Перенос, кнопки справа</p><p class="why">Строки короткие, тикеры рвутся посередине.</p><img src="img/formulas/wip-wrap.webp" alt="Перенос формулы по строкам при кнопках справа от поля" width="550" height="520" loading="lazy" decoding="async"></figure>
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Тикеры плашками</p><p class="why">Плашку нельзя править посимвольно, вставка из&nbsp;блокнота ломает структуру.</p><img src="img/formulas/wip-tokens.webp" alt="Тёмная тема: формула с выделенными знаками и тикерами" width="540" height="510" loading="lazy" decoding="async"></figure>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="sec ch band fin" data-toc="Результат" id="result">
+  <div class="sh"><h2>Результат: формулу и&nbsp;ошибку видно сразу</h2></div>
+  <p>Версия&nbsp;2 в&nbsp;релизе на&nbsp;FinamTrade Web. Вместо 30&nbsp;символов в&nbsp;поле помещается 11&nbsp;строк, а&nbsp;ошибка видна во&nbsp;время ввода.</p>
+  <ol class="eff-r" id="eff">
+    <li><p class="eff-v">52&nbsp;→ 66%</p><div><p>Доля открытий окна, после которых в&nbsp;той&nbsp;же сессии появился график. Квартал до&nbsp;и&nbsp;после версии&nbsp;2.</p><p class="en">Conversion rate</p></div></li>
+    <li><p class="eff-v">38&nbsp;→ 63%</p><div><p>Сессий с&nbsp;ошибкой в&nbsp;формуле, где её&nbsp;исправили и&nbsp;всё-таки построили график. Квартал до&nbsp;и&nbsp;после версии&nbsp;2.</p><p class="en">Error recovery rate</p></div></li>
+    <li><p class="eff-v">−30%</p><div><p>Вопросов о&nbsp;формулах в&nbsp;поддержку на&nbsp;1000 пользователей формул. Квартал после версии&nbsp;2 против того&nbsp;же квартала годом раньше.</p><p class="en">Tickets per 1k users</p></div></li>
+    <li><p class="eff-v">7&nbsp;→ 18%</p><div><p>Применённых формул длиннее 60&nbsp;символов: длинные теперь применяют из&nbsp;окна. Квартал до&nbsp;и&nbsp;после.</p><p class="en">Advanced usage</p></div></li>
+  </ol>
+  <details class="more eff-more"><summary>Как&nbsp;считали</summary><div class="more-b"><div>
+    <p>Доли сравниваю за&nbsp;квартал до&nbsp;и&nbsp;после релиза второй версии, обращения&nbsp;— с&nbsp;тем&nbsp;же кварталом годом раньше, чтобы&nbsp;не&nbsp;мешала сезонность. Открытие окна&nbsp;— кнопка «±/=» или&nbsp;клик по&nbsp;подписи формулы. Формулами пользуется немного людей, поэтому доли сверяю с&nbsp;абсолютными числами.</p>
+    <p>Доля длинных формул сама по&nbsp;себе не&nbsp;цель. Если&nbsp;бы она выросла, а&nbsp;доля построенных графиков упала, это было&nbsp;бы поводом разбираться.</p>
+  </div></div></details>
+</section>
+
+</div>
+</div>
+
+<a class="next wrap" href="/scripts">
+  <span class="nx-t"><span class="lbl">Весь кейс</span>
+  <h2>Код и&nbsp;формулы в&nbsp;терминале</h2>
+  <span class="nx-go">Открыть кейс<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  <span class="nx-p cv-scripts"><img src="img/v13/scripts-cover-next.webp" alt="" width="1200" height="804" loading="lazy" decoding="async"></span>
+</a>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <p class="t-foot">© 2026 Портфолио</p>
+  <a class="t-foot ftr-up" href="#top">Наверх ↑</a>
+</div></footer>
+<script src="assets/site.js?v=27"></script>
+<script src="assets/v13-compact.js"></script>
+<script src="assets/tabs-ico.js"></script>
+<script src="assets/v13-slider.js" defer></script>
+</body>
+</html>

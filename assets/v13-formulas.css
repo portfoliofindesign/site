@@ -1,0 +1,75 @@
+/* v13 · formulas.html — case-only additions (round 6). Loaded after site.css, v13-compact.css, v13-r4.css.
+   Every rule is scoped to .p-formulas (body class) except the cover scene, which the home / next-case cards may reuse.
+   1. Cover .cv-formulas: workspace with the 11-line formula (fx-hero) + narrow-screen frame + error tooltip strip.
+   2. .fxlen  chart «сколько символов видно»: label | bar on the 4 + 8 column split of the chart's content box.
+   3. .fx-ba  before/after slider (assets/optba.css + optba.js reused as is): own aspect ratio + caption.
+   4. Decision blocks: .fx-side (narrow-screen frame | text), .fx-alts (rejected directions), .fx-errs. */
+
+/* 1 */
+body.p-formulas,.cv-formulas{--tint:#E08F05}
+.cv-formulas .cv-main{width:74%;left:4%;top:15%}
+.cv-formulas .s1{width:15.5%;right:4%;top:7%}
+.cv-formulas .s2{width:36%;right:3%;top:77%}
+@media(max-width:599px){
+  .cv-formulas .cv-main{width:128%;left:6%;right:auto;top:46%}
+  .cv-formulas .s1{width:40%;right:6%;top:8%}
+}
+
+/* 2 */
+.p-formulas .fxlen{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.p-formulas .fxlen>li{display:grid;grid-template-columns:calc((100% - 11*var(--g,24px))/3 + 3*var(--g,24px)) minmax(0,1fr);column-gap:var(--g,24px);align-items:center;
+  font-size:inherit;line-height:inherit;padding:0;margin:0}
+.p-formulas .fxlen>li::before{content:none}
+.p-formulas .fxlen .k{font:400 13px/18px var(--f-mono);color:var(--ink-3)}
+.p-formulas .fxlen .b{grid-column:2;grid-row:1;height:28px;width:var(--v);min-width:6px;border-radius:2px;transform-origin:0 50%}
+.p-formulas .fxlen .b0{background:var(--s3);box-shadow:inset 0 0 0 1px var(--ink-4)}
+.p-formulas .fxlen .bf{background:repeating-linear-gradient(135deg,var(--ink-4) 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1px var(--ink-4)}
+.p-formulas .fxlen .b1{background:var(--acc-fill)}
+.p-formulas .fxlen .v{grid-column:2;grid-row:1;justify-self:start;margin-left:calc(var(--v) + 12px);font:500 16px/20px var(--f-sans);color:var(--ink);white-space:nowrap}
+.p-formulas .fxlen li:last-child .v{margin-left:0;justify-self:end;padding-right:12px;color:#fff}
+html[data-theme="light"] .p-formulas .fxlen li:last-child .b1{background:var(--acc)}
+@media(max-width:599px){
+  .p-formulas .fxlen>li{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .p-formulas .fxlen .b,.p-formulas .fxlen .v{grid-column:1;grid-row:2}
+}
+html.r4m .p-formulas .chart:not(.in) .fxlen .b{transform:scaleX(0)}
+html.r4m .p-formulas .chart.in .fxlen .b{transition:transform 320ms var(--e-out)}
+
+/* 3 */
+.p-formulas .fx-ba .oba-v{aspect-ratio:1640/1200;background:#c7c8cf}
+.p-formulas .fx-ba>figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--ink-3)}
+.p-formulas .fx-ba+.legend{margin-top:32px}
+
+/* 4 */
+.p-formulas .cmp+.side{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-formulas .fx-side{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.p-formulas .fx-side .plate{padding:0;background:none}
+.p-formulas .fx-side .plate img{max-height:420px;width:auto;border-radius:var(--r-s);box-shadow:var(--sh-screen)}
+.p-formulas .fx-alts>figure .why{margin-bottom:20px}
+.p-formulas .fx-alts>figure img{margin-top:auto;width:100%;height:auto;aspect-ratio:auto;object-fit:fill;background:#c7c8cf}
+.p-formulas .fx-alts+.fx-errs{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-formulas .fx-errs img{width:100%;height:auto}
+@media(max-width:767px){.p-formulas .fx-side{grid-template-columns:minmax(0,1fr);gap:24px}.p-formulas .fx-side .plate img{max-height:360px}}
+@media(prefers-reduced-motion:reduce){.p-formulas .fxlen .b{transition:none!important;transform:none!important}}
+
+/* 5. r15 rollout: tab rhythm and type floor */
+#top.p-formulas .fx-ba>figcaption{font-size:16px;line-height:24px;color:var(--ink-3)}
+#top.p-formulas .ctabs-p>:is(.legend,.sld,.cmp,.side,.fx-errs){margin-top:var(--sp-4)}
+#top.p-formulas .ctabs-p>.fx-ba+.legend{margin-top:var(--sp-3)}
+#top.p-formulas .fx-errs>figcaption{font-size:16px;line-height:24px}
+@media(max-width:767px){#top.p-formulas .rs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+#top.p-formulas .fx-ba .oba-l{font-size:15px;line-height:20px}
+#top.p-formulas .sec.fin .eff-v{white-space:nowrap}
+@media(min-width:768px){#top.p-formulas .sec.fin .eff-r li{grid-template-columns:200px minmax(0,1fr)}}
+
+/* 6. final review (r15b): case tint = cover tint (metrics, TOC, tabs were default blue); fx-errs plate removed from html */
+
+/* restructure 2026-12: line under the lead that points to the host case */
+#top .case-hero .part-of{margin-top:16px;max-width:880px;font-size:17px;line-height:26px;color:var(--ink-2)}
+#top .case-hero .part-of a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+
+/* a1: mobile hero order as in signals: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){#top.p-formulas .case-hero{display:flex;flex-direction:column}#top.p-formulas .case-hero>.cv{order:2}#top.p-formulas .case-hero>.hres{order:3}#top.p-formulas .case-hero>.meta{order:4}}
+
+/* r2: long lead — numbers first, preview right after them on mobile */
+@media(max-width:767px){#top.p-formulas .case-hero>.hres{order:2}#top.p-formulas .case-hero>.cv{order:3}}

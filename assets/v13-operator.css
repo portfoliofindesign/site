@@ -1,0 +1,36 @@
+/* v13 · operator.html («Рабочее место оператора», NDA case, 2026-12-07). Scoped to #top.p-operator.
+   No real mockups: every visual is a pre-blurred image with a lock and «NDA» baked into the file (img/op/*.jpg). */
+
+/* cover: one blurred plate, the note sits on it */
+#top.p-operator .cv-operator{background:#0D1222;aspect-ratio:1440/816}
+#top.p-operator .cv-operator .cv-scene{position:absolute;inset:0;transform:none;translate:none}
+#top.p-operator .cv-operator .cv-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;outline:0}
+#top.p-operator .nda-note{position:absolute;z-index:2;left:0;right:0;bottom:var(--pad-p);margin:0;text-align:center;font-size:16px;line-height:24px;color:#C9CDD8}
+
+/* placeholders inside the decisions */
+#top.p-operator figure.nda{margin:0;display:grid;gap:var(--sp-2)}
+#top.p-operator figure.nda>img{display:block;width:100%;height:auto;border-radius:var(--rad-p)}
+#top.p-operator figure.nda>figcaption{font-size:16px;line-height:24px;color:var(--ink-2)}
+
+/* spacing like a tab panel (r15): heading → text 24, text → media 56, sub-article 64–104 */
+#top.p-operator .dec>h3+*{margin-top:var(--sp-3)}
+#top.p-operator .dec>p+p{margin-top:var(--sp-2)}
+#top.p-operator .dec>:is(p,.chart,figure)+:is(figure,.chart){margin-top:var(--sp-4)}
+#top.p-operator .sec>.sh+article.dec{margin-top:var(--sp-3)}
+#top.p-operator .sec>article.dec+article.dec{margin-top:var(--sp-5)}
+
+/* result list: two-part values on one line */
+#top.p-operator .sec.fin .eff-r li{grid-template-columns:210px minmax(0,1fr)}
+#top.p-operator .sec.fin .eff-v{white-space:nowrap}
+@media(max-width:767px){#top.p-operator .sec.fin .eff-r li{grid-template-columns:1fr}#top.p-operator .rs>li{grid-template-columns:1fr;gap:2px}}
+
+/* gap fixes after measurement (vs signals): heading → first decision 24, image → caption 16 */
+#top.p-operator .case-main .sec>.sh+article.dec:not(#_){margin-top:var(--sp-3)}
+#top.p-operator .case-main figure.nda:not(#_){gap:16px}
+#top.p-operator .case-main figure.nda>figcaption:not(#_){margin-top:0}
+
+/* r1: flow labels on active rows, dark theme: lift contrast to >=4.5:1 */
+html:not([data-theme="light"]) #top.p-operator .flow .nd.a .k:not(#_){color:color-mix(in srgb,var(--acc) 55%,#fff)}
+
+/* r3: goal formula numbers, dark theme: >=4.5:1 */
+html:not([data-theme="light"]) #top.p-chat.p-operator .goal-f b:not(#_):not(#__):not(#___){color:color-mix(in srgb,var(--acc) 45%,#fff)}

@@ -1,0 +1,114 @@
+/* r13 — readability pass for case pages (loaded last).
+   Fewer rules and captions, even panel padding, wider text measure, more vertical air.
+   To roll back: remove the <link> to this file. */
+
+/* ---------- 1. Vertical rhythm: more air between blocks ---------- */
+#top{
+  --cs-h2:clamp(24px,1.143vw + 19.5px,32px);
+  --cs-head:clamp(16px,.762vw + 13px,24px);
+  --cs-media:clamp(40px,1.905vw + 32.6px,56px);
+  --cs-block:clamp(64px,3.81vw + 49.1px,104px);
+  --cs-sec:clamp(112px,6.476vw + 86.7px,176px);
+}
+#top :is(.sec,.dec,.ctabs-p)>p+p{margin-top:16px}
+#top :is(.sec,.dec,.ctabs-p)>:is(p,ul,ol)+:is(figure,.chart,.plate,.pair,.live,.rxg,.stk-g,.legend,.tabs,.side,.cmp,.duo){margin-top:var(--cs-media)}
+#top :is(.sec,.dec,.ctabs-p)>:is(figure,.chart,.plate,.pair,.live,.rxg,.stk-g,.legend,.tabs,.side,.cmp,.duo)+:is(p,ul,ol,.legend){margin-top:var(--cs-media)}
+#top .sec>.chart+.legend{margin-top:32px}
+
+/* ---------- 2. Rules: section dividers and card hairlines go, spacing carries grouping ---------- */
+#top .case-main>.sec:has(>.sh),
+#top .case-main>.sec.ch{border-top:0;margin-top:var(--cs-sec);padding-top:0}
+#top .case-main>.sec.band{margin-top:var(--cs-sec)}
+#top .case-main>.sec:first-child{margin-top:0}
+#top .s30{border-top:0;padding-top:0}
+#top .meta{border-block:0;padding-block:0}
+#top .hy>li{border-bottom:0;padding-block:12px}
+#top .effc{border-top:0;padding-top:0}
+
+/* ---------- 3. Captions: eyebrows above h2 hidden, labels in plain sans instead of tiny mono ---------- */
+#top .case-main .sh>.lbl{display:none}
+#top .case-main .sh h2{margin-top:0}
+#top .case-main .sh.has-n>.chn{font-size:40px;line-height:44px;margin-top:0;color:var(--ink-deco)}
+#top .case-main .lbl:not(.sub),
+#top .case-main .chart>.chart-h,
+#top .case-main .chart>.chart-cap,
+#top .case-main .effc-n{font:400 14px/20px var(--f-sans);letter-spacing:0;color:var(--ink-3)}
+#top .case-main .chart>.chart-h{color:var(--ink-2);font-weight:500}
+
+/* ---------- 4. Panels: one padding on all sides ---------- */
+#top .case-main .chart,
+#top .case-main .chart.bleed,
+#top .band .chart.bleed{padding:40px}
+#top .case-main .chart>.chart-h{margin-bottom:24px}
+#top .case-main .chart>.chart-cap{margin-top:24px}
+@media(max-width:599px){
+  #top .case-main .chart,#top .case-main .chart.bleed,#top .band .chart.bleed{padding:20px}
+}
+
+/* ---------- 5. Measure: research as rows, legend in one column, no narrow 3-up text ---------- */
+#top .rxg{display:block}
+#top .rxg>.rx{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 40px;padding-block:0;border:0}
+#top .rxg>.rx+.rx{margin-top:40px}
+#top .rxg>.rx>div+div{margin-top:0}
+#top .rx-who>.lbl{color:var(--ink);font-weight:500}
+#top .rxg>.rx .rx-who .mono{font:400 14px/20px var(--f-sans);color:var(--ink-3);margin-top:4px}
+#top .rxg>.rx .rx-find{font-size:17px;line-height:28px;color:var(--ink);font-weight:400}
+#top .rx-out{margin-top:12px;font-size:16px;line-height:26px;color:var(--ink-2)}
+#top .rx-out .lbl{display:block;margin:0 0 2px}
+@media(max-width:767px){#top .rxg>.rx{grid-template-columns:minmax(0,1fr)}}
+
+#top .legend,#top .legend.l3{grid-template-columns:minmax(0,1fr);gap:20px;max-width:720px}
+
+/* ragged right edges: let the browser even out lines */
+#top .case-main :is(p,li,dd,figcaption){text-wrap:pretty}
+
+/* ---------- 7. Outcomes and metrics: plain type, fewer rules ---------- */
+#top .delta{border-top:0;margin-top:var(--cs-media)}
+#top .delta li{border-bottom:0;padding-block:0}
+#top .delta li+li{margin-top:20px}
+#top .delta .mono{font:500 17px/26px var(--f-sans);color:var(--ink)}
+#top .eff-r .eff-s{font:400 14px/20px var(--f-sans)!important}
+
+/* ---------- 8. Hero captions: plain sans too (the top eyebrow keeps mono) ---------- */
+#top .case-hero .lbl:not(.case-hero>.lbl),
+#top .case-hero .chart>.chart-h,
+#top .case-hero .chart>.chart-cap{font:400 14px/20px var(--f-sans);letter-spacing:0;color:var(--ink-3)}
+#top .case-hero .chart>.chart-h{color:var(--ink-2);font-weight:500}
+#top .case-hero .chart{padding:40px}
+@media(max-width:599px){#top .case-hero .chart{padding:20px}}
+
+/* ---------- 9. TOC always visible: fixed in the left margin, wide track narrowed so nothing slides under it ---------- */
+@media(min-width:1280px){
+
+  #top .case-body>.toc{position:fixed;left:max(32px,(100vw - var(--wd))/2 - 172px);top:120px;width:140px;margin:0;z-index:5}
+  #top .toc,#top .toc.off,#top .toc.end,#top .toc.r4off{display:block;opacity:1;pointer-events:auto}
+  #top .toc a{gap:8px}
+  #top .toc a::before{width:20px}
+}
+
+/* bands paint outside their box: lazy rendering (content-visibility) clipped the surface to the text column */
+#top .case-main>.sec.band{content-visibility:visible}
+
+/* ---------- 10. Hero: cover and chart stay inside the header grid (text column) ---------- */
+#top .case-hero :is(.cv,.chart){width:auto;max-width:none;margin-inline:0}
+
+/* compare: the onboarding insert had fixed 1074 px columns, too wide for the narrower track */
+@media(min-width:1280px){#top.p-compare .live.ins.onb>.onb-g{grid-template-columns:384px minmax(0,486px);column-gap:clamp(40px,8vw - 60px,126px);justify-content:center;margin-inline:0}}
+
+/* ---------- 11. One grid: nothing wider than the header / text column ---------- */
+#top{--ww:var(--hw)}
+@media(min-width:1024px){
+  #top .case-main>.sec.band{--bp:clamp(40px,2.5vw + 12px,64px);--bw:var(--tw);padding:var(--bp) var(--bp)}
+  #top .case-main>.sec.band .bleed{--wd:100%}
+  #top .case-main .eff.bleed{--ep:clamp(40px,2.5vw + 12px,64px);--wd:var(--tw);padding:var(--ep)}
+}
+/* flows inside the text column: tighter arrows and node padding so 5 steps keep readable lines */
+@media(min-width:1024px){
+  #top .case-main .chart:has(.flow),#top .case-hero .chart:has(.flow){padding:32px}
+  #top .flow{--gap:20px}
+  #top .flow>.nd{padding:14px 14px 16px}
+}
+
+/* ---------- 12. Panels without outlines ---------- */
+#top .chart,#top .band .live,#top .live{box-shadow:none}
+#top .cv::after{box-shadow:none}

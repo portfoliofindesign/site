@@ -1,0 +1,63 @@
+/* v13-freemove.css — case-only additions for freemove.html (round 6). Loaded after site.css, v13-compact.css, v13-r4.css.
+   1. Case tint + cover scene .cv-freemove (home card / hero 1200×640 / next crop / 390), same percent model as site.css covers.
+   2. Verdict rows: the label column is wider (variant names are 2 words).
+   3. Phones in .pair carry no frame: rounded to the screen.
+   4. Rhythm the shared rules do not cover on this page. */
+
+/* 1 */
+body.p-freemove{--tint:#E8577D}
+.cv-freemove{--tint:#E8577D;--ny:-30%}
+.cv-freemove .cv-main{width:58%;left:6%;top:12%}
+.cv-freemove .s1{width:14%;right:8%;top:5%}
+.cv-freemove .s2{width:29%;right:2.5%;top:64%}
+@media(max-width:599px){
+  .cv-freemove .cv-main{width:118%;left:6%;right:auto;top:44%}
+  .cv-freemove .s1{width:30%;right:5%;left:auto;top:6%}
+}
+
+/* 2 */
+#top.p-freemove .vrd li{grid-template-columns:28px 184px minmax(0,1fr)}
+#top.p-freemove .vrd li b{font-weight:500}
+@media(max-width:599px){#top.p-freemove .vrd li{grid-template-columns:24px minmax(0,1fr)}}
+
+/* 3 */
+.p-freemove .pair figure img.ph{border-radius:clamp(14px,1.6vw,24px);box-shadow:var(--sh-screen)}
+.p-freemove .pair figcaption{text-align:center}
+
+/* 4 */
+.p-freemove .sec>.stk-g+p{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-freemove .sec>.plate.art+.alts{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-freemove .sec>.alts+.live{margin-top:clamp(32px,1.905vw + 20.6px,48px)}
+.p-freemove .sec>.live-cap+.dec-f{margin-top:32px}
+.p-freemove .sec>.chart+.plate.art{margin-top:clamp(16px,.952vw + 10.3px,24px)}
+.p-freemove .dec>.chart{margin-top:clamp(24px,1.905vw + 12.6px,40px)}
+.p-freemove .dec>.chart+.dec-f{margin-top:24px}
+
+/* 5. r15 rollout: tabs, second prototype (alerts) inside a tab, rejected variant crops, type floor */
+#top.p-freemove .ctabs-p>:is(.cmp,.plate,.chart,.sld,.alts,.live){margin-top:var(--sp-4)}
+#top.p-freemove .ctabs-p>.plate+.alts{margin-top:var(--sp-3)}
+#top.p-freemove .fm-cmp>figure.no img{width:auto;max-width:100%;max-height:260px;margin-inline:auto}
+#top.p-freemove .sld.tall .sld-s>img{border-radius:var(--rad-m)}
+@media(max-width:767px){#top.p-freemove .rs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+#top.p-freemove .sx .k{font:400 15px/22px var(--f-sans);letter-spacing:0;text-transform:none}
+#top.p-freemove .fm-cmp>figure.ok img{width:auto;max-width:100%;max-height:520px;margin-inline:auto}
+
+/* 6. final review (r15b): alerts prototype has its own .pr-h (caption moved in, --prh set inline in html); rules list = .rs rows; scenario chart without outlines (owner: no panel outlines) */
+#top.p-freemove .al-proto>.pr-h p{margin-top:0}
+#top.p-freemove .sx .s{outline:0;background:var(--s2)}
+#top.p-freemove .sx .f{box-shadow:none;background:color-mix(in srgb,var(--tint) 14%,var(--s2))}
+#top.p-freemove .sx .f .k{color:color-mix(in srgb,var(--tint) 70%,var(--ink))}
+#top.p-freemove .sx .ar::before{border-color:var(--ink-3)}#top.p-freemove .sx .ar::after{border-left-color:var(--ink-3)}
+@media(max-width:599px){#top.p-freemove .sx .ar::after{border-left-color:transparent;border-top-color:var(--ink-3)}}
+
+/* r1: no single-word last line in the hero title */
+#top.p-freemove .case-hero h1{text-wrap:balance}
+
+/* a1: mobile hero order as in signals: title → intro → cover/prototype → results → meta */
+@media(max-width:767px){#top.p-freemove .case-hero{display:flex;flex-direction:column}#top.p-freemove .case-hero>.cv{order:2}#top.p-freemove .case-hero>.hres{order:3}#top.p-freemove .case-hero>.meta{order:4}}
+
+/* r2: long lead — numbers first, preview right after them on mobile */
+@media(max-width:767px){#top.p-freemove .case-hero>.hres{order:2}#top.p-freemove .case-hero>.cv{order:3}}
+
+/* r3: label contrast in light theme >=4.5:1 */
+html[data-theme="light"] #top.p-freemove .sx .f .k:not(#_){color:color-mix(in srgb,var(--tint) 55%,#000)}

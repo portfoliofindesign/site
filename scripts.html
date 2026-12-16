@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код и формулы в терминале — Портфолио</title>
+<meta name="description" content="Редактор, в котором трейдер пишет индикатор на языке Rhai прямо в FinamTrade, и новое окно формулы. 40% открывших редактор применили свой скрипт на графике.">
+<link rel="canonical" href="{{SITE}}/scripts">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Портфолио">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Код и формулы в терминале">
+<meta property="og:description" content="Редактор, в котором трейдер пишет индикатор на языке Rhai прямо в FinamTrade, и новое окно формулы. 40% открывших редактор применили свой скрипт на графике.">
+<meta property="og:url" content="{{SITE}}/scripts">
+<meta property="og:image" content="{{SITE}}/img/og/scripts.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Код и формулы в терминале">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","headline":"Код и формулы в терминале","description":"Редактор, в котором трейдер пишет индикатор на языке Rhai прямо в FinamTrade, и новое окно формулы. 40% открывших редактор применили свой скрипт на графике.","url":"{{SITE}}/scripts","inLanguage":"ru","image":"{{SITE}}/img/og/scripts.jpg","temporalCoverage":"2025/2026","about":"Скрипты индикаторов и формулы в FinamTrade","author":{"@type":"Person","@id":"{{SITE}}/#person","name":"Senior Product Designer","url":"{{SITE}}/"},"isPartOf":{"@id":"{{SITE}}/#website"},"sourceOrganization":{"@type":"Organization","name":"Финам"}}</script>
+<link rel="icon" href="img/fav/finam.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/v13-scripts.css?v=r2">
+<link rel="stylesheet" href="assets/optba.css">
+<link rel="stylesheet" href="assets/v13-compact.css">
+<link rel="stylesheet" href="assets/v13-r4.css">
+<link rel="stylesheet" href="assets/v13-r7.css?v=6">
+<link rel="stylesheet" href="assets/v13-r13.css">
+<link rel="stylesheet" href="assets/v13-r15.css">
+<link rel="stylesheet" href="assets/task-visual.css">
+<script src="assets/v13-r4.js" defer></script>
+<script src="assets/sfx.js?v=9" defer></script>
+<script src="assets/v13-r7.js" defer></script>
+<script src="assets/optba.js" defer></script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114972650', 'ym');
+
+    ym(114972650, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114972650" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</head>
+<body class="p-scripts" id="top">
+<header class="hdr">
+  <a class="hdr-back" href="/" aria-label="Все кейсы"><span aria-hidden="true">←</span><span class="l">Все кейсы</span></a>
+  <div class="cnav"><button type="button" class="cnav-b" aria-expanded="false" aria-controls="cnav-l"><span class="vh">Кейс </span><span class="cnav-t">Код и&nbsp;формулы</span><svg class="cnav-i" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button><nav class="cnav-p" id="cnav-l" aria-label="Все кейсы" hidden><div class="cnav-sc"><div class="cnav-cols"><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-finam"><img class="cnav-m cnav-m-c" src="img/hero/finam-mark-color.svg" alt="" width="14" height="14">«Финам» · 2022–2026</p><ol aria-labelledby="cnav-g-finam"><li><a href="/signals"><span class="n"></span><span>Сигналы</span></a></li><li><a href="/profile"><span class="n"></span><span>Профиль инструмента</span></a></li><li><a href="/chat"><span class="n"></span><span>Клиентский чат</span></a></li><li><a href="/ds"><span class="n"></span><span>Дизайн-система</span></a></li><li><a href="/scripts" aria-current="page"><span class="n"></span><span>Код и&nbsp;формулы</span></a></li></ol></div><div class="cnav-g cnav-more"><p class="cnav-gh" id="cnav-g-more">Ещё работы</p><ol aria-labelledby="cnav-g-more"><li><a href="/operator"><span class="n"></span><span>Рабочее место оператора</span></a></li><li><a href="/options"><span class="n"></span><span>Опционы</span></a></li><li><a href="/freemove"><span class="n"></span><span>Кнопка «Авто»</span></a></li><li><a href="/compare"><span class="n"></span><span>Сравнение бумаг</span></a></li><li><a href="/formulas"><span class="n"></span><span>Окно формулы</span></a></li><li><a href="/geos"><span class="n"></span><span>Самокаты Geo-s</span></a></li></ol></div></div><div class="cnav-col"><div class="cnav-g"><p class="cnav-gh" id="cnav-g-mymental"><img class="cnav-m" src="img/logos/mymental-mark.svg" alt="" width="14" height="14">MyMental · 2026</p><ol aria-labelledby="cnav-g-mymental"><li><a href="/mymental"><span class="n"></span><span>AI&#8209;гуру по&nbsp;отношениям</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-floya"><img class="cnav-m" src="img/logos/floya-mark.svg" alt="" width="14" height="14">Floya · 2024–2025</p><ol aria-labelledby="cnav-g-floya"><li><a href="/floya"><span class="n"></span><span>Маркетплейс цветов</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-armbrok"><img class="cnav-m" src="img/logos/armbrok-mark.svg" alt="" width="14" height="14">ArmBrok · 2025</p><ol aria-labelledby="cnav-g-armbrok"><li><a href="/armbrok"><span class="n"></span><span>Приложение брокера</span></a></li></ol></div><div class="cnav-g"><p class="cnav-gh" id="cnav-g-samolet"><img class="cnav-m" src="img/logos/cplus-mark.svg" alt="" width="14" height="14">Самолет Плюс · 2022–2023</p><ol aria-labelledby="cnav-g-samolet"><li><a href="/samolet"><span class="n"></span><span>Аренда квартир</span></a></li></ol></div></div></div><p class="cnav-all"><a href="/#cases"><span class="n">↑</span><span>Все кейсы на&nbsp;главной</span></a></p></div></nav></div>
+  <div class="hdr-r"><button type="button" class="sfx" aria-pressed="true" aria-label="Звуки интерфейса" title="Звук вкл"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="currentColor"/><g class="sfx-on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14.75 9.75a3.2 3.2 0 0 1 0 4.5"/><path d="M17.25 7.25a6.8 6.8 0 0 1 0 9.5"/></g><g class="sfx-off" display="none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15.5 9.75l4.5 4.5M20 9.75l-4.5 4.5"/></g></svg></button><button type="button" class="theme" aria-label="Светлая тема"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button></div>
+</header>
+<div class="progress" aria-hidden="true"></div>
+<main>
+<header class="case-hero wrap">
+  <h1 class="m1">Код и&nbsp;формулы в&nbsp;терминале</h1>
+  <p class="t-lead m1">Некоторым трейдерам мало стандартных индикаторов, им&nbsp;нужна своя логика. Я&nbsp;спроектировал редактор, в&nbsp;котором индикатор пишут прямо в&nbsp;FinamTrade на&nbsp;встроенном языке Rhai и&nbsp;сразу видят линию на&nbsp;графике. А&nbsp;для&nbsp;тех, кому хватает формулы вроде «акция&nbsp;/ индекс», переделал окно ввода формулы: длинная формула и&nbsp;её&nbsp;ошибка теперь видны сразу.</p>
+  <div class="hres m1">
+    <h2 class="hres-h">Результат</h2>
+    <ul>
+      <li><b>40%</b><span>впервые открывших редактор сохранили и&nbsp;применили на&nbsp;графике свой скрипт. Шаблон без&nbsp;правок не&nbsp;в&nbsp;счёт</span></li>
+      <li><b>35%</b><span>авторов вернулись к&nbsp;своему индикатору за&nbsp;30&nbsp;дней</span></li>
+    </ul>
+    <p>Редактор скриптов и&nbsp;вторая версия окна формулы в&nbsp;релизе. Результаты окна формулы&nbsp;— в&nbsp;<a href="/formulas#result">отдельном кейсе</a>. <a href="#result">Подробнее о&nbsp;результате</a></p>
+  </div>
+  <div class="cv cv-scripts m1 cvx" data-proto-open="#proto"><div class="cv-scene">
+    <img class="cv-main" src="img/d1.jpg" alt="График FinamTrade со своим индикатором" width="1512" height="920" decoding="async">
+    <div class="cv-code" aria-hidden="true"><span class="h">Custom Indicator</span><span class="ln" data-t='indicator("Custom Indicator");'>indicator("Custom Indicator");</span><span class="ln" data-t='let a = input(1.02, "a");'>let a = input(1.02, "a");</span><span class="ln" data-t='plot(open * a);'>plot(open * a);</span></div>
+    <div class="cv-sat cv-fx" role="img" aria-label="Окно формулы: ROSN@MOEX + SBER@MOEX и кнопки операций"><span class="fx-in">ROSN@MOEX + SBER@MOEX<i class="fx-car"></i></span><span class="fx-ops"><i><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8 3.5v9"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/><circle cx="8" cy="4.5" r=".9"/><circle cx="8" cy="11.5" r=".9"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></i><i><svg viewBox="0 0 16 16"><path d="M4.5 10 8 6.5l3.5 3.5"/></svg></i><b><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.4 6.4a1.7 1.7 0 1 1 2.3 1.6c-.5.2-.7.5-.7 1v.3"/><circle cx="8" cy="11.3" r=".5"/></svg></b></span></div>
+  </div><button class="cv-try" type="button" data-proto-open="#proto">Попробовать прототип<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11.5 4.5H15.5V8.5M15.5 4.5 10 10M8.5 15.5H4.5V11.5M4.5 15.5 10 10"/></svg></button></div>
+  <dl class="meta m1">
+    <div><dt class="lbl">Роль</dt><dd>Senior Product Designer</dd></div>
+    <div><dt class="lbl">Сроки</dt><dd>2025–2026: окно формулы в&nbsp;двух версиях, редактор скриптов в&nbsp;трёх версиях макетов</dd></div>
+    <div><dt class="lbl">Команда</dt><dd>Продакт-овнер направления «График и&nbsp;теханализ», системный аналитик, Web-фронтенд, команда платформы, QA</dd></div>
+    <div><dt class="lbl">Платформы</dt><dd>Редактор&nbsp;— FinamTrade Web и&nbsp;Desktop, окно формулы&nbsp;— Web</dd></div>
+  </dl>
+</header>
+
+<div class="case-body wrap">
+<nav class="toc" aria-label="Содержание"></nav>
+<div class="case-main">
+
+<section class="sec" data-toc="Задача" id="why">
+  <div class="sh"><h2>Функция, которой в&nbsp;терминале не&nbsp;было</h2></div>
+  <p>Писать свои индикаторы в&nbsp;FinamTrade было нельзя. Идея пришла из&nbsp;обратной связи: клиенты просили такую возможность. Бизнес посчитал, что&nbsp;функция окупится по&nbsp;метрикам: своих индикаторов хотят немногие, но&nbsp;это опытные и&nbsp;активные трейдеры, и&nbsp;важно, чтобы&nbsp;они проверяли идеи и&nbsp;торговали в&nbsp;одном терминале. Задачу проектировал с&nbsp;нуля. Параллельно я&nbsp;делал окно формулы, где линию строят без&nbsp;кода, и&nbsp;после релиза его первой версии оказалось, что&nbsp;формулы пишут намного длиннее, чем&nbsp;помещалось в&nbsp;поле.</p>
+  <ol class="pain">
+    <li><p class="pain-t">Свою логику проверяли в&nbsp;чужих программах</p><p class="pain-d">Pine Script в&nbsp;TradingView, Lua в&nbsp;QUIK, Python, а&nbsp;в&nbsp;FinamTrade приходили только торговать</p></li>
+    <li><p class="pain-t">Новый язык легко бросить на&nbsp;пустом листе</p><p class="pain-d">Rhai выбрала команда платформы, и&nbsp;с&nbsp;ним мало кто знаком</p></li>
+    <li><p class="pain-t">Длинную формулу правили вслепую</p><p class="pain-d">После первой версии окна формулы: в&nbsp;поле было видно около 30&nbsp;символов, а&nbsp;ошибку обозначал только треугольник в&nbsp;конце поля, перед кнопками операций</p></li>
+    <li><p class="pain-t">Код страшно потерять</p><p class="pain-d">Правки в&nbsp;двух вкладках или&nbsp;недописанный код не&nbsp;должны ломать индикатор, который уже стоит на&nbsp;графике</p></li>
+  </ol>
+  <div class="goal">
+    <h3>Как&nbsp;поймём, что&nbsp;получилось</h3>
+    <p class="goal-f">Доход брокера = <b>удержанные опытные трейдеры</b> × сделки × комиссия</p>
+    <p>Дизайн влияет на&nbsp;удержание: код можно и&nbsp;дальше писать снаружи, но&nbsp;если индикатор запускают и&nbsp;правят рядом с&nbsp;графиком и&nbsp;заявкой, идею проверяют и&nbsp;торгуют в&nbsp;одном терминале.</p>
+    <ul class="rs">
+      <li><b>Гипотеза</b><p>Если свои индикаторы можно перенести в&nbsp;FinamTrade и&nbsp;править рядом с&nbsp;графиком, опытные трейдеры дольше останутся клиентами брокера.</p></li>
+      <li><b>UX<span class="en">Task success · Steps to value</span></b><p>На&nbsp;тесте трейдер без&nbsp;подсказки за&nbsp;3&nbsp;действия получает линию из&nbsp;шаблона на&nbsp;графике, меняет её&nbsp;под свою логику и&nbsp;сам исправляет ошибку компиляции.</p></li>
+      <li><b>Продукт<span class="en">Activation · Retention D30</span></b><p>Открывшие редактор доводят индикатор до&nbsp;графика и&nbsp;возвращаются к&nbsp;нему в&nbsp;течение 30&nbsp;дней.</p></li>
+      <li><b>Бизнес<span class="en">Retention D90</span></b><p>Удержание авторов индикаторов за&nbsp;90&nbsp;дней выше, чем&nbsp;у&nbsp;похожих по&nbsp;прошлой активности клиентов без&nbsp;своих индикаторов.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec ch" data-toc="Прототип" id="proto">
+  <div class="live proto bleed">
+    <div class="pr-h"><h2>Редактор Rhai и&nbsp;окно формулы</h2><div class="pr-sw" role="group" aria-label="Какой прототип показать"><button type="button" data-pv="s" aria-pressed="true">Скрипт</button><button type="button" data-pv="f" aria-pressed="false">Формула</button></div><p data-pv="s">Откройте «Индикаторы» (fx на&nbsp;панели графика), затем «Мои скрипты» и&nbsp;«Новый скрипт». Поправьте код и&nbsp;нажмите «Добавить на&nbsp;график»&nbsp;— линия обновится.</p><p data-pv="f" hidden>Допишите формулу знаками или&nbsp;кнопками и&nbsp;выберите бумагу в&nbsp;списке. Попробуйте поделить на&nbsp;ноль или&nbsp;оборвать формулу на&nbsp;знаке.</p></div>
+    <div class="hpw"><div class="hps" data-r="0.60847"><div class="hpbg" data-hpclose></div><div class="hpf"><iframe data-src="hp-scripts.html?v=z5" data-pv="s" title="Прототип: свои индикаторы на языке Rhai в FinamTrade" loading="lazy"></iframe><iframe data-src="hp-formulas.html" data-pv="f" title="Прототип: окно ввода формулы в FinamTrade" hidden></iframe><img class="hp-poster" src="img/d1.jpg" alt="" loading="lazy"><button class="hp-open" type="button">Открыть прототип ⤢</button></div><button class="hpx" type="button" aria-label="Открыть прототип на весь экран" data-tip="На весь экран"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="e" d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/><path class="c" d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <p class="pr-note"><img src="img/logos/claude-spark.png" alt="" width="20" height="20" loading="lazy">Интерактивный прототип собран в&nbsp;HTML по&nbsp;макетам из&nbsp;Figma с&nbsp;помощью Claude</p>
+  </div>
+</section>
+
+<section class="sec" data-toc="Пользователи" id="users">
+  <div class="sh"><h2>Для&nbsp;кого и&nbsp;как&nbsp;изучали</h2></div>
+  <div class="stk-g">
+    <figure class="stk y" data-cur><p>Правлю код&nbsp;→ хочу сразу видеть линию на&nbsp;графике, чтобы&nbsp;быстро проверять идеи</p><figcaption class="au"><b>Автор индикаторов</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk b"><p>Закрываю редактор&nbsp;→ хочу знать, что&nbsp;код сохранён, чтобы&nbsp;не&nbsp;потерять работу</p><figcaption class="au"><b>Автор индикаторов</b>&nbsp;· JTBD</figcaption></figure>
+    <figure class="stk g"><p>Встроенных не&nbsp;хватает&nbsp;→ хочу написать свою логику, чтобы&nbsp;управлять ею как&nbsp;обычным индикатором</p><figcaption class="au"><b>Опытный трейдер</b>&nbsp;· JTBD</figcaption></figure>
+  </div>
+  <ul class="rs">
+    <li><b>Форма обратной связи</b><p>Клиенты просили писать индикаторы прямо в&nbsp;терминале, рядом с&nbsp;графиком.</p></li>
+    <li><b>Интервью, 6&nbsp;авторов индикаторов</b><p>Код пишут и&nbsp;отлаживают вне терминала, здесь хотят быстро поправить параметр. Автодополнение важно только половине.</p></li>
+    <li><b>Разбор редакторов TradingView, QUIK и&nbsp;MetaTrader</b><p>Параметры, объявленные в&nbsp;коде, становятся полями настроек, и&nbsp;авторы к&nbsp;этому привыкли.</p></li>
+    <li><b>Отзывы и&nbsp;обращения на&nbsp;первую версию окна формулы, около 20</b><p>Повторялись две темы: длинная формула не&nbsp;помещается, и&nbsp;непонятно, почему не&nbsp;строится график. Сами формулы&nbsp;— корзины на&nbsp;десяток тикеров и&nbsp;спреды фьючерсов, 100–500&nbsp;символов.</p></li>
+    <li><b>Юзабилити-тест второй версии редактора, 8&nbsp;трейдеров</b><p>Индикатор создали семеро, ошибку компиляции исправили пятеро. Номера строки в&nbsp;сообщении об&nbsp;ошибке не&nbsp;было, поэтому после теста ошибка стала показывать строку и&nbsp;символ.</p></li>
+    <li><b>Проверка прототипа окна формулы, 4&nbsp;трейдера</b><p>Длинную формулу проверили глазами все. Текст ошибки сразу заметили трое, четвёртый смотрел только на&nbsp;кнопки.</p></li>
+  </ul>
+</section>
+
+<section class="sec" data-toc="Мой вклад" id="role">
+  <div class="sh"><h2>Что&nbsp;решал я</h2></div>
+  <ul class="contrib">
+    <li><b>Редактор там, где уже работают.</b> Встроил «Мои скрипты» в&nbsp;привычное окно индикаторов, а&nbsp;новый скрипт открывается с&nbsp;шаблоном, который сразу рисует линию.</li>
+    <li><b>Скрипт как&nbsp;обычный индикатор.</b> С&nbsp;командой движка графика договорился, что&nbsp;числа из&nbsp;input() становятся полями настроек.</li>
+    <li><b>Код не&nbsp;теряется.</b> Продумал сохранение, конфликт вкладок, удаление и&nbsp;ошибки и&nbsp;за&nbsp;три версии довёл макеты до&nbsp;28&nbsp;экранов для&nbsp;разработки.</li>
+    <li><b>Окно формулы в&nbsp;двух версиях.</b> Сделал первую версию с&nbsp;нуля, а&nbsp;по&nbsp;отзывам вторую: поле растёт до&nbsp;11&nbsp;строк, кнопки ушли под&nbsp;него, текст ошибки виден рядом с&nbsp;окном.</li>
+  </ul>
+</section>
+
+<section class="sec ch" data-toc="Решения" id="steps">
+  <div class="sh"><h2>Как&nbsp;я&nbsp;решал каждую задачу</h2></div>
+<div class="ctabs-p sc-sub" id="step1">
+  <div class="ch-h"><h3>Редактор скриптов внутри окна индикаторов</h3></div>
+  <p>В&nbsp;отдельной программе трейдер правил&nbsp;бы код в&nbsp;одном окне, а&nbsp;результат смотрел в&nbsp;другом. Поэтому «Мои скрипты»&nbsp;— раздел в&nbsp;привычном окне индикаторов, рядом с&nbsp;избранным и&nbsp;конструкторами.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/tFweUg2BccGVh1lmIL5RSA" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Макеты: раздел «Мои скрипты»</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: раздел «Мои скрипты»">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/scripts/w1.jpg" alt="Окно «Индикаторы», раздел «Мои скрипты» с одним скриптом и кнопкой «Новый скрипт»" width="1256" height="896" loading="lazy" decoding="async"><figcaption><b>1. Мои скрипты.</b> Раздел в&nbsp;том&nbsp;же окне, у&nbsp;скрипта действия: переименовать, код, удалить</figcaption></figure>
+      <figure class="sld-s"><img src="img/scripts/w2.jpg" alt="Раздел «Мои скрипты»: не удалось загрузить скрипты, кнопка «Повторить»" width="1256" height="896" loading="lazy" decoding="async"><figcaption><b>2. Ошибка загрузки.</b> Раздел объясняет, что&nbsp;случилось, и&nbsp;даёт повторить</figcaption></figure>
+    </div>
+  </div>
+  <div class="cmp ba">
+    <figure class="no"><span class="lbl no">Отклонили</span><p class="ttl">Кнопка посреди раздела и&nbsp;«сегодня»</p><p class="why">Тёмную кнопку в&nbsp;центре пустого раздела на&nbsp;тесте принимали за&nbsp;рекламу. От&nbsp;«сегодня» в&nbsp;статусе отказались, чтобы&nbsp;не&nbsp;усложнять разработку.</p><img src="img/scripts/rej-empty.jpg" alt="Черновик: пустой раздел «Мои скрипты» с тёмной кнопкой «Создать скрипт» по центру" width="580" height="402" loading="lazy" decoding="async"><img class="ed" src="img/scripts/rej-editor.jpg" alt="Черновик: шапка редактора со статусом «Сохранён 14:15 сегодня»" width="430" height="105" loading="lazy" decoding="async"></figure>
+    <figure class="ok"><span class="lbl ok">В&nbsp;релизе</span><p class="ttl">Кнопка внизу и&nbsp;точная дата</p><p class="why">«Новый скрипт» внизу, как&nbsp;у&nbsp;соседних разделов, в&nbsp;редакторе&nbsp;— дата и&nbsp;время в&nbsp;одном формате: «Сохранён 12:52 26.06.2026».</p><img src="img/scripts/w0.jpg" alt="Финал: пустой раздел «Мои скрипты» и кнопка «Новый скрипт» внизу окна «Индикаторы»" width="670" height="487" loading="lazy" decoding="async"><img class="ed" src="img/scripts/ok-editor.jpg" alt="Финал: шапка редактора со статусом «Сохранён 12:52 26.06.2026»" width="430" height="105" loading="lazy" decoding="async"></figure>
+  </div>
+</div>
+
+<div class="ctabs-p sc-sub" id="step2">
+  <div class="ch-h"><h3>Две формы окна</h3></div>
+  <p>Для&nbsp;быстрых правок&nbsp;— боковая панель рядом с&nbsp;графиком, для&nbsp;длинного кода&nbsp;— отдельное окно, которое можно растянуть. Выбранную форму терминал запоминает.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/tFweUg2BccGVh1lmIL5RSA" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Макеты: боковая панель и окно</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: две формы редактора">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/d1.jpg" alt="Редактор в форме боковой панели слева от графика" width="1512" height="920" loading="lazy" decoding="async"><figcaption><b>1. Боковая панель.</b> Для&nbsp;быстрых правок, график остаётся на&nbsp;виду</figcaption></figure>
+      <figure class="sld-s"><img src="img/d6.jpg" alt="Редактор в форме отдельного окна поверх терминала" width="1512" height="920" loading="lazy" decoding="async"><figcaption><b>2. Отдельное окно.</b> Для&nbsp;длинного кода, его можно двигать и&nbsp;растягивать</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="ctabs-p sc-sub" id="step3">
+  <div class="ch-h"><h3>Новый скрипт открывается с&nbsp;шаблоном из&nbsp;трёх строк</h3></div>
+  <p>Новый скрипт открывается с&nbsp;шаблоном: название, один параметр и&nbsp;линия. Она сразу появляется на&nbsp;графике, и&nbsp;остаётся поправить её&nbsp;под свою идею. Рядом с&nbsp;кодом открывается справочник: язык Rhai, его функции и&nbsp;частые ошибки компиляции. Сообщение об&nbsp;ошибке компиляции показывает строку и&nbsp;символ.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/tFweUg2BccGVh1lmIL5RSA" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Макеты: шаблон нового скрипта</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <figure class="plate"><img src="img/scripts/tpl.jpg" alt="Новый скрипт с шаблоном из трёх строк, рядом на графике уже появилась панель Custom Indicator" width="1134" height="510" loading="lazy" decoding="async"></figure>
+</div>
+
+<div class="ctabs-p sc-sub" id="step4">
+  <div class="ch-h"><h3>Скрипт управляется как&nbsp;обычный индикатор</h3></div>
+  <p>У&nbsp;скрипта та&nbsp;же подпись на&nbsp;графике и&nbsp;то&nbsp;же окно настроек, что&nbsp;у&nbsp;встроенных индикаторов. Числа из&nbsp;input() становятся обычными полями, их&nbsp;меняют без&nbsp;кода. В&nbsp;код можно вернуться из&nbsp;списка скриптов, с&nbsp;подписи на&nbsp;графике и&nbsp;из&nbsp;настроек.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/tFweUg2BccGVh1lmIL5RSA" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Макеты: скрипт в настройках индикатора</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: скрипт в настройках индикатора">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/audit/scripts/settings-dialog.jpg" alt="Окно «Custom Indicator» с вкладками «Настройки, Стили, Описание» и полем «Период» поверх графика" width="666" height="526" loading="lazy" decoding="async"><figcaption><b>1. Окно настроек.</b> Те&nbsp;же «Настройки, Стили, Описание», что&nbsp;у&nbsp;встроенных</figcaption></figure>
+      <figure class="sld-s"><img class="nat" src="img/f_d3.jpg" alt="Настройки своего индикатора: поле «Период»" width="286" height="401" loading="lazy" decoding="async"><figcaption><b>2. Поля из&nbsp;кода.</b> Число из&nbsp;input() стало полем «Период»</figcaption></figure>
+      <figure class="sld-s"><img src="img/v13/art/rhai-entry-variants.jpg" alt="Три варианта подписи входа в код в настройках скрипта: «Редактор кода», «Открыть код», «Код»" width="2436" height="968" loading="lazy" decoding="async"><figcaption><b>3. Вход в&nbsp;код.</b> Из&nbsp;трёх подписей в&nbsp;релизе остался значок &lt;/&gt;, как&nbsp;у&nbsp;соседних действий</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="ctabs-p sc-sub" id="step5">
+  <div class="ch-h"><h3>Правки не&nbsp;теряются молча</h3></div>
+  <p>Для&nbsp;каждого сценария, где правки могут потеряться, в&nbsp;редакторе есть своё решение, а&nbsp;статус под&nbsp;названием показывает, когда скрипт сохранён. Автосохранение на&nbsp;каждый символ отклонил: недописанный код ломал&nbsp;бы индикатор, который уже стоит на&nbsp;графике. Поэтому линия меняется, только когда код применяют, а&nbsp;код с&nbsp;ошибкой компиляции не&nbsp;применится, и&nbsp;на&nbsp;графике останется прошлая версия. Истории версий пока нет, поэтому удалённый скрипт не&nbsp;вернуть.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/tFweUg2BccGVh1lmIL5RSA" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Макеты: сохранение и диалоги</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: сохранение и защитные диалоги">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/d2.jpg" alt="Диалог «Сохранить изменения?» при закрытии редактора с правками" width="1512" height="920" loading="lazy" decoding="async"><figcaption><b>1. Закрытие с&nbsp;правками.</b> Редактор спрашивает, сохранить&nbsp;ли изменения</figcaption></figure>
+      <figure class="sld-s"><img src="img/d5.jpg" alt="Диалог «Скрипт был изменён в другой вкладке»: оставить текущую версию или открыть новую" width="1512" height="920" loading="lazy" decoding="async"><figcaption><b>2. Конфликт вкладок.</b> Какую версию оставить, решает трейдер</figcaption></figure>
+      <figure class="sld-s"><img src="img/scripts/w3.jpg" alt="Диалог «Удалить скрипт?»: исходный код будет недоступен" width="896" height="544" loading="lazy" decoding="async"><figcaption><b>3. Удаление.</b> Диалог предупреждает, что&nbsp;код пропадёт навсегда</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="ctabs-p sc-sub" id="fx-grow">
+  <div class="ch-h"><h3>Окно формулы: вся формула на&nbsp;виду</h3></div>
+  <p>Кроме кода, линию на&nbsp;графике можно построить по&nbsp;формуле: <span class="nw">SBER@MOEX / IMOEX@MOEX</span> показывает Сбер относительно индекса. Первую версию окна я&nbsp;делал под&nbsp;короткие формулы, а&nbsp;по&nbsp;отзывам переделал: поле растёт до&nbsp;11&nbsp;строк, это около 550&nbsp;символов, а&nbsp;знаки операций ушли в&nbsp;строку под&nbsp;полем. Первая версия и&nbsp;варианты, которые не&nbsp;пошли в&nbsp;релиз,&nbsp;— на&nbsp;<a href="/formulas">отдельной странице</a>.</p>
+  <div class="fg-links"><a class="fg-btn" href="https://www.figma.com/design/YPvKhU92qrwBCPli698X8T" target="_blank" rel="noopener"><svg class="fg-logo" viewBox="0 0 38 57" width="14" height="21" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg><span>Формулы для&nbsp;графиков</span><svg class="fg-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <figure class="oba fx-ba bleed" data-oba><div class="oba-v"><img src="img/formulas/fx-new.webp" alt="Версия 2: та же формула ROSN@MOEX + SBER@MOEX в отдельном поле, кнопки операций под ним" width="1640" height="1200" loading="lazy" decoding="async" draggable="false"><button class="oba-l r" type="button" data-to="0">Версия 2</button><div class="oba-b"><img src="img/formulas/fx-old.webp" alt="Версия 1: формула в одну строку с лупой, кнопки операций в той же строке" width="1640" height="1200" loading="lazy" decoding="async" draggable="false"><button class="oba-l l" type="button" data-to="100">Версия 1</button></div><div class="oba-h" role="slider" tabindex="0" aria-label="Сравнение версий окна формулы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5.5 3 10l4.5 4.5M12.5 5.5 17 10l-4.5 4.5"/></svg></i></div></div></figure>
+  <ol class="legend">
+    <li><b>Кнопки под&nbsp;полем</b>Знаки операций и&nbsp;справка ушли в&nbsp;отдельную строку, поле получило всю ширину окна.</li>
+    <li><b>Пробелы вокруг знаков</b>Видно, из&nbsp;каких частей состоит формула. В&nbsp;длинной знаки ещё и&nbsp;выделены цветом.</li>
+    <li><b>Без&nbsp;лупы</b>Лупа намекала на&nbsp;поиск, а&nbsp;здесь пишут формулу.</li>
+  </ol>
+  <div class="sld bleed" data-sld role="region" aria-roledescription="слайдер" aria-label="Экраны: поле формулы второй версии">
+    <div class="sld-t" tabindex="0">
+      <figure class="sld-s"><img src="img/formulas/fx-new.webp" alt="Короткая формула ROSN@MOEX + SBER@MOEX в одну строку, под полем кнопки операций и недавние бумаги" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>1. Короткая формула.</b> Одна строка, под&nbsp;ней кнопки и&nbsp;недавние бумаги</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/fx-long.webp" alt="Формула на одиннадцать строк видна целиком, знаки выделены цветом" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>2. Одиннадцать строк.</b> Формула видна целиком, знаки выделены цветом</figcaption></figure>
+      <figure class="sld-s"><img src="img/formulas/fx-scroll.webp" alt="Формула длиннее одиннадцати строк: поле прокручивается, справа полоса прокрутки" width="1640" height="1200" loading="lazy" decoding="async"><figcaption><b>3. Дальше прокрутка.</b> «Сбросить» и&nbsp;«Применить» остаются внизу</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="ctabs-p sc-sub" id="fx-error">
+  <div class="ch-h"><h3>Ошибку в&nbsp;формуле видно, пока печатаешь</h3></div>
+  <p>Проверка на&nbsp;лету была и&nbsp;в&nbsp;первой версии, но&nbsp;о&nbsp;ней сообщал треугольник размером с&nbsp;кнопку. Теперь текст ошибки стоит рядом с&nbsp;окном, на&nbsp;уровне поля. Кнопки операций при&nbsp;этом работают, а&nbsp;«Применить» появляется, только когда формула корректна.</p>
+  <div class="cmp">
+    <figure class="no"><span class="lbl no">Версия 1</span><p class="ttl">Значок и&nbsp;подсказка по&nbsp;наведению</p><p class="why">Треугольник в&nbsp;конце поля терялся рядом с&nbsp;кнопками операций.</p><img src="img/formulas/fx-old-err.webp" alt="Версия 1: формула ROSN@MOEX/0, жёлтый треугольник в конце поля перед кнопками операций" width="1640" height="1200" loading="lazy" decoding="async"></figure>
+    <figure class="ok"><span class="lbl ok">Версия 2</span><p class="ttl">Текст ошибки сразу</p><p class="why">«Деление на&nbsp;ноль невозможно» справа от&nbsp;окна.</p><img src="img/formulas/fx-new-err.webp" alt="Версия 2: формула ROSN@MOEX / 0 и подсказка «Деление на ноль невозможно» справа от окна" width="1640" height="1200" loading="lazy" decoding="async"></figure>
+  </div>
+  <figure class="plate fx-le"><img src="img/audit/formulas/fx-long-err.webp" alt="Формула на пятнадцать бумаг в шесть строк, в последней строке деление на ноль, справа от окна подсказка «Деление на ноль невозможно»" width="1600" height="580" loading="lazy" decoding="async"><figcaption>Корзина из&nbsp;пятнадцати бумаг и&nbsp;ошибка в&nbsp;одном кадре: формула видна целиком, а&nbsp;подсказка стоит на&nbsp;уровне поля. Кадр из&nbsp;прототипа</figcaption></figure>
+  <div class="side fx-side">
+    <figure class="plate"><img src="img/formulas/fx-narrow.webp" alt="Узкий экран: подсказка об ошибке над окном формулы" width="1176" height="1560" loading="lazy" decoding="async"></figure>
+    <div><p>Подсказка выровнена по&nbsp;середине поля, поэтому её&nbsp;видно и&nbsp;при&nbsp;длинной формуле. На&nbsp;экране уже 900&nbsp;пикселей справа ей&nbsp;не&nbsp;хватает места, и&nbsp;она встаёт над&nbsp;окном. Попробовать окно можно в&nbsp;<a href="/formulas#proto">прототипе на&nbsp;отдельной странице</a>.</p></div>
+  </div>
+</div>
+</section>
+
+
+<section class="sec ch band fin" data-toc="Результат" id="result">
+  <div class="sh"><h2>Результат: индикатор рядом с&nbsp;графиком, формула видна целиком</h2></div>
+  <p>Свой индикатор запускают и&nbsp;правят рядом с&nbsp;графиком, а&nbsp;управляют им&nbsp;как&nbsp;встроенным. В&nbsp;окне формулы без&nbsp;прокрутки видно 11&nbsp;строк, а&nbsp;было около 30&nbsp;символов. Его метрики&nbsp;— в&nbsp;<a href="/formulas#result">отдельном кейсе</a>. Дальше&nbsp;— автодополнение и&nbsp;стратегии на&nbsp;Rhai вместе с&nbsp;тестером из&nbsp;<a href="/signals">линии сигналов</a>.</p>
+  <ol class="eff-r" id="eff">
+    <li><p class="eff-v">40%</p><div><p>Впервые открывших редактор сохранили скрипт и&nbsp;применили его на&nbsp;графике. Шаблон без&nbsp;правок не&nbsp;в&nbsp;счёт.</p><p class="en">Activation rate</p></div></li>
+    <li><p class="eff-v">35%</p><div><p>Авторов снова использовали свой индикатор в&nbsp;течение 30&nbsp;дней: добавили на&nbsp;график или&nbsp;поправили код.</p><p class="en">Retention D30</p></div></li>
+    <li><p class="eff-v">+6%</p><div><p>Удержание авторов индикаторов за&nbsp;90&nbsp;дней против похожих по&nbsp;прошлой активности клиентов без&nbsp;своих индикаторов. Группы&nbsp;— в&nbsp;«Как&nbsp;считали».</p><p class="en">Retention D90</p></div></li>
+  </ol>
+  <details class="more eff-more"><summary>Как&nbsp;считали</summary><div class="more-b"><div>
+    <p>Код пишет небольшая часть трейдеров, поэтому смотрю, доходят&nbsp;ли открывшие редактор до&nbsp;своего индикатора и&nbsp;возвращаются&nbsp;ли к&nbsp;нему. Для&nbsp;брокера это удержание опытных трейдеров и&nbsp;их&nbsp;торговая активность в&nbsp;терминале. Это оценка: к&nbsp;редактору и&nbsp;так приходят самые активные.</p>
+    <p>Удержание за&nbsp;90&nbsp;дней сравниваю в&nbsp;двух группах. Авторы&nbsp;— клиенты, которые хотя&nbsp;бы раз применили на&nbsp;графике свой скрипт. Сравнение&nbsp;— клиенты без&nbsp;своих индикаторов с&nbsp;похожим числом сделок и&nbsp;заходов в&nbsp;терминал за&nbsp;90&nbsp;дней до&nbsp;этого. +6%&nbsp;— на&nbsp;сколько доля оставшихся активными через 90&nbsp;дней у&nbsp;авторов выше, чем&nbsp;у&nbsp;сравнения.</p>
+    <p>Обращения о&nbsp;пропавшем коде смотрю как&nbsp;сигнал проблемы, но&nbsp;их&nbsp;отсутствие не&nbsp;доказывает, что&nbsp;потерь не&nbsp;было.</p>
+  </div></div></details>
+</section>
+
+</div>
+</div>
+
+<a class="next wrap" href="/armbrok">
+  <span class="nx-t"><span class="lbl">Следующий кейс</span>
+  <h2>Приложение армянского брокера: счёт, портфель в&nbsp;четырёх валютах и&nbsp;заявка за&nbsp;три экрана</h2>
+  <span class="nx-go">Открыть кейс<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+  <span class="nx-p nx-ph cv-armbrok" style="--cvbg:radial-gradient(70% 80% at 50% 100%,rgb(229 55 47 / .28),transparent),#141416"><img src="img/armbrok/ab-portfolio.webp" alt="" width="750" height="1624" loading="lazy" decoding="async" style="left:30%;width:40%;top:10%"></span>
+</a>
+</main>
+<footer class="ftr"><div class="wrap">
+  <p class="t-foot">© 2026 Портфолио</p>
+  <a class="t-foot ftr-up" href="#top">Наверх ↑</a>
+</div></footer>
+<script src="assets/site.js?v=27"></script>
+<script src="assets/v13-compact.js"></script>
+<script src="assets/v13-slider.js" defer></script>
+<script>/* #proto: «Скрипт / Формула» switch. The formula frame loads on first switch; poster, stage ratio and hint follow the mode */
+(()=>{const sec=document.getElementById('proto');if(!sec)return;const box=sec.querySelector('.hps'),bs=[...sec.querySelectorAll('.pr-sw button')],
+  P={s:{r:'0.60847',ar:'',po:'img/d1.jpg'},f:{r:'0.59524',ar:'1512/900',po:'img/formulas/fx-hero.webp'}};
+  const go=m=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===m));
+    sec.querySelectorAll('.pr-h p[data-pv]').forEach(p=>p.hidden=p.dataset.pv!==m);
+    box.querySelectorAll('iframe[data-pv]').forEach(f=>{const on=f.dataset.pv===m;f.hidden=!on;if(on&&!f.getAttribute('src'))f.src=f.dataset.src;});
+    box.dataset.r=P[m].r;box.style.aspectRatio=P[m].ar;box.querySelector('.hp-poster').src=P[m].po;
+    if(box.classList.contains('open'))dispatchEvent(new Event('resize'));};
+  bs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.pv)));})();</script>
+</body>
+</html>
