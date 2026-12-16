@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{SITE}}/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/signals</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/profile</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/chat</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/operator</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/ds</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/options</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/scripts</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/mymental</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/floya</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/armbrok</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/samolet</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/freemove</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/compare</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/formulas</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>{{SITE}}/geos</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/signals</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/profile</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/chat</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/operator</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/ds</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/options</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/scripts</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/mymental</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/floya</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/armbrok</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/samolet</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/freemove</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/compare</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/formulas</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://portfoliofindesign.github.io/site/geos</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
